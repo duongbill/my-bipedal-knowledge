@@ -20,7 +20,7 @@ q*_áp(n) = q*_gửi(n − k)          k ~ đều{0, 1, 2, 3, 4}, chọn lại m
 
 Trễ thuần τ = k·h không làm đổi biên độ, chỉ làm lệch pha 360°·f·τ (N.3). Với vòng PD của hông pitch (ωn ≈ 28 rad/s, tức 4,4 Hz), trễ 20 ms gây lệch pha khoảng 32° ngay tại tần số riêng. Đủ để làm vòng điều khiển kém tắt dần hơn rõ rệt.
 
-#### Ví dụ tính trên Mybipedal
+#### Ví dụ tính trên Mybipedal:
 
 | Nguồn trễ | Giá trị | Ghi chú |
 |---|---|---|
