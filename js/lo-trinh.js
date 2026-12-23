@@ -47,6 +47,10 @@ thpt: { bac: 'THPT', ten: 'Điều khiển và dạy robot', mota: 'Mô tả chu
    { ten: 'Dự án: Báo cáo khoa học về khoảng cách Sim2Real', mt: 'Viết được báo cáo có giả thuyết, số liệu và kết luận.', phut: 135, loai: 'Dự án', can: 'Toàn bộ lộ trình' }] }] }
 };
 
+// Đạt bài kiểm tra trong một chặng thì lắp thêm phần robot tương ứng: [nhóm khớp trong js/robot3d.js, tên hiện ra]
+LOTRINH.thcs.lap = [[['ankle'], 'bàn chân'], [['knee'], 'cẳng chân và khớp gối'], [['root', 'pitch', 'roll', 'yaw'], 'hông và đùi'], [['than'], 'thân máy']];
+LOTRINH.thpt.lap = [[['ankle'], 'bàn chân'], [['knee'], 'cẳng chân và khớp gối'], [['yaw'], 'đùi'], [['root', 'pitch', 'roll'], 'khớp hông'], [['than'], 'thân máy']];
+
 window.THANGDO = ['Hoàn toàn không đồng ý', 'Không đồng ý', 'Bình thường', 'Đồng ý', 'Hoàn toàn đồng ý'];
 window.PHANHOI = [['hieu', 'Em hiểu nội dung chính của bài.'], ['tutin', 'Em tự tin làm được bài tập tương tự.'], ['mophong', 'Mô phỏng 3D giúp em hiểu hơn so với chỉ đọc chữ.'], ['hungthu', 'Bài học khiến em muốn tìm hiểu thêm.'], ['dokho', 'Độ khó của bài phù hợp với em.']];
 window.BAI = {};

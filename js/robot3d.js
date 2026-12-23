@@ -83,7 +83,7 @@ function mountScene(el,kind){
  const S=SCENES[kind]({scene,orb,grid,tag,say:t=>{const s=el.querySelector('.say');if(s)s.textContent=t}});
  const place=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
  const ro=new ResizeObserver(place);ro.observe(el);place();
- let drag=null;
+ let drag=null,hien=true;const io=new IntersectionObserver(e=>hien=e[e.length-1].isIntersecting);io.observe(el);
  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
  cv.onpointermove=e=>{if(!drag)return;orb.az-=(e.clientX-drag[0])*.007;if(e.pointerType!='touch')orb.el=Math.max(-.03,Math.min(1.45,orb.el+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]};
  cv.onpointerup=cv.onpointercancel=()=>drag=null;
@@ -91,11 +91,11 @@ function mountScene(el,kind){
  const at=(d,v)=>{const p=v.clone().project(cam),W=el.clientWidth,h=el.clientHeight,a=d.offsetWidth/2+4,b=d.offsetHeight/2+4;
   d.style.left=Math.max(a,Math.min(W-a,(p.x+1)/2*W))+'px';d.style.top=Math.max(b,Math.min(h-b,(1-p.y)/2*h))+'px'};
  let t0=performance.now();
- ren.setAnimationLoop(t=>{const dt=Math.max(0,Math.min(.05,(t-t0)/1000));t0=t;
+ ren.setAnimationLoop(t=>{const dt=Math.max(0,Math.min(.05,(t-t0)/1000));t0=t;if(!hien)return;
   const tn=Math.tan(cam.fov*Math.PI/360),d=Math.max(orb.h/2/tn,orb.w/2/tn/cam.aspect)*1.06,c=Math.cos(orb.el);
   cam.position.set(orb.t.x+d*c*Math.sin(orb.az),orb.t.y+d*Math.sin(orb.el),orb.t.z+d*c*Math.cos(orb.az));cam.lookAt(orb.t);cam.updateMatrixWorld();
   S.tick(dt,t/1000,at);ren.render(scene,cam)});
- return{set:S.set||(()=>{}),destroy(){ren.setAnimationLoop(null);ro.disconnect();ren.dispose();ren.forceContextLoss();cv.remove();el.querySelectorAll('.tag3').forEach(x=>x.remove())}};
+ return{set:S.set||(()=>{}),destroy(){ren.setAnimationLoop(null);ro.disconnect();io.disconnect();ren.dispose();ren.forceContextLoss();cv.remove();el.querySelectorAll('.tag3').forEach(x=>x.remove())}};
 }
 // vật liệu cho mũi tên, đường kẻ: luôn vẽ đè lên trên
 const flat=(c,o=1)=>new THREE.MeshBasicMaterial({color:C(c),transparent:true,opacity:o,depthTest:false});
@@ -107,6 +107,31 @@ const SCENES={
  dibo({scene,orb,grid}){
   const b=Robot();scene.add(b.g);Object.assign(orb,{az:.62,el:.1,w:6,h:6.9});let x=0;b.walk(.5,.12);
   return{tick(dt){if(calm)return;b.walk(.5,dt);grid.position.z=-((x+=dt*2)%1)}}},
+
+ // Sân thử ở trang chủ: đẩy robot từ phía sau. Coi robot là khối cứng 8,4 kg lật quanh mũi chân,
+ // chỉ đổ khi cú đẩy đủ nâng trọng tâm qua mũi chân. set({u: độ chùng gối 0..1}) hoặc set({J: xung lực N·s, xong: hàm nhận true nếu đứng vững})
+ day({scene,orb}){
+  const rong=matchMedia('(min-width:1001px),(max-height:500px) and (orientation:landscape)'),khung=()=>Object.assign(orb,rong.matches?{w:8,h:9.2,t:V(0,3.2,innerWidth<1251?-1.6:-.3)}:{w:10,h:7,t:V(0,2.8,2.5)});orb.az=-1.12;orb.el=.1;
+  const B=.95,lat=new THREE.Group(),b=Robot();lat.position.z=B;b.g.position.z=-B;lat.add(b.g);scene.add(lat);
+  const ten=new THREE.Group(),mt=flat(0xfcc038),th=rod(ten,mt,.1),mui=cone(ten,mt);th.rotation.x=mui.rotation.x=H;mui.position.z=.75;mui.scale.setScalar(1.5);ten.scale.setScalar(.8);ten.visible=false;scene.add(ten);
+  let u=0,uu=0,a=0,w=0,J=0,pha='',cho=0,md=0,xong=null,hang=null;
+  const so=()=>{const h=.42-.1*uu,k=B/10;return{r:Math.hypot(k,h),al:Math.atan(k/h)}};
+  const day=n=>{pha='day';md=.32;J=n.J;xong=n.xong;ten.visible=true};
+  return{set(n){if('u'in n)u=n.u;if(n.J)hang=n},
+   tick(dt,t){khung();if(!pha&&hang&&Math.abs(u-uu)<.03){day(hang);hang=null}
+    if(!pha)uu+=(u-uu)*Math.min(1,dt*7);b.sit(uu*.62-.38*(1-uu));b.g.rotation.z=pha||calm?0:Math.sin(t*1.3)*.008;
+    if(pha=='day'){md-=dt;ten.position.set(0,4.5-uu,-1.75-md*3);if(md<=0){w=J/8.4/so().r;pha='lat'}}
+    else if(pha=='lat'){const{r,al}=so();for(let i=0;i<4;i++){w-=9.8/r*Math.sin(al-a)*dt/4;a+=w*dt/4}if(a<=0||a>.7)ten.visible=false;
+     if(a<=0){a=w=0;pha='nghi';cho=.7;xong(true)}else if(a>1.42){a=1.42;w=0;pha='nga';cho=2;xong(false)}}
+    else if(pha){cho-=dt;if(cho<=0){a=pha=='nga'?Math.max(0,a-dt*1.8):0;if(!a)pha=''}}
+    lat.rotation.x=a}}},
+
+ // Robot lắp dần ở trang lộ trình: phần chưa có thì vẽ mờ. set({co: [tên nhóm khớp hoặc 'than']})
+ lap({scene,orb}){
+  Object.assign(orb,{az:.5,el:.12,w:5.4,h:6.9,t:V(0,2.8,0)});const b=Robot(),mo=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.1,depthWrite:false}),nh=[[b.g.children[0],'than']];
+  [b.R,b.L].forEach(l=>l.parts.forEach(p=>nh.push([p,p.userData.s.g])));nh.forEach(([p])=>p.traverse(m=>{if(m.isMesh)m.userData.m=m.material}));b.sit(-.1);scene.add(b.g);
+  const set=n=>nh.forEach(([p,g])=>p.traverse(m=>{if(m.isMesh){const co=n.co.includes(g);m.material=co?m.userData.m:mo;m.castShadow=co}}));set({co:[]});
+  return{set,tick(dt){if(!calm)orb.az+=dt*.25}}},
 
  // Cánh cửa: cùng lực F, đổi khoảng cách d tới bản lề. 5 đơn vị = 1 m
  cua({scene,orb,tag}){

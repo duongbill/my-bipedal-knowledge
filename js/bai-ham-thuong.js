@@ -4,7 +4,11 @@
 const R = (a, b, s = 1) => { const n = Math.round((b - a) / s); return +(a + Math.floor(Math.random() * (n + 1)) * s).toFixed(4) };
 const vn = (x, n = 1) => (+x.toFixed(n)).toString().replace('.', ',').replace('-', '−');
 
-BAI['ham-thuong'] = { ten: 'Thiết kế hàm thưởng trong học tăng cường', mt: 'Thiết kế và đánh giá được hàm thưởng để robot đi nhanh mà ít ngã.', phut: 45, loai: 'Mô phỏng 3D', can: 'Trạng thái, hành động; trung bình cộng, xác suất', mon: 'Tin học: trí tuệ nhân tạo; Toán: xác suất, giá trị trung bình',
+BAI['ham-thuong'] = { 
+ // trang truyện tranh mở bài; khung cuối là câu dự đoán (dudoan) bên dưới. a, b: nhân vật tác giả
+ truyen: { ten: 'Cả đàn robot tự tập đi', mo: ['b', 'Mỗi giây robot phải quyết định 50 lần. Ai mà viết lệnh cho hết!'],
+  canh: { ke: 'Thế là cả đàn robot ảo tự thử…', am: 'Bịch!', anh: 'chang/thpt-3.webp', alt: 'Hàng chục robot cùng tập đi', kieu: 'phu' }, sau: ['a', 'Mình không chỉ cách đi. Mình chỉ viết luật chấm điểm thôi!'] },
+ ten: 'Thiết kế hàm thưởng trong học tăng cường', mt: 'Thiết kế và đánh giá được hàm thưởng để robot đi nhanh mà ít ngã.', phut: 45, loai: 'Mô phỏng 3D', can: 'Trạng thái, hành động; trung bình cộng, xác suất', mon: 'Tin học: trí tuệ nhân tạo; Toán: xác suất, giá trị trung bình',
  muctieu: [['Thông hiểu', 'Trình bày được vai trò của trạng thái, hành động, phần thưởng và chính sách.', 'Vòng lặp học tăng cường', 1],
   ['Phân tích', 'Phân tích được ảnh hưởng của từng trọng số đến hành vi của robot.', 'Vai trò của trọng số', 2],
   ['Vận dụng', 'Tính được phần thưởng, giá trị Q và tỉ lệ ngã từ số liệu.', 'Tính toán với số liệu', 4],
@@ -15,8 +19,7 @@ BAI['ham-thuong'] = { ten: 'Thiết kế hàm thưởng trong học tăng cườ
  phan: [
   { ten: 'Mở đầu', nd: [
    { mt: 1 }, { on: 1 },
-   { h: `<h3>Đặt vấn đề</h3><p>Robot của dự án có 10 khớp. Mỗi giây, 50 lần, nó phải quyết định góc cho cả 10 khớp đó. Viết tay từng quyết định là việc gần như không thể.</p><p>Cách khác là để robot tự thử, rồi chấm điểm. Ta không chỉ cho robot cách đi, ta chỉ viết <b>luật chấm điểm</b>. Vấn đề nằm ở chỗ robot làm đúng những gì ta viết, chứ không phải những gì ta mong.</p><p>Bài này trả lời câu hỏi: <b>viết luật chấm điểm thế nào để robot đi nhanh mà vẫn ít ngã?</b></p>` },
-   { du: 1 }] },
+   { h: `<h3>Đặt vấn đề</h3><p>Robot của dự án có 10 khớp. Mỗi giây, 50 lần, nó phải quyết định góc cho cả 10 khớp đó. Viết tay từng quyết định là việc gần như không thể.</p><p>Cách khác là để robot tự thử, rồi chấm điểm. Ta không chỉ cho robot cách đi, ta chỉ viết <b>luật chấm điểm</b>. Vấn đề nằm ở chỗ robot làm đúng những gì ta viết, chứ không phải những gì ta mong.</p><p>Bài này trả lời câu hỏi: <b>viết luật chấm điểm thế nào để robot đi nhanh mà vẫn ít ngã?</b></p>` }] },
 
   { ten: 'Vòng lặp học tăng cường', nd: [
    { canh: 'thuong', lai: 1, say: 'Em là bộ não của robot. Hãy chọn hành động ở từng bước.' },
