@@ -1,0 +1,84 @@
+{
+  "_ghi_chu": "Bổ sung cho chú thích từ khó trong tài liệu. Nguồn chính là bảng ở tai-lieu/phu-luc/G-thuat-ngu.md. bo: các dòng G không chú thích (quá thông dụng). st: nối dòng G với id trong Sổ tay (js/so-tay.js). them: thêm cách viết cần nhận diện cho dòng G. moi: thuật ngữ không có trong G.",
+  "bo": ["Joint", "Link", "Command", "Heading"],
+  "st": {
+    "PD controller": "pd", "PPO": "ppo", "Policy": "chinh-sach", "IMU": "imu",
+    "Domain randomization": "ngau-nhien-hoa", "DoF (degree of freedom)": "bac-tu-do",
+    "URDF / MJCF / USD": "urdf", "Reward": "ham-thuong", "Sim2Real": "sim2real",
+    "Observation": "trang-thai", "Action": "trang-thai"
+  },
+  "them": {
+    "Encoder (estimator)": ["bộ mã hóa", "bộ mã hóa vận tốc"],
+    "Implicit actuator": ["PD ẩn"],
+    "Bootstrapping": ["bootstrap"],
+    "KL divergence": ["KL"],
+    "Privileged observation": ["thông tin đặc quyền", "critic đặc quyền"],
+    "Actor–critic (asymmetric)": ["actor-critic bất đối xứng", "asymmetric actor-critic", "asymmetric actor–critic", "actor–critic bất đối xứng"],
+    "Low-pass filter (LPF)": ["lọc thông thấp"],
+    "Stance / swing": ["chân trụ", "chân bay"],
+    "Decimation": ["decimation"],
+    "Episode": ["episode"]
+  },
+  "moi": [
+    { "en": "Torque", "vi": "Mô-men (lực)", "giai": "Đại lượng làm vật quay: lực nhân cánh tay đòn, đơn vị N·m.", "muc": "4.3", "st": "moment", "mau": ["mô-men", "moment lực"] },
+    { "en": "Center of mass", "vi": "Trọng tâm", "giai": "Điểm đặt trung bình của khối lượng.", "muc": "2.5", "st": "trong-tam" },
+    { "en": "Lever arm", "vi": "Cánh tay đòn", "giai": "Khoảng cách vuông góc từ trục quay tới đường tác dụng của lực.", "muc": "N.2", "st": "canh-tay-don" },
+    { "en": "Steady-state error", "vi": "Sai số tĩnh", "giai": "Độ lệch còn lại khi hệ đã đứng yên; với PD bằng τ_trọng_lực / Kp.", "muc": "4.1", "st": "sai-so-tinh" },
+    { "en": "Phase lag", "vi": "Lệch pha", "giai": "Tín hiệu ra chậm hơn tín hiệu vào một góc 360°·f·τ.", "muc": "N.3", "st": "tre-pha", "mau": ["lệch pha", "trễ pha"] },
+    { "en": "Discount factor", "vi": "Hệ số chiết khấu", "giai": "γ: phần thưởng ở k bước sau được tính với trọng số γᵏ. γ = 0,99 cho tầm nhìn khoảng 2 s.", "muc": "N.6", "st": "chiet-khau", "mau": ["hệ số chiết khấu", "chiết khấu"] },
+    { "en": "Exploration", "vi": "Khám phá", "giai": "Thử hành động mới thay vì chỉ làm điều đã biết là tốt; ở đây do σ của phân phối Gauss quyết định.", "muc": "N.4", "st": "kham-pha" },
+    { "en": "Neural network", "vi": "Mạng nơ-ron", "giai": "Hàm số nhiều lớp có rất nhiều tham số học được.", "muc": "N.5", "st": "mang-no-ron" },
+    { "en": "Reinforcement learning", "vi": "Học tăng cường", "giai": "Học bằng thử và nhận phần thưởng, không cần đáp án mẫu.", "muc": "5.1", "st": "rl" },
+    { "en": "Closed-loop control", "vi": "Điều khiển vòng kín", "giai": "Đo kết quả rồi dùng sai lệch để sửa lệnh, như bộ PD.", "muc": "4.1", "st": "vong-kin", "mau": ["vòng kín"] },
+
+    { "en": "Rotation matrix", "vi": "Ma trận quay", "giai": "Ma trận 3×3 đổi vectơ giữa hệ trục thân và hệ trục thế giới; nghịch đảo bằng chuyển vị.", "muc": "N.1" },
+    { "en": "Euler angles (roll, pitch, yaw)", "vi": "Góc Euler", "giai": "Mô tả hướng bằng ba góc quay liên tiếp: yaw quanh z, pitch quanh y, roll quanh x. Dễ hình dung nhưng bị khóa gimbal khi pitch = ±90°.", "muc": "N.1", "mau": ["góc Euler"] },
+    { "en": "Quaternion", "vi": "Quaternion", "giai": "Bộ 4 số (w, x, y, z) mô tả phép quay, không bị khóa gimbal. Isaac Lab và MuJoCo ghi w trước.", "muc": "N.1", "mau": ["quaternion"] },
+    { "en": "Gimbal lock", "vi": "Khóa gimbal", "giai": "Khi pitch = ±90°, yaw và roll trộn vào nhau, mất một bậc tự do mô tả.", "muc": "N.1" },
+    { "en": "Body frame", "vi": "Hệ trục thân", "giai": "Hệ trục gắn vào base_link, quay theo thân: x trước, y trái, z lên.", "muc": "N.1", "mau": ["hệ trục thân", "hệ thân"] },
+
+    { "en": "Natural frequency", "vi": "Tần số riêng", "giai": "ωn = √(Kp/I): khớp có PD dao động tự nhiên nhanh cỡ nào.", "muc": "N.2", "mau": ["tần số riêng"] },
+    { "en": "Damping ratio", "vi": "Hệ số tắt dần", "giai": "ζ = Kd / (2√(Kp·I)). ζ < 1 vọt lố và dao động, ζ = 1 tới hạn, ζ > 1 chậm mà không vọt.", "muc": "N.2", "mau": ["hệ số tắt dần", "tắt dần tới hạn", "dưới tắt dần", "quá tắt dần"] },
+    { "en": "Overshoot", "vi": "Vọt lố", "giai": "Phần vượt quá giá trị đích khi đáp ứng bậc; với hệ bậc hai bằng exp(−πζ/√(1−ζ²)).", "muc": "N.2" },
+    { "en": "Second-order system", "vi": "Hệ bậc hai", "giai": "Hệ mô tả bằng I·q̈ + Kd·q̇ + Kp·q = Kp·q*: quả nặng, lò xo và giảm chấn.", "muc": "N.2", "mau": ["hệ bậc hai", "hệ dao động bậc hai"] },
+    { "en": "Torque saturation", "vi": "Bão hòa mô-men", "giai": "Lệnh PD vượt τ_max nên bị kẹp; xảy ra khi |q* − q| > τ_max / Kp, khoảng 0,2 rad ở Mybipedal.", "muc": "4.2", "mau": ["bão hòa"] },
+    { "en": "Inertia", "vi": "Mô-men quán tính", "giai": "Độ \"ì\" của vật khi bị làm quay, đơn vị kg·m².", "muc": "N.2", "mau": ["mô-men quán tính", "quán tính"] },
+
+    { "en": "Zero-order hold", "vi": "Giữ bậc thang", "giai": "Giữ nguyên lệnh cho tới lần cập nhật sau, nên tín hiệu có dạng bậc thang.", "muc": "N.3", "mau": ["zero-order hold", "bậc thang"] },
+    { "en": "Group delay", "vi": "Trễ nhóm", "giai": "Độ trễ thời gian bộ lọc gây ra cho tín hiệu ở mỗi tần số; bộ lọc ở deploy khoảng 14 ms.", "muc": "N.3" },
+    { "en": "Butterworth filter", "vi": "Bộ lọc Butterworth", "giai": "Bộ lọc có biên độ phẳng nhất trong dải thông; deploy dùng bậc 2, tần số cắt 100 rad/s.", "muc": "N.3", "mau": ["Butterworth"] },
+    { "en": "Tustin (bilinear) transform", "vi": "Phép biến đổi Tustin", "giai": "Cách đổi bộ lọc liên tục sang rời rạc, giữ nguyên tính ổn định.", "muc": "N.3", "mau": ["Tustin", "song tuyến tính"] },
+    { "en": "Cutoff frequency", "vi": "Tần số cắt", "giai": "Tần số mà biên độ còn khoảng 70 % (−3 dB).", "muc": "N.3" },
+    { "en": "Nyquist", "vi": "Định lý lấy mẫu Nyquist", "giai": "Lấy mẫu ở f_s thì chỉ biểu diễn được chuyển động chậm hơn f_s/2.", "muc": "N.3", "mau": ["Nyquist"] },
+
+    { "en": "Normal (Gaussian) distribution", "vi": "Phân phối chuẩn", "giai": "Phân phối hình chuông N(μ, σ²); actor xuất μ, còn σ là tham số học được.", "muc": "N.4", "mau": ["phân phối chuẩn", "phân phối Gauss", "Gauss"] },
+    { "en": "Uniform distribution", "vi": "Phân phối đều", "giai": "Mọi giá trị trong [a, b] có khả năng như nhau; dùng cho nhiễu và ngẫu nhiên hóa.", "muc": "N.4" },
+    { "en": "Log-probability", "vi": "Log-xác suất", "giai": "log π(a|s): dùng thay xác suất để tránh tràn số; PPO lấy hiệu hai log để ra tỉ số.", "muc": "N.4", "mau": ["log-xác suất", "log-prob"] },
+    { "en": "Expectation", "vi": "Kỳ vọng", "giai": "Giá trị trung bình theo xác suất; RL tối đa hóa kỳ vọng của tổng phần thưởng.", "muc": "N.4" },
+
+    { "en": "MLP", "vi": "Mạng truyền thẳng nhiều lớp", "giai": "Chồng các lớp tuyến tính xen hàm kích hoạt; actor là MLP 48 → 512 → 256 → 128 → 10.", "muc": "N.5", "mau": ["MLP"] },
+    { "en": "ELU", "vi": "Hàm kích hoạt ELU", "giai": "x khi x > 0, eˣ − 1 khi x ≤ 0; trơn hơn ReLU và không làm nơ-ron \"chết\".", "muc": "N.5", "mau": ["ELU", "hàm kích hoạt"] },
+    { "en": "Adam", "vi": "Bộ tối ưu Adam", "giai": "Phương pháp cập nhật tham số dùng trung bình động của gradient và bình phương gradient.", "muc": "N.5", "mau": ["Adam", "bộ tối ưu"] },
+    { "en": "Mean squared error", "vi": "Sai số bình phương trung bình", "giai": "Trung bình của (dự đoán − đúng)²; bộ ước lượng vận tốc học theo MSE.", "muc": "N.5", "mau": ["MSE"] },
+    { "en": "Gradient", "vi": "Gradient", "giai": "Vectơ đạo hàm chỉ hướng làm hàm mất mát tăng nhanh nhất; cập nhật đi ngược chiều nó.", "muc": "N.5", "mau": ["gradient"] },
+    { "en": "Backpropagation", "vi": "Lan truyền ngược", "giai": "Cách tính gradient cho mọi tham số bằng quy tắc đạo hàm hàm hợp, đi ngược qua mạng.", "muc": "N.5" },
+    { "en": "Gradient clipping", "vi": "Cắt chuẩn gradient", "giai": "Nếu ‖g‖ > 1 thì thu nhỏ g về độ dài 1, giữ nguyên hướng.", "muc": "N.5", "mau": ["max_grad_norm"] },
+    { "en": "Learning rate", "vi": "Tốc độ học", "giai": "Độ dài mỗi bước cập nhật tham số; ở đây tự chỉnh theo KL trong [1e−5; 1e−2].", "muc": "6.1", "mau": ["tốc độ học", "learning rate"] },
+    { "en": "Loss function", "vi": "Hàm mất mát", "giai": "Con số cần làm nhỏ khi huấn luyện.", "muc": "N.5" },
+    { "en": "Mini-batch / epoch", "vi": "Mini-batch, epoch", "giai": "Rollout được chia 4 mini-batch và duyệt 5 epoch, tức 20 bước gradient mỗi vòng.", "muc": "6.1", "mau": ["mini-batch", "epoch"] },
+
+    { "en": "MDP", "vi": "Quá trình quyết định Markov", "giai": "Mô hình toán của RL: trạng thái, hành động, chuyển trạng thái, phần thưởng, chiết khấu.", "muc": "N.6", "mau": ["MDP"] },
+    { "en": "POMDP", "vi": "MDP quan sát một phần", "giai": "Chính sách chỉ thấy quan sát, không thấy đủ trạng thái; lịch sử 10 khung và bộ ước lượng bù lại.", "muc": "N.6", "mau": ["POMDP"] },
+    { "en": "Return", "vi": "Lợi tức", "giai": "Tổng phần thưởng có chiết khấu từ một thời điểm trở đi: G = r₀ + γr₁ + γ²r₂ + …", "muc": "N.6", "mau": ["lợi tức"] },
+    { "en": "Value function", "vi": "Hàm giá trị", "giai": "V(s): lợi tức kỳ vọng khi xuất phát từ trạng thái s; critic học xấp xỉ nó.", "muc": "N.6", "mau": ["hàm giá trị"] },
+    { "en": "TD error", "vi": "Sai số TD", "giai": "δ = r + γV(s′) − V(s): phần thưởng thực tế tốt hơn dự đoán bao nhiêu.", "muc": "N.6", "mau": ["sai số TD"] },
+    { "en": "Policy gradient", "vi": "Gradient chính sách", "giai": "Tăng log-xác suất của hành động có lợi thế dương, giảm khi lợi thế âm.", "muc": "N.6" },
+    { "en": "Clipping (PPO)", "vi": "Cắt tỉ số PPO", "giai": "Tỉ số π_mới/π_cũ bị kẹp trong [0,8; 1,2] để mỗi lần cập nhật không đổi chính sách quá nhiều.", "muc": "5.1", "mau": ["tỉ số PPO"] },
+
+    { "en": "Isaac Lab", "vi": "Isaac Lab", "giai": "Khung học robot của NVIDIA chạy trên Isaac Sim; mô phỏng hàng nghìn robot song song trên GPU.", "muc": "1.2", "mau": ["Isaac Lab"] },
+    { "en": "MuJoCo", "vi": "MuJoCo", "giai": "Trình mô phỏng vật lý gọn nhẹ; deploy dùng nó để thử chính sách trước khi lên robot thật.", "muc": "2.3", "mau": ["MuJoCo"] },
+    { "en": "AimRT", "vi": "AimRT", "giai": "Middleware C++ của kho deploy: các module trao đổi dữ liệu qua topic.", "muc": "8.1", "mau": ["AimRT"] },
+    { "en": "PhysX", "vi": "PhysX", "giai": "Bộ giải vật lý của NVIDIA bên trong Isaac Sim.", "muc": "3.4", "mau": ["PhysX"] },
+    { "en": "Proprioception", "vi": "Cảm nhận bản thể", "giai": "Thông tin robot tự đo về chính nó: góc khớp, vận tốc khớp, IMU.", "muc": "5.4", "mau": ["cảm nhận bản thể", "proprioception"] }
+  ]
+}

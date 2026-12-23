@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" role="img" aria-label="Dòng chảy từ URDF qua huấn luyện trong Isaac Lab, xuất ONNX, tới chạy trên MuJoCo hoặc robot thật">
+<style>.sv-t{font:600 13px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-m{font:400 11.5px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5b6170}.sv-b{font:800 15px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-c{font:500 11.5px ui-monospace,Consolas,monospace;fill:#12243a}.sv-h{font:700 12px 'Be Vietnam Pro','Segoe UI',sans-serif;letter-spacing:.06em}</style>
+<defs><marker id="hk-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#12304b"/></marker></defs>
+<rect x="8" y="8" width="864" height="344" rx="16" fill="#fdf6e6"/>
+<!-- kho 1 -->
+<rect x="24" y="24" width="400" height="214" rx="14" fill="#fff" stroke="#1b4f7d" stroke-width="2"/>
+<rect x="24" y="24" width="400" height="34" rx="14" fill="#1b4f7d"/><rect x="24" y="44" width="400" height="14" fill="#1b4f7d"/>
+<text x="40" y="47" class="sv-h" fill="#fff">MYBIPEDAL_RL_LAB · PYTHON · ISAAC LAB</text>
+<rect x="44" y="78" width="104" height="58" rx="10" fill="#e4ecf5"/><text x="96" y="102" text-anchor="middle" class="sv-b">URDF</text><text x="96" y="122" text-anchor="middle" class="sv-m">10 khớp, 7,1 kg</text>
+<rect x="172" y="78" width="104" height="58" rx="10" fill="#ffe7c2"/><text x="224" y="102" text-anchor="middle" class="sv-b">Train</text><text x="224" y="122" text-anchor="middle" class="sv-m">PPO, 4096 robot</text>
+<rect x="300" y="78" width="104" height="58" rx="10" fill="#e4ecf5"/><text x="352" y="102" text-anchor="middle" class="sv-b">model_N.pt</text><text x="352" y="122" text-anchor="middle" class="sv-m">checkpoint</text>
+<path d="M148 107h20" stroke="#12304b" stroke-width="2" marker-end="url(#hk-m)"/><path d="M276 107h20" stroke="#12304b" stroke-width="2" marker-end="url(#hk-m)"/>
+<rect x="172" y="160" width="232" height="60" rx="10" fill="#fcc038"/><text x="288" y="184" text-anchor="middle" class="sv-b">play.py → exported/</text><text x="288" y="205" text-anchor="middle" class="sv-c">policy.onnx · encoder.onnx</text>
+<path d="M352 136v20" stroke="#12304b" stroke-width="2" marker-end="url(#hk-m)"/>
+<!-- kho 2 -->
+<rect x="456" y="24" width="400" height="214" rx="14" fill="#fff" stroke="#157347" stroke-width="2"/>
+<rect x="456" y="24" width="400" height="34" rx="14" fill="#157347"/><rect x="456" y="44" width="400" height="14" fill="#157347"/>
+<text x="472" y="47" class="sv-h" fill="#fff">MYBIPEDAL-DEPLOY · C++20 · AIMRT</text>
+<rect x="476" y="160" width="160" height="60" rx="10" fill="#fcc038"/><text x="556" y="184" text-anchor="middle" class="sv-b">rl_walk_actor1.onnx</text><text x="556" y="205" text-anchor="middle" class="sv-c">rl_walk_encoder1.onnx</text>
+<rect x="476" y="78" width="160" height="58" rx="10" fill="#e2f4e4"/><text x="556" y="102" text-anchor="middle" class="sv-b">ControlModule</text><text x="556" y="122" text-anchor="middle" class="sv-m">1 kHz, RL 50 Hz</text>
+<path d="M556 160v-20" stroke="#12304b" stroke-width="2" marker-end="url(#hk-m)"/>
+<rect x="676" y="70" width="160" height="40" rx="10" fill="#e4ecf5"/><text x="756" y="95" text-anchor="middle" class="sv-t">MuJoCo (SimModule)</text>
+<rect x="676" y="122" width="160" height="40" rx="10" fill="#fde6df"/><text x="756" y="147" text-anchor="middle" class="sv-t">Robot thật (CAN, IMU)</text>
+<path d="M636 100h36" fill="none" stroke="#12304b" stroke-width="2" marker-end="url(#hk-m)"/><path d="M636 114c20 0 20 28 36 28" fill="none" stroke="#12304b" stroke-width="2" marker-end="url(#hk-m)"/>
+<text x="756" y="190" text-anchor="middle" class="sv-m">run_sim.sh hoặc run.sh</text>
+<!-- cầu nối -->
+<path d="M404 190h68" stroke="#c4470d" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#hk-m)"/>
+<text x="438" y="182" text-anchor="middle" class="sv-m">chép</text>
+<!-- hợp đồng -->
+<rect x="24" y="256" width="832" height="82" rx="14" fill="#12304b"/>
+<text x="44" y="282" class="sv-h" fill="#fcc038">"HỢP ĐỒNG" HAI BÊN PHẢI GIỮ GIỐNG HỆT</text>
+<g class="sv-m" style="fill:#e8eef5;font-size:12.5px">
+<text x="44" y="306">• Thứ tự 10 khớp: trái rồi phải, hông pitch → roll → yaw → gối → cổ chân</text>
+<text x="44" y="326">• Tư thế mặc định [−0,2; 0; 0; −0,5; −0,3] · hệ số hành động 0,25</text>
+<text x="500" y="306">• 42 quan sát, cùng thứ tự và hệ số · lịch sử 10 khung</text>
+<text x="500" y="326">• Chính sách chạy 50 Hz · Kp, Kd giống nhau</text>
+</g>
+</svg>

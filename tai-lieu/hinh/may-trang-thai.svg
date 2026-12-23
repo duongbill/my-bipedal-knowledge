@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-label="Máy trạng thái idle, zero, stand, walk và nút tay cầm chuyển trạng thái">
+<style>.sv-t{font:600 13px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-m{font:400 11.5px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5b6170}.sv-b{font:800 18px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-k{font:800 12px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#fff}</style>
+<defs><marker id="mt-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#12304b"/></marker></defs>
+<rect x="8" y="8" width="864" height="364" rx="16" fill="#fdf6e6"/>
+<!-- nút tay cầm: hình tròn màu -->
+<!-- trạng thái -->
+<g text-anchor="middle">
+ <g transform="translate(120 230)"><rect x="-80" y="-36" width="160" height="72" rx="36" fill="#e4ecf5" stroke="#1b4f7d" stroke-width="2.5"/><text y="-2" class="sv-b">idle</text><text y="18" class="sv-m">Kp = Kd = 0, thả lỏng</text></g>
+ <g transform="translate(330 90)"><rect x="-80" y="-36" width="160" height="72" rx="36" fill="#fff" stroke="#12304b" stroke-width="2.5"/><text y="-2" class="sv-b">zero</text><text y="18" class="sv-m">PD về góc 0 (chân thẳng)</text></g>
+ <g transform="translate(540 230)"><rect x="-80" y="-36" width="160" height="72" rx="36" fill="#ffe7c2" stroke="#c4470d" stroke-width="2.5"/><text y="-2" class="sv-b">stand</text><text y="18" class="sv-m">PD về tư thế đứng</text></g>
+ <g transform="translate(770 230)"><rect x="-80" y="-36" width="160" height="72" rx="36" fill="#e2f4e4" stroke="#157347" stroke-width="2.5"/><text y="-2" class="sv-b">walk</text><text y="18" class="sv-m">chính sách RL</text></g>
+</g>
+<!-- cạnh -->
+<g fill="none" stroke="#12304b" stroke-width="2">
+ <path d="M150 196C170 130 210 100 246 96" marker-end="url(#mt-m)"/>
+ <path d="M262 124C230 160 200 190 182 198" marker-end="url(#mt-m)"/>
+ <path d="M414 96C460 100 500 140 518 192" marker-end="url(#mt-m)"/>
+ <path d="M490 198C460 160 430 130 398 122" marker-end="url(#mt-m)"/>
+ <path d="M470 258C380 300 260 300 172 262" marker-end="url(#mt-m)"/>
+ <path d="M620 218h66" marker-end="url(#mt-m)"/>
+ <path d="M690 244h-66" marker-end="url(#mt-m)"/>
+</g>
+<!-- nhãn nút -->
+<g text-anchor="middle">
+ <circle cx="178" cy="132" r="13" fill="#b42318"/><text x="178" y="137" class="sv-k">B</text>
+ <rect x="196" y="164" width="50" height="22" rx="11" fill="#5b6170"/><text x="221" y="179" class="sv-k" style="font-size:10px">START</text>
+ <circle cx="486" cy="128" r="13" fill="#157347"/><text x="486" y="133" class="sv-k">A</text>
+ <circle cx="440" cy="168" r="13" fill="#b42318"/><text x="440" y="173" class="sv-k">B</text>
+ <rect x="296" y="276" width="50" height="22" rx="11" fill="#5b6170"/><text x="321" y="291" class="sv-k" style="font-size:10px">START</text>
+ <circle cx="655" cy="204" r="13" fill="#1b4f7d"/><text x="655" y="209" class="sv-k">X</text>
+ <circle cx="655" cy="262" r="13" fill="#157347"/><text x="655" y="267" class="sv-k">A</text>
+</g>
+<!-- cấm -->
+<path d="M770 266C770 372 120 372 120 266" fill="none" stroke="#b42318" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/>
+<g transform="translate(445 346)"><circle r="14" fill="#fde6df" stroke="#b42318" stroke-width="2"/><path d="M-6-6l12 12M6-6l-6 6-6 6" stroke="#b42318" stroke-width="3" stroke-linecap="round"/></g>
+<text x="620" y="56" class="sv-t" style="fill:#b42318">✕ walk → idle: KHÔNG được</text>
+<text x="620" y="74" class="sv-m">(đường đứt đỏ) phải bấm A về stand trước</text>
+<text x="28" y="40" class="sv-t">Bắt đầu ở idle. Hai lần chuyển phải cách nhau ≥ 1 giây. Chuyển PD mất 2 giây (nội suy).</text>
+</svg>

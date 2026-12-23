@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" role="img" aria-label="Việc RLController làm trong mỗi chu kỳ 1 ms">
+<style>.sv-t{font:600 13px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-m{font:400 11.5px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5b6170}.sv-b{font:800 15px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-k{font:800 12px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#fff}</style>
+<defs><marker id="ck1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#12304b"/></marker></defs>
+<rect x="8" y="8" width="864" height="254" rx="16" fill="#fdf6e6"/>
+<text x="28" y="38" class="sv-b">RLController trong mỗi mili-giây</text>
+<g text-anchor="middle">
+<g transform="translate(110 120)"><rect x="-86" y="-42" width="172" height="84" rx="12" fill="#e4ecf5"/><circle cy="-42" r="13" fill="#1b4f7d"/><text y="-37" class="sv-k">1</text><text y="-8" class="sv-t">Đọc trạng thái</text><text y="10" class="sv-m">góc, vận tốc khớp</text><text y="26" class="sv-m">IMU → trọng lực chiếu</text></g>
+<g transform="translate(330 120)"><rect x="-96" y="-42" width="192" height="84" rx="12" fill="#fcc038"/><circle cy="-42" r="13" fill="#c4470d"/><text y="-37" class="sv-k">2</text><text y="-8" class="sv-t">Chỉ khi đếm % 20 = 0</text><text y="10" class="sv-m" style="fill:#12243a">dựng 42 quan sát, dịch lịch sử</text><text y="26" class="sv-m" style="fill:#12243a">encoder → actor → 10 hành động</text></g>
+<g transform="translate(560 120)"><rect x="-96" y="-42" width="192" height="84" rx="12" fill="#e2f4e4"/><circle cy="-42" r="13" fill="#157347"/><text y="-37" class="sv-k">3</text><text y="-8" class="sv-t">Tính lệnh khớp</text><text y="10" class="sv-m">q* = mặc định + 0,25·a</text><text y="26" class="sv-m">qua lọc Butterworth 16 Hz</text></g>
+<g transform="translate(774 120)"><rect x="-78" y="-42" width="156" height="84" rx="12" fill="#12304b"/><circle cy="-42" r="13" fill="#fcc038"/><text y="-37" class="sv-k" style="fill:#12304b">4</text><text y="-8" class="sv-t" style="fill:#fff">Gửi /joint_cmd</text><text y="10" class="sv-m" style="fill:#d5dde6">q*, vận tốc 0,</text><text y="26" class="sv-m" style="fill:#d5dde6">Kp, Kd</text></g>
+</g>
+<path d="M196 120h34" stroke="#12304b" stroke-width="2" marker-end="url(#ck1-m)"/><path d="M426 120h34" stroke="#12304b" stroke-width="2" marker-end="url(#ck1-m)"/><path d="M656 120h38" stroke="#12304b" stroke-width="2" marker-end="url(#ck1-m)"/>
+<path d="M774 162v40H110v-36" fill="none" stroke="#157347" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ck1-m)"/>
+<text x="440" y="226" text-anchor="middle" class="sv-m">MuJoCo tiến 1 ms rồi trả /joint_states, /imu/data → chu kỳ sau. 19 lần trong 20, bước 2 được bỏ qua: hành động cũ vẫn được lọc và gửi lại.</text>
+</svg>

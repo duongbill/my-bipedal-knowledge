@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" role="img" aria-label="Chuỗi động học một chân: base_link, hông pitch, hông roll, hông yaw, gối, cổ chân">
+<style>.sv-t{font:600 13px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-m{font:400 11.5px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5b6170}.sv-b{font:800 14px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-c{font:600 12px ui-monospace,Consolas,monospace}</style>
+<defs><marker id="ck-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#12304b"/></marker></defs>
+<rect x="8" y="8" width="864" height="284" rx="16" fill="#fdf6e6"/>
+<text x="28" y="38" class="sv-b">Một chân = 5 khớp nối tiếp (chân phải giống hệt, đối xứng)</text>
+<!-- base -->
+<rect x="24" y="70" width="104" height="70" rx="12" fill="#12304b"/><text x="76" y="101" text-anchor="middle" class="sv-b" style="fill:#fcc038">base_link</text><text x="76" y="121" text-anchor="middle" class="sv-m" style="fill:#d5dde6">thân 1,29 kg</text>
+<g text-anchor="middle">
+ <!-- 5 khớp -->
+ <g transform="translate(206 105)"><circle r="34" fill="#fff" stroke="#c4470d" stroke-width="3"/><text y="-4" class="sv-t">hông</text><text y="13" class="sv-t">pitch</text><text y="62" class="sv-c" fill="#1b4f7d">trục +y</text><text y="80" class="sv-m">gập/duỗi đùi</text><text y="98" class="sv-m">RS02 · 17 N·m</text><text y="116" class="sv-m">khớp số 0 / 5</text></g>
+ <g transform="translate(346 105)"><circle r="34" fill="#fff" stroke="#c4470d" stroke-width="3"/><text y="-4" class="sv-t">hông</text><text y="13" class="sv-t">roll</text><text y="62" class="sv-c" fill="#1b4f7d">trục −x</text><text y="80" class="sv-m">dạng/khép chân</text><text y="98" class="sv-m">RS02 · 17 N·m</text><text y="116" class="sv-m">khớp số 1 / 6</text></g>
+ <g transform="translate(486 105)"><circle r="34" fill="#fff" stroke="#1b4f7d" stroke-width="3"/><text y="-4" class="sv-t">hông</text><text y="13" class="sv-t">yaw</text><text y="62" class="sv-c" fill="#1b4f7d">trục +z</text><text y="80" class="sv-m">xoay mũi chân</text><text y="98" class="sv-m">RS05 · 6 N·m</text><text y="116" class="sv-m">khớp số 2 / 7</text></g>
+ <g transform="translate(626 105)"><circle r="34" fill="#fff" stroke="#157347" stroke-width="3"/><text y="5" class="sv-t">gối</text><text y="62" class="sv-c" fill="#1b4f7d">trục −y</text><text y="80" class="sv-m">gập gối</text><text y="98" class="sv-m">RS00 · 14 N·m</text><text y="116" class="sv-m">khớp số 3 / 8</text></g>
+ <g transform="translate(766 105)"><circle r="34" fill="#fff" stroke="#157347" stroke-width="3"/><text y="-4" class="sv-t">cổ chân</text><text y="13" class="sv-t">pitch</text><text y="62" class="sv-c" fill="#1b4f7d">trục +y</text><text y="80" class="sv-m">gập bàn chân</text><text y="98" class="sv-m">RS00 · 14 N·m</text><text y="116" class="sv-m">khớp số 4 / 9</text></g>
+</g>
+<path d="M128 105h38" stroke="#12304b" stroke-width="2.5" marker-end="url(#ck-m)"/><path d="M240 105h68" stroke="#12304b" stroke-width="2.5" marker-end="url(#ck-m)"/><path d="M380 105h68" stroke="#12304b" stroke-width="2.5" marker-end="url(#ck-m)"/><path d="M520 105h68" stroke="#12304b" stroke-width="2.5" marker-end="url(#ck-m)"/><path d="M660 105h68" stroke="#12304b" stroke-width="2.5" marker-end="url(#ck-m)"/>
+<g class="sv-m" text-anchor="middle"><text x="276" y="96">khâu ngắn</text><text x="556" y="96">đùi 0,19 m</text><text x="696" y="96">cẳng 0,15 m</text></g>
+<text x="440" y="270" text-anchor="middle" class="sv-m">Số khớp "0 / 5" = vị trí trong vector 10 phần tử (chân trái / chân phải). Dấu của trục lấy đúng theo URDF: quay theo chiều dương của trục là góc dương.</text>
+</svg>

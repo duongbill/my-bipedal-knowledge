@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" role="img" aria-label="Vector 42 quan sát chia thành bảy nhóm">
+<style>.sv-t{font:600 12.5px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-m{font:400 11px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5b6170}.sv-b{font:800 15px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-n{font:600 9.5px ui-monospace,Consolas,monospace;fill:#5b6170}</style>
+<rect x="8" y="8" width="864" height="284" rx="16" fill="#fdf6e6"/>
+<text x="28" y="38" class="sv-b">Mỗi 20 ms chính sách "nhìn thấy" đúng 42 con số này</text>
+<!-- ô: x = 40 + 19*i, rộng 17 -->
+<g stroke="#fff" stroke-width="1.5">
+<g fill="#1b4f7d"><rect x="40" y="70" width="19" height="44"/><rect x="59" y="70" width="19" height="44"/><rect x="78" y="70" width="19" height="44"/></g>
+<g fill="#6a8fbf"><rect x="97" y="70" width="19" height="44"/><rect x="116" y="70" width="19" height="44"/><rect x="135" y="70" width="19" height="44"/></g>
+<g fill="#c4470d"><rect x="154" y="70" width="19" height="44"/><rect x="173" y="70" width="19" height="44"/><rect x="192" y="70" width="19" height="44"/><rect x="211" y="70" width="19" height="44"/><rect x="230" y="70" width="19" height="44"/><rect x="249" y="70" width="19" height="44"/><rect x="268" y="70" width="19" height="44"/><rect x="287" y="70" width="19" height="44"/><rect x="306" y="70" width="19" height="44"/><rect x="325" y="70" width="19" height="44"/></g>
+<g fill="#f7a41f"><rect x="344" y="70" width="19" height="44"/><rect x="363" y="70" width="19" height="44"/><rect x="382" y="70" width="19" height="44"/><rect x="401" y="70" width="19" height="44"/><rect x="420" y="70" width="19" height="44"/><rect x="439" y="70" width="19" height="44"/><rect x="458" y="70" width="19" height="44"/><rect x="477" y="70" width="19" height="44"/><rect x="496" y="70" width="19" height="44"/><rect x="515" y="70" width="19" height="44"/></g>
+<g fill="#157347"><rect x="534" y="70" width="19" height="44"/><rect x="553" y="70" width="19" height="44"/><rect x="572" y="70" width="19" height="44"/><rect x="591" y="70" width="19" height="44"/><rect x="610" y="70" width="19" height="44"/><rect x="629" y="70" width="19" height="44"/><rect x="648" y="70" width="19" height="44"/><rect x="667" y="70" width="19" height="44"/><rect x="686" y="70" width="19" height="44"/><rect x="705" y="70" width="19" height="44"/></g>
+<g fill="#8a5cc2"><rect x="724" y="70" width="19" height="44"/><rect x="743" y="70" width="19" height="44"/></g>
+<g fill="#12304b"><rect x="762" y="70" width="19" height="44"/><rect x="781" y="70" width="19" height="44"/><rect x="800" y="70" width="19" height="44"/><rect x="819" y="70" width="19" height="44"/></g>
+</g>
+<g class="sv-n" text-anchor="middle"><text x="49" y="64">0</text><text x="106" y="64">3</text><text x="163" y="64">6</text><text x="353" y="64">16</text><text x="543" y="64">26</text><text x="733" y="64">36</text><text x="771" y="64">38</text><text x="829" y="64">41</text></g>
+<!-- ngoặc + nhãn -->
+<g fill="none" stroke="#5b6170"><path d="M42 122v6h112v-6M156 122v6h188v-6M346 122v6h188v-6M536 122v6h188v-6M726 122v6h36v-6M764 122v6h74v-6"/></g>
+<g text-anchor="middle">
+<text x="70" y="148" class="sv-t">IMU</text><text x="70" y="164" class="sv-m">ω ×0,25 | g</text><text x="70" y="180" class="sv-m">3 + 3</text>
+<text x="249" y="148" class="sv-t">Góc khớp − mặc định</text><text x="249" y="164" class="sv-m">×1 · 10 khớp</text>
+<text x="439" y="148" class="sv-t">Vận tốc khớp</text><text x="439" y="164" class="sv-m">×0,05 · 10 khớp</text>
+<text x="629" y="148" class="sv-t">Hành động trước</text><text x="629" y="164" class="sv-m">10 số thô</text>
+<text x="744" y="148" class="sv-t">Pha</text><text x="744" y="164" class="sv-m">sin, cos</text>
+<text x="800" y="148" class="sv-t">Lệnh dáng đi</text><text x="800" y="164" class="sv-m">f, offset, dur, h</text>
+</g>
+<!-- ghép -->
+<rect x="40" y="206" width="380" height="66" rx="12" fill="#fff" stroke="#1b4f7d" stroke-width="1.5"/>
+<text x="56" y="230" class="sv-t">Encoder nhìn 10 khung gần nhất</text>
+<text x="56" y="250" class="sv-m">10 × 42 = 420 số → đoán vận tốc thân (3 số)</text>
+<text x="56" y="265" class="sv-m">vì robot thật không đo trực tiếp được vận tốc</text>
+<rect x="440" y="206" width="398" height="66" rx="12" fill="#12304b"/>
+<text x="456" y="230" class="sv-t" style="fill:#fcc038">Actor nhận 48 số</text>
+<g transform="translate(456 242)"><rect width="40" height="20" rx="4" fill="#8a5cc2"/><text x="20" y="14" text-anchor="middle" class="sv-n" style="fill:#fff">3</text><rect x="44" width="240" height="20" rx="4" fill="#f7a41f"/><text x="164" y="14" text-anchor="middle" class="sv-n" style="fill:#12243a">42 quan sát (khung hiện tại)</text><rect x="288" width="80" height="20" rx="4" fill="#157347"/><text x="328" y="14" text-anchor="middle" class="sv-n" style="fill:#fff">vx vy ωz</text></g>
+<text x="456" y="285" class="sv-m" style="fill:#d5dde6;font-size:10px">ước lượng | quan sát | lệnh</text>
+</svg>

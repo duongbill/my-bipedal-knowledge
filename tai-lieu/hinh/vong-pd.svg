@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" role="img" aria-label="Sơ đồ khối bộ điều khiển PD của một khớp">
+<style>.sv-t{font:600 13px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-m{font:400 11.5px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5b6170}.sv-b{font:800 15px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-f{font:italic 600 15px 'Cambria Math','Times New Roman',serif;fill:#12243a}</style>
+<defs><marker id="pd-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#12304b"/></marker></defs>
+<rect x="8" y="8" width="864" height="274" rx="16" fill="#fdf6e6"/>
+<!-- đầu vào -->
+<rect x="24" y="58" width="128" height="58" rx="10" fill="#fcc038"/><text x="88" y="83" text-anchor="middle" class="sv-b">q* góc đích</text><text x="88" y="102" text-anchor="middle" class="sv-m" style="fill:#12243a">từ tư thế / chính sách</text>
+<circle cx="214" cy="87" r="20" fill="#fff" stroke="#12304b" stroke-width="2"/><text x="214" y="93" text-anchor="middle" class="sv-b">Σ</text><text x="190" y="76" class="sv-t">+</text><text x="219" y="124" class="sv-t">−</text>
+<path d="M152 87h38" stroke="#12304b" stroke-width="2" marker-end="url(#pd-m)"/>
+<rect x="278" y="62" width="104" height="50" rx="10" fill="#fff" stroke="#c4470d" stroke-width="2"/><text x="330" y="93" text-anchor="middle" class="sv-f">Kp · e</text>
+<path d="M234 87h40" stroke="#12304b" stroke-width="2" marker-end="url(#pd-m)"/><text x="248" y="80" class="sv-f" style="font-size:13px">e</text>
+<rect x="278" y="146" width="104" height="50" rx="10" fill="#fff" stroke="#1b4f7d" stroke-width="2"/><text x="330" y="177" text-anchor="middle" class="sv-f">−Kd · q̇</text>
+<circle cx="440" cy="130" r="20" fill="#fff" stroke="#12304b" stroke-width="2"/><text x="440" y="136" text-anchor="middle" class="sv-b">Σ</text>
+<path d="M382 87c30 0 44 10 50 24" fill="none" stroke="#12304b" stroke-width="2" marker-end="url(#pd-m)"/>
+<path d="M382 171c30 0 44-10 50-24" fill="none" stroke="#12304b" stroke-width="2" marker-end="url(#pd-m)"/>
+<rect x="490" y="105" width="110" height="50" rx="10" fill="#fde6df" stroke="#b42318" stroke-width="2"/><text x="545" y="127" text-anchor="middle" class="sv-t">kẹp mô-men</text><text x="545" y="144" text-anchor="middle" class="sv-m">±17 / 6 / 14 N·m</text>
+<path d="M460 130h26" stroke="#12304b" stroke-width="2" marker-end="url(#pd-m)"/><text x="463" y="120" class="sv-f" style="font-size:13px">τ</text>
+<rect x="644" y="98" width="140" height="64" rx="12" fill="#12304b"/><text x="714" y="126" text-anchor="middle" class="sv-b" style="fill:#fcc038">khớp + chân</text><text x="714" y="146" text-anchor="middle" class="sv-m" style="fill:#d5dde6">quán tính, trọng lực</text>
+<path d="M600 130h40" stroke="#12304b" stroke-width="2" marker-end="url(#pd-m)"/>
+<!-- phản hồi -->
+<path d="M784 130h40v100H214v-120" fill="none" stroke="#157347" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#pd-m)"/>
+<path d="M800 230v-16H330v-14" fill="none" stroke="#157347" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#pd-m)"/>
+<text x="520" y="250" text-anchor="middle" class="sv-t" style="fill:#157347">phản hồi: góc q và vận tốc q̇ đo được (encoder động cơ)</text>
+<!-- công thức -->
+<text x="24" y="40" class="sv-f" style="font-size:17px">τ = Kp·(q* − q) + Kd·(0 − q̇)</text>
+<text x="300" y="40" class="sv-m">Kp như lò xo kéo về góc đích, Kd như giảm chấn hãm dao động. Mybipedal đặt vận tốc đích = 0.</text>
+</svg>

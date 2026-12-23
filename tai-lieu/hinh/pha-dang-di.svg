@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" role="img" aria-label="Pha dáng đi: hai chân lệch pha 0,5, mỗi chân trụ một nửa chu kỳ">
+<style>.sv-t{font:600 13px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-m{font:400 11.5px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5b6170}.sv-b{font:800 15px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-w{font:700 12px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#fff}</style>
+<rect x="8" y="8" width="864" height="314" rx="16" fill="#fdf6e6"/>
+<text x="28" y="38" class="sv-b">Một chu kỳ bước: pha φ chạy từ 0 đến 1 (tần số 0,8 Hz → 1,25 giây)</text>
+<!-- trục pha: x = 160 + 640*φ -->
+<path d="M160 270H800" stroke="#5b6170"/>
+<g class="sv-m" text-anchor="middle"><text x="160" y="288">0</text><text x="320" y="288">0,25</text><text x="480" y="288">0,5</text><text x="640" y="288">0,75</text><text x="800" y="288">1</text><text x="830" y="274">φ</text></g>
+<g stroke="#5b6170"><path d="M160 266v8M320 266v8M480 266v8M640 266v8M800 266v8"/></g>
+<!-- chân 1 -->
+<text x="28" y="86" class="sv-t">Chân thứ nhất</text><text x="28" y="104" class="sv-m">chỉ số = φ</text>
+<rect x="160" y="70" width="320" height="34" rx="6" fill="#1b4f7d"/><text x="320" y="92" text-anchor="middle" class="sv-w">TRỤ (chạm đất)</text>
+<rect x="480" y="70" width="320" height="34" rx="6" fill="#fcc038"/><text x="640" y="92" text-anchor="middle" class="sv-t">BAY (nhấc chân)</text>
+<path d="M480 70C540 30 740 30 800 70" fill="none" stroke="#c4470d" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="640" y="63" text-anchor="middle" class="sv-m" style="fill:#c4470d">cao nhất 0,06–0,12 m</text>
+<!-- chân 2 -->
+<text x="28" y="144" class="sv-t">Chân thứ hai</text><text x="28" y="162" class="sv-m">chỉ số = φ + 0,5</text>
+<rect x="160" y="128" width="320" height="34" rx="6" fill="#fcc038"/><text x="320" y="150" text-anchor="middle" class="sv-t">BAY (nhấc chân)</text>
+<rect x="480" y="128" width="320" height="34" rx="6" fill="#1b4f7d"/><text x="640" y="150" text-anchor="middle" class="sv-w">TRỤ (chạm đất)</text>
+<!-- sin cos -->
+<text x="28" y="206" class="sv-t">Đưa vào</text><text x="28" y="222" class="sv-m">quan sát</text>
+<path d="M160 214C213 182 267 182 320 182S427 182 480 214S587 246 640 246S747 246 800 214" fill="none" stroke="#c4470d" stroke-width="2.5"/>
+<path d="M160 182C213 182 267 182 320 214S427 246 480 246S587 246 640 214S747 182 800 182" fill="none" stroke="#157347" stroke-width="2.5"/>
+<text x="808" y="218" class="sv-t" style="fill:#c4470d">sin 2πφ</text><text x="808" y="186" class="sv-t" style="fill:#157347">cos 2πφ</text>
+<text x="440" y="312" text-anchor="middle" class="sv-m">offset 0,5 → hai chân luôn ngược pha · duration 0,5 → mỗi chân trụ đúng nửa chu kỳ · chính sách nhìn sin, cos chứ không nhìn φ để không bị "nhảy" ở 1 → 0</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" role="img" aria-label="Một bước chính sách 20 ms: Isaac Lab chia 4 bước vật lý 5 ms, deploy chia 20 chu kỳ 1 ms">
+<style>.sv-t{font:600 13px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-m{font:400 11.5px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5b6170}.sv-b{font:800 14px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}</style>
+<defs><marker id="tg-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#c4470d"/></marker></defs>
+<rect x="8" y="8" width="864" height="314" rx="16" fill="#fdf6e6"/>
+<text x="28" y="38" class="sv-b">Một bước chính sách = 20 ms (50 Hz)</text>
+<!-- trục -->
+<g class="sv-m" text-anchor="middle"><text x="140" y="296">0</text><text x="320" y="296">5</text><text x="500" y="296">10</text><text x="680" y="296">15</text><text x="860" y="296" text-anchor="end">20 ms</text></g>
+<path d="M140 280H860" stroke="#5b6170"/>
+<g stroke="#5b6170"><path d="M140 276v8M320 276v8M500 276v8M680 276v8M860 276v8"/></g>
+<!-- Isaac -->
+<text x="28" y="92" class="sv-t">Isaac Lab</text><text x="28" y="110" class="sv-m">dt 5 ms ×</text><text x="28" y="126" class="sv-m">decimation 4</text>
+<g fill="#e4ecf5" stroke="#1b4f7d" stroke-width="1.5"><rect x="140" y="72" width="176" height="56" rx="8"/><rect x="320" y="72" width="176" height="56" rx="8"/><rect x="500" y="72" width="176" height="56" rx="8"/><rect x="680" y="72" width="176" height="56" rx="8"/></g>
+<g class="sv-t" text-anchor="middle"><text x="228" y="98">bước vật lý 1</text><text x="408" y="98">bước vật lý 2</text><text x="588" y="98">bước vật lý 3</text><text x="768" y="98">bước vật lý 4</text></g>
+<g class="sv-m" text-anchor="middle"><text x="228" y="116">PD giải trong PhysX</text><text x="408" y="116">PD giải trong PhysX</text><text x="588" y="116">PD giải trong PhysX</text><text x="768" y="116">PD giải trong PhysX</text></g>
+<rect x="140" y="134" width="360" height="14" rx="4" fill="#ffe7c2"/><text x="146" y="145" class="sv-m" style="font-size:10.5px">trễ động cơ ngẫu nhiên 0–4 bước (0–20 ms)</text>
+<!-- deploy -->
+<text x="28" y="196" class="sv-t">Deploy</text><text x="28" y="214" class="sv-m">1 ms ×</text><text x="28" y="230" class="sv-m">decimation 20</text>
+<g id="tg-o" fill="#e2f4e4" stroke="#157347" stroke-width="1">
+<rect x="140" y="180" width="34" height="46" rx="4" fill="#fcc038" stroke="#c4470d"/><rect x="176" y="180" width="34" height="46" rx="4"/><rect x="212" y="180" width="34" height="46" rx="4"/><rect x="248" y="180" width="34" height="46" rx="4"/><rect x="284" y="180" width="34" height="46" rx="4"/><rect x="320" y="180" width="34" height="46" rx="4"/><rect x="356" y="180" width="34" height="46" rx="4"/><rect x="392" y="180" width="34" height="46" rx="4"/><rect x="428" y="180" width="34" height="46" rx="4"/><rect x="464" y="180" width="34" height="46" rx="4"/><rect x="500" y="180" width="34" height="46" rx="4"/><rect x="536" y="180" width="34" height="46" rx="4"/><rect x="572" y="180" width="34" height="46" rx="4"/><rect x="608" y="180" width="34" height="46" rx="4"/><rect x="644" y="180" width="34" height="46" rx="4"/><rect x="680" y="180" width="34" height="46" rx="4"/><rect x="716" y="180" width="34" height="46" rx="4"/><rect x="752" y="180" width="34" height="46" rx="4"/><rect x="788" y="180" width="34" height="46" rx="4"/><rect x="824" y="180" width="34" height="46" rx="4"/>
+</g>
+<text x="157" y="208" text-anchor="middle" class="sv-b" style="font-size:12px">AI</text>
+<text x="500" y="250" text-anchor="middle" class="sv-m">mỗi ô 1 ms: đọc cảm biến → lọc thông thấp → gửi /joint_cmd → MuJoCo tiến 1 bước (PD tính trong SimModule)</text>
+<!-- chú thích AI -->
+<text x="186" y="172" class="sv-t" style="fill:#c4470d">← ô vàng "AI": dựng 42 quan sát, chạy encoder + actor (ONNX)</text>
+
+</svg>

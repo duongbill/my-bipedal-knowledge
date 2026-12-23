@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" role="img" aria-label="Vòng lặp học tăng cường: chính sách, môi trường, phần thưởng và cập nhật PPO">
+<style>.sv-t{font:600 13px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}.sv-m{font:400 11.5px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#5b6170}.sv-b{font:800 16px 'Be Vietnam Pro','Segoe UI',sans-serif;fill:#12243a}</style>
+<defs><marker id="rl-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#12304b"/></marker>
+<g id="rl-rb"><rect x="-9" y="-36" width="18" height="15" rx="3" fill="#fcc038" stroke="#12304b" stroke-width="1.6"/><path d="M-4-21l-1 10 1 10M4-21l1 10-1 10" fill="none" stroke="#12304b" stroke-width="2.6" stroke-linecap="round"/></g></defs>
+<rect x="8" y="8" width="864" height="304" rx="16" fill="#fdf6e6"/>
+<!-- agent -->
+<rect x="40" y="70" width="230" height="140" rx="16" fill="#12304b"/>
+<text x="155" y="104" text-anchor="middle" class="sv-b" style="fill:#fcc038">Chính sách π</text>
+<text x="155" y="126" text-anchor="middle" class="sv-m" style="fill:#d5dde6">mạng nơ-ron actor</text>
+<g fill="#fcc038" opacity=".9"><circle cx="105" cy="160" r="6"/><circle cx="105" cy="182" r="6"/><circle cx="155" cy="150" r="6"/><circle cx="155" cy="171" r="6"/><circle cx="155" cy="192" r="6"/><circle cx="205" cy="160" r="6"/><circle cx="205" cy="182" r="6"/></g>
+<g stroke="#fcc038" stroke-width=".8" opacity=".5"><path d="M105 160L155 150M105 160L155 171M105 160L155 192M105 182L155 150M105 182L155 171M105 182L155 192M155 150L205 160M155 171L205 160M155 192L205 160M155 150L205 182M155 171L205 182M155 192L205 182"/></g>
+<!-- env -->
+<rect x="560" y="60" width="290" height="160" rx="16" fill="#fff" stroke="#1b4f7d" stroke-width="2"/>
+<text x="705" y="88" text-anchor="middle" class="sv-b">Môi trường Isaac Lab</text>
+<text x="705" y="108" text-anchor="middle" class="sv-m">4096 robot chạy song song trên GPU</text>
+<g transform="translate(600 190)"><use href="#rl-rb"/></g><g transform="translate(636 190)"><use href="#rl-rb"/></g><g transform="translate(672 190) rotate(70)"><use href="#rl-rb"/></g><g transform="translate(708 190)"><use href="#rl-rb"/></g><g transform="translate(744 190)"><use href="#rl-rb"/></g><g transform="translate(780 190)"><use href="#rl-rb"/></g><g transform="translate(816 190)"><use href="#rl-rb"/></g>
+<path d="M580 192h256" stroke="#ecdcb9" stroke-width="3"/>
+<!-- mũi tên -->
+<path d="M270 100C380 60 460 60 556 96" fill="none" stroke="#c4470d" stroke-width="3" marker-end="url(#rl-m)"/>
+<text x="413" y="62" text-anchor="middle" class="sv-t" style="fill:#c4470d">hành động a: 10 góc khớp</text>
+<path d="M556 170C460 210 380 210 274 176" fill="none" stroke="#1b4f7d" stroke-width="3" marker-end="url(#rl-m)"/>
+<text x="413" y="184" text-anchor="middle" class="sv-t" style="fill:#1b4f7d">quan sát s: 42 số (× 10 khung)</text>
+<path d="M556 200C450 268 330 262 240 214" fill="none" stroke="#157347" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#rl-m)"/>
+<text x="413" y="290" text-anchor="middle" class="sv-t" style="fill:#157347">phần thưởng r: tổng 31 thành phần</text>
+<!-- PPO -->
+<rect x="40" y="236" width="230" height="56" rx="12" fill="#ffe7c2"/>
+<text x="155" y="259" text-anchor="middle" class="sv-t">PPO cập nhật sau mỗi 24 bước</text>
+<text x="155" y="278" text-anchor="middle" class="sv-m">24 × 4096 = 98 304 mẫu · 5 epoch × 4 lô</text>
+<text x="28" y="38" class="sv-t">Mỗi 20 ms: nhìn → hành động → nhận điểm. Lặp 15 000 vòng cập nhật.</text>
+</svg>

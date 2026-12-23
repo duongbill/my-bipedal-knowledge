@@ -1,0 +1,20 @@
+{
+  "name": "my-bipedal-knowledge",
+  "version": "1.0.0",
+  "description": "Web học liệu My Bipedal",
+  "scripts": {
+    "build": "node tools/build-tai-lieu.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duongbill/my-bipedal-knowledge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/duongbill/my-bipedal-knowledge/issues"
+  },
+  "homepage": "https://github.com/duongbill/my-bipedal-knowledge#readme",
+  "devDependencies": {
+    "marked": "^18.4.4"
+  },
+  "private": true
+}

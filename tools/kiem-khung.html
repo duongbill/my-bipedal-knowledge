@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>kiem</title>
+<style>body{margin:0;background:#888}iframe{border:0;display:block;background:#fff}#kq{position:absolute;left:-9999px}</style>
+<iframe id="f"></iframe><pre id="kq">CHUA</pre>
+<script>
+// Khung kiểm responsive, dùng với tools/kiem-responsive.py: ?u=<hash>&w=&h=&cuon=<px>
+const p = new URLSearchParams(location.search), w = +p.get('w'), h = +p.get('h');
+f.width = w; f.height = h; f.src = '../index.html' + (p.get('u') || '#/');
+f.onload = () => setTimeout(() => {
+  const d = f.contentDocument, W = d.documentElement.clientWidth, out = [];
+  const cuon = +p.get('cuon') || 0; if (cuon) f.contentWindow.scrollTo(0, cuon);
+  if (d.documentElement.scrollWidth > W + 1) out.push('TRAN-TRANG scrollWidth=' + d.documentElement.scrollWidth + ' > ' + W);
+  const coCuon = el => { for (let x = el.parentElement; x && x !== d.body; x = x.parentElement) { const o = getComputedStyle(x).overflowX; if (o !== 'visible') return true } return false };
+  const seen = new Set();
+  for (const el of d.body.querySelectorAll('*')) {
+    const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.position === 'fixed' && el.hidden) continue;
+    if ((r.right > W + 1 || r.left < -1) && !coCuon(el)) {
+      const k = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : '');
+      if (!seen.has(k)) { seen.add(k); out.push('TRAN ' + k + ' [' + Math.round(r.left) + ',' + Math.round(r.right) + ']') }
+    }
+  }
+  // Chữ bị cắt: phần tử không cho xuống dòng mà nội dung rộng hơn khung
+  for (const el of d.body.querySelectorAll('a,button,h1,h2,h3,p,span,b,small,label,th,td')) {
+    const r = el.getBoundingClientRect(); if (!r.width) continue;
+    if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflowX === 'hidden' && el.clientWidth) out.push('CAT ' + el.tagName + '.' + el.className + ' "' + el.textContent.trim().slice(0, 30) + '"');
+  }
+  kq.textContent = out.slice(0, 15).join('\n') || 'OK';
+}, 2500);
+</script>
