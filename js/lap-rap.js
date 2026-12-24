@@ -58,7 +58,7 @@ window.trangLapRap = async app => {
   $('[data-v=giup]').disabled = $('[data-v=het]').disabled = n == BP.length; $('[data-v=het]').textContent = hen ? 'Dừng' : 'Tự lắp hết'; $('[data-v=lai]').disabled = !n }
  function boChon() { chon = null; xem = null }
  function lap(b, xa) { da.add(b.id); bay[b.id] = calm ? 0 : xa; boChon(); bao.hidden = true; noi(the(b)); if (da.size > BP.length) xong(); ve() }
- function xong() { dungTuLap(); bao.innerHTML = `<b>Lắp xong! Robot nặng ${KG(tong)}</b>`; const b = document.createElement('a'); b.className = 'nut'; b.href = '#/san-choi'; b.textContent = 'Lái thử'; bao.append(b); bao.hidden = false }
+ function xong() { dungTuLap(); bao.innerHTML = `<b>Lắp xong! Robot nặng ${KG(tong)}</b>`; const b = document.createElement('a'); b.className = 'nut'; b.href = '#/san-choi'; b.textContent = 'Lái thử'; const p = document.createElement('a'); p.className = 'nut phu'; p.href = `#/lap-trinh/${sessionStorage.phieuLap || 'co-the-robot'}/code`; p.textContent = 'Điền phiếu bài học'; bao.append(b, ' ', p); bao.hidden = false }
  function thao(b) { dungTuLap(); da.delete(b.id); boChon(); bao.hidden = true; noi(`<p>Đã tháo ${hoaDau(b.ten)}.</p>`); ve() }
  function chuaDuoc(k) { let b = conLai(k)[0]; while (!du(b)) b = B[da.has(b.cha) ? b.can : b.cha]; noi(`<b>Chưa lắp được ${hoaDau(tenLoai(k))}</b><p>Nó cần chỗ để gắn vào. Hãy lắp ${hoaDau(b.ten)} trước.</p>`) }
  const chonLoai = k => { dungTuLap(); xem = null; if (!choTrong(k).length) { chon = null; chuaDuoc(k); return ve() } chon = k; const c = choTrong(k); noi(`<b>${tenLoai(k)}</b><p>${c.length > 1 ? `Có ${c.length} chỗ đang sáng màu cam. Bấm vào một chỗ để lắp.` : 'Bấm vào chỗ sáng màu cam, hoặc bấm lại bộ phận này, để lắp.'}</p>`); ve() };

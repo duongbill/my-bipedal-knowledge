@@ -159,8 +159,11 @@ async def turn(degrees, speed=0.8):
     """Xoay tại chỗ một góc (độ, dương là sang trái), dùng góc yaw của IMU."""
     can, truoc, da_xoay = _so(degrees, "Góc xoay"), get_imu().yaw, 0.0
     het_gio = get_time() + 5 + abs(math.radians(can)) / 0.15
-    while abs(da_xoay) < abs(math.radians(can)) - 0.05 and get_time() < het_gio and not is_fallen():
-        walk(0.0, 0.0, math.copysign(speed, can))
+    # Dừng sớm 0,16 rad vì robot còn quay thêm một chút sau lệnh dừng
+    while abs(da_xoay) < abs(math.radians(can)) - 0.16 and get_time() < het_gio and not is_fallen():
+        # Còn ít góc thì xoay chậm lại, nếu không robot quay quá đà vì tốc độ chỉ giảm từ từ
+        con_lai = abs(math.radians(can)) - abs(da_xoay)
+        walk(0.0, 0.0, math.copysign(min(speed, max(0.6, 2 * con_lai)), can))
         await wait(0.02)
         yaw = get_imu().yaw
         da_xoay += math.remainder(yaw - truoc, math.tau)
@@ -209,6 +212,11 @@ class sim:
     def push(fx, fy, seconds=0.2):
         """Đẩy vào thân robot bằng lực (N) theo hai trục của sân."""
         _cau.day(_so(fx, "fx"), _so(fy, "fy"), _so(seconds, "Thời gian đẩy"))
+
+    @staticmethod
+    def lower():
+        """Hạ robot đang treo trên giá xuống sàn, mất khoảng 1 giây."""
+        _cau.ha()
 
     @staticmethod
     def get_distance(angle_deg=0.0):

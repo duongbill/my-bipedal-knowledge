@@ -63,7 +63,7 @@ left_ankle_pitch_joint  right_ankle_pitch_joint
 | `walk(vx, vy=0, wz=0)` | Ra lệnh tốc độ, có hiệu lực tới khi có lệnh mới |
 | `stop()` | Tốc độ về 0, robot bước tại chỗ |
 | `walk_for(seconds, vx=0.3, vy=0, wz=0)` | Đi trong một khoảng thời gian rồi dừng |
-| `turn(degrees, speed=0.8)` | Xoay tại chỗ một góc tính bằng **độ**, dương là sang trái |
+| `turn(degrees, speed=0.8)` | Xoay tại chỗ một góc tính bằng **độ**, dương là sang trái. Trong mô phỏng lệch từ −3 tới +9 độ so với góc yêu cầu |
 
 Lệnh tốc độ được tăng dần như trên robot thật, nên robot không đạt tốc độ ngay lập tức.
 
@@ -100,6 +100,7 @@ Các hàm này nằm trong `robot.sim`. Robot thật không có.
 |---|---|
 | `sim.reset()` | Đặt robot về vạch xuất phát |
 | `sim.push(fx, fy, seconds=0.2)` | Đẩy vào thân bằng lực (N) |
+| `sim.lower()` | Hạ robot đang treo trên giá xuống sàn (chỉ có trong các bài Tiểu học dùng giá treo) |
 | `sim.get_distance(angle_deg=0)` | Khoảng cách tới vật cản theo một hướng, xa nhất 3 m |
 | `sim.get_position()` | Vị trí `(x, y)` trên sân (m) |
 

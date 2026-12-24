@@ -15,6 +15,9 @@ const kep = (x, a, b) => x < a ? a : x > b ? b : x;
 /* ---------- các cảnh. Robot xuất phát ở gốc, mặt quay về hướng +x. Đơn vị mét ---------- */
 const hop = (x, y, z, dx, dy, dz, them) => ({ p: [x, y, z], s: [dx / 2, dy / 2, dz / 2], ...them }), can = (x, y, dx, dy, dz = .3) => hop(x, y, dz / 2, dx, dy, dz, { can: 1 });
 const doc = (x0, dai, do_, rong = 2) => { const r = do_ * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), h = .04; return hop(x0 + dai / 2 * c + h / 2 * s, 0, dai / 2 * s - h / 2 * c, dai, rong, h, { nghieng: r }) };
+const GIA = [hop(-.34, 0, .4, .04, .04, .8), hop(-.17, 0, .78, .38, .04, .04), hop(0, 0, .69, .012, .012, .16), hop(-.34, 0, .01, .3, .4, .02)];
+// Góc chúi (rad) của giá nghiêng: đứng yên 2 giây, rồi cứ 3 giây nghiêng một lần, đổi phía mỗi lần
+const LAC = t => { const u = t - 2; return u < 0 || u % 3 > 2 ? 0 : (Math.floor(u / 3) % 2 ? -1 : 1) * .44 * Math.sin(Math.PI * (u % 3) / 2) };
 export const CANH = {
  phang: { ten: 'Sân phẳng', mo: 'Sàn phẳng, không vật cản. Nơi tốt nhất để làm quen.' },
  'vat-can': { ten: 'Đường vật cản', mo: 'Lái robot vòng qua các khối để tới vùng xanh.', dich: [4.4, 0, .4], hop: [can(1.5, -.35, .25, 1.5), can(3, .4, .25, 1.6), can(2.2, 1.7, 4.6, .12), can(2.2, -1.7, 4.6, .12)] },
@@ -24,6 +27,8 @@ export const CANH = {
  tron: { ten: 'Sàn trơn', mo: 'Ma sát chỉ còn 0,4, giống nền gạch ướt.', maSat: .4 },
  'dich-gan': { an: 1, ten: 'Đích gần', mo: '', dich: [1.6, 0, .4] },
  tuong: { an: 1, ten: 'Bức tường', mo: '', dich: [1, 1.7, .6], hop: [can(1.75, .6, .15, 4.4), can(-.3, 2.9, 4, .15)] },
+ // treo: thân bị giữ ở độ cao này (m), hai chân không chạm sàn. gia: phần chỉ để vẽ, robot không va vào. lac: giá tự nghiêng tới lui
+ treo: { an: 1, ten: 'Giá treo', mo: '', treo: .44, gia: GIA }, 'treo-lac': { an: 1, ten: 'Giá treo nghiêng', mo: '', treo: .44, gia: GIA, lac: 1 },
  'bac-cao': { ten: 'Bậc thềm 2,5 cm', mo: 'Thử thách khó: chính sách này chưa từng học bước lên bậc, robot thường vấp ngã.', dich: [3, 0, .4], hop: [hop(2.4, 0, .0125, 2.8, 2, .025)] }
 };
 
@@ -45,7 +50,11 @@ export class MoPhong {
   const g = `<geom name="san" type="plane" size="0 0 .1" conaffinity="7" friction="${c.maSat || 1}" priority="1"/>` + (c.hop || []).map(h => `<geom type="box" pos="${so(...h.p)}" size="${so(...h.s)}"${h.nghieng ? ` euler="0 ${so(-h.nghieng)} 0"` : ''} conaffinity="7" priority="1"/>`).join('');
   const m = M.MjModel.from_xml_string(this.xml.replace('<worldbody>', '<worldbody>' + g)), d = new M.MjData(m); this.d?.delete(); this.m?.delete(); this.m = m; this.d = d;
   this.than = {}; for (const [, t] of this.xml.matchAll(/<body name="([^"]+)"/g)) this.than[t] = M.mj_name2id(m, M.mjtObj.mjOBJ_BODY.value ?? M.mjtObj.mjOBJ_BODY, t); this.datLai() }
- datLai(tuThe = DUNG, cao = .359) { this.M.mj_resetData(this.m, this.d); const q = this.d.qpos; q[2] = cao; for (let i = 0; i < 10; i++) q[7 + i] = tuThe[i]; this.t = 0; this.k = 0; this.nga = false; this.quangDuong = 0; this.lenh = [0, 0, 0]; this.lenhDich = [0, 0, 0]; this.day = null; this.dich = { p: [...tuThe], v: [...KHONG], t: [...KHONG], kp: [...KP], kd: [...KD] }; this.M.mj_forward(this.m, this.d); this.trangThai = ''; this.vaoTrangThai('stand', true); this.docCamBien(); this.bao('lai') }
+ datLai(tuThe = DUNG, cao = .359) { this.M.mj_resetData(this.m, this.d); const q = this.d.qpos; this.treo = this.tt.treo || 0; this.dangHa = false; q[2] = this.treo || cao; for (let i = 0; i < 10; i++) q[7 + i] = tuThe[i]; this.t = 0; this.k = 0; this.nga = false; this.quangDuong = 0; this.lenh = [0, 0, 0]; this.lenhDich = [0, 0, 0]; this.day = null; this.dich = { p: [...tuThe], v: [...KHONG], t: [...KHONG], kp: [...KP], kd: [...KD] }; this.M.mj_forward(this.m, this.d); this.trangThai = ''; this.vaoTrangThai('stand', true); this.docCamBien(); this.bao('lai') }
+ // Hạ robot đang treo xuống sàn (10 cm mỗi giây) rồi thả ra
+ ha() { if (this.treo) this.dangHa = true }
+ // Giữ thân trên giá: đặt lại vị trí thân sau mỗi bước, các khớp vẫn chuyển động theo vật lý
+ giuTreo() { const q = this.d.qpos, v = this.d.qvel, g = this.tt.lac && !this.dangHa ? LAC(this.t) : 0; if (this.dangHa) this.treo -= .1 * this.dt; q[0] = q[1] = 0; q[2] = this.treo; q[3] = Math.cos(g / 2); q[4] = 0; q[5] = Math.sin(g / 2); q[6] = 0; for (let i = 0; i < 6; i++) v[i] = 0; const z = t => this.d.xipos[this.than[t] * 3 + 2]; if (this.dangHa && (Math.min(z('left_ankle_pitch_link'), z('right_ankle_pitch_link')) < .0235 || this.treo < .1)) this.treo = 0 }
  bao(ten, x) { this.nghe.forEach(f => f(ten, x)) }
  // Xin đổi trạng thái. Trả về false khi máy trạng thái không cho phép (ví dụ idle sang walk).
  doi(ten) { if (ten == this.trangThai) return true; if (!TRUOC[ten]?.includes(this.trangThai)) return false; this.vaoTrangThai(ten); return true }
@@ -71,7 +80,7 @@ export class MoPhong {
   else if (s != 'manual') { this.pt = Math.min(1, this.pt + dt / 2); const den = s == 'stand' ? DUNG : KHONG; for (let i = 0; i < 10; i++) { D.p[i] = this.q0[i] * (1 - this.pt) + den[i] * this.pt; D.v[i] = D.t[i] = 0; D.kp[i] = s == 'idle' ? 0 : KP[i]; D.kd[i] = s == 'idle' ? 0 : KD[i] } }
   const c = this.d.ctrl; for (let i = 0; i < 10; i++) c[i] = D.t[i] + (D.p[i] - this.goc[i]) * D.kp[i] + (D.v[i] - this.tocDo[i]) * D.kd[i];
   if (this.day) { const f = this.d.xfrc_applied, b = this.than.base_link * 6, on = this.t < this.day.den; f[b] = on ? this.day.fx : 0; f[b + 1] = on ? this.day.fy : 0; if (!on) this.day = null }
-  this.M.mj_step(this.m, this.d); this.t += dt; this.k++; this.docCamBien(); this.quangDuong += Math.hypot(this.vanToc[0], this.vanToc[1]) * dt;
+  this.M.mj_step(this.m, this.d); if (this.treo) this.giuTreo(); this.t += dt; this.k++; this.docCamBien(); this.quangDuong += Math.hypot(this.vanToc[0], this.vanToc[1]) * dt;
   if (!this.nga && this.gz[2] > -.5) { this.nga = true; this.bao('nga') } }
  // Khoảng cách (m) từ tâm robot tới vật cản gần nhất theo hướng goc (rad, 0 là phía trước). Cảm biến ảo: robot thật chưa có.
  khoangCach(goc = 0, xa = 3) { const a = this.imu.yaw + goc, dx = Math.cos(a), dy = Math.sin(a), [x, y] = this.viTri; let t = xa; for (const h of this.tt.hop || []) { if (!h.can) continue; let a0 = 0, a1 = t; for (const [o, u, p, s] of [[x, dx, h.p[0], h.s[0]], [y, dy, h.p[1], h.s[1]]]) { if (Math.abs(u) < 1e-9) { if (Math.abs(o - p) > s) a1 = -1; continue } const e = (p - s - o) / u, f = (p + s - o) / u; a0 = Math.max(a0, Math.min(e, f)); a1 = Math.min(a1, Math.max(e, f)) } if (a1 >= a0) t = Math.min(t, a0) } return t }

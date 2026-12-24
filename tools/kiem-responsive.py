@@ -13,8 +13,8 @@ E = next((p for p in [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge
                       r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
                       shutil.which('msedge') or '', shutil.which('google-chrome') or '', shutil.which('chromium') or ''] if p and os.path.exists(p)), None)
 GOC = os.environ.get('GOC_KIEM', 'http://localhost:8123') + '/tools/kiem-khung.html'
-TRANG = ['#/', '#/san-choi/vat-can', '#/lap-rap', '#/lap-trinh', '#/lap-trinh/gap-tuong', '#/lap-trinh/tay-cam', '#/lap-trinh/kp-kd', '#/lo-trinh', '#/lo-trinh/tieu-hoc', '#/lo-trinh/thcs', '#/lo-trinh/thpt', '#/du-an', '#/du-an/robot', '#/du-an/ket-qua',
-         '#/bai/moment', '#/bai/ham-thuong', '#/hoc/moment', '#/choi/ra-lenh', '#/so-tay', '#/so-tay/pd', '#/giao-vien', '#/vao-lop',
+TRANG = ['#/', '#/san-choi/vat-can', '#/lap-rap', '#/lap-trinh', '#/lap-trinh/gap-tuong/code', '#/lap-trinh/tay-cam/code', '#/lap-trinh/kp-kd/code', '#/lap-trinh/buoc-dau-tien/kien-thuc', '#/lap-trinh/ngoi-xuom/kien-thuc', '#/lap-trinh/kp-kd/kien-thuc', '#/lap-trinh/bam-huong/kien-thuc', '#/lap-trinh/kp-kd/duc-ket', '#/lap-trinh/ba-cho-gap/code', '#/lap-trinh/dung-vung/kien-thuc', '#/lap-trinh/lap-chan/code', '#/lap-trinh/co-the-robot/code', '#/lap-trinh/mach-nguon/kien-thuc', '#/lap-trinh/trong-tam/kien-thuc', '#/lap-trinh/chan-de/code', '#/lo-trinh', '#/lo-trinh/tieu-hoc', '#/lo-trinh/thcs', '#/lo-trinh/thpt', '#/du-an', '#/du-an/robot', '#/du-an/ket-qua',
+         '#/bai/moment', '#/bai/ham-thuong', '#/hoc/moment', '#/choi/ra-lenh', '#/so-tay', '#/so-tay/pd', '#/giao-vien', '#/giao-vien/soan', '#/giao-vien/may-nay', '#/vao-lop',
          '#/tai-lieu', '#/tai-lieu/P.1-thong-so-ky-thuat', '#/tai-lieu/P.4-thiet-ke-chan', '#/tai-lieu/S.2-danh-sach-ham', '#/tai-lieu/2.2-urdf', '#/tai-lieu/4.2-he-so-kp-kd', '#/tai-lieu/8.3-rl-controller', '#/tai-lieu/N.1-he-truc-phep-quay']
 CO = [(360, 740), (390, 844), (768, 1024), (844, 390), (1024, 768), (1366, 768), (1920, 1080), (2560, 1440)]
 

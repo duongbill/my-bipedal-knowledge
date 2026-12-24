@@ -6,10 +6,11 @@
 // Dữ liệu Firestore:
 //   lop/{ma}       : ten, truong, cap ('tieu-hoc'|'thcs'|'thpt', lớp cũ không có), giaoVien (uid), tenGV, mo, an[], taoLuc
 //   users/{uid}    : ten, email, anh, vaiTro ('hoc_vien'|'giao_vien'|'quan_tri'), lop, gvLop, truong, tenLop, anDanh, xinGV, lanCuoi, taoLuc
+//   giao_bai/{ma_bai}, nhan_xet/{ma_hs_bai}, bai_soan/{id}, bai_xb/{id}: xem js/cms.js
 //   tien_do/{uid}  : hocLieu (JSON), taiLieu (JSON), soMucDaDoc, soBaiQua, ten, lop, gvLop, anDanh, capNhat
 // Luật bảo mật: firestore.rules (dán vào Firebase console, không đưa lên GitHub).
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInAnonymously, linkWithPopup, deleteUser, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithEmailAndPassword, signInAnonymously, linkWithPopup, deleteUser, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 // Cấu hình web của Firebase được phép công khai; bảo mật nằm ở luật Firestore.
@@ -122,6 +123,13 @@ export async function dangNhapGoogle() {
     if (e.code == 'auth/popup-blocked') return signInWithRedirect(auth, nhaCungCap());
     if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(e.code)) throw e;
   }
+}
+
+// Giáo viên đăng nhập bằng tên và mật khẩu. Tài khoản do quản trị tạo trong Firebase console (Authentication), tên "abc" ứng với email abc@my-bipedal.firebaseapp.com
+export async function dangNhapTen(ten, mk) {
+  ten = String(ten).trim().toLowerCase();
+  try { await signInWithEmailAndPassword(auth, ten.includes('@') ? ten : ten + '@my-bipedal.firebaseapp.com', mk) }
+  catch (e) { throw new Error({ 'auth/operation-not-allowed': 'Web chưa bật cách đăng nhập này. Quản trị cần bật Email/Password trong Firebase.', 'auth/too-many-requests': 'Đã thử sai quá nhiều lần. Hãy đợi ít phút rồi thử lại.', 'auth/network-request-failed': 'Không có mạng. Hãy kiểm tra rồi thử lại.' }[e.code] || (/credential|password|user-not-found|invalid-email/.test(e.code) ? 'Sai tên đăng nhập hoặc mật khẩu.' : e.code || e.message)) }
 }
 
 export const LOI_LOP = { 'khong-co': 'Không có lớp nào với mã này. Kiểm tra lại 6 chữ số.', 'dong': 'Lớp này đã đóng. Hỏi thầy cô mã của buổi học hôm nay.', 'ten': 'Hãy nhập tên của em (tối đa 60 ký tự).', 'ma': 'Mã lớp gồm đúng 6 chữ số.', 'an-danh-tat': 'Web chưa cho phép vào lớp bằng mã. Báo thầy cô bật đăng nhập ẩn danh trong Firebase.' };
@@ -240,8 +248,8 @@ window.trangVaoLop = (khung, maSan = '') => {
   const ve2 = () => {
     if (nguoi && hoSo?.lop) {
       khung.innerHTML = `<div class="hep vl"><div class="vl-the vl-xong"><p class="vl-nhan">Em đang ở lớp</p><h1>${esc(hoSo.tenLop)}</h1><p class="vl-truong">${esc(hoSo.truong)}</p>
-        <p>Xin chào <b>${esc(hoSo.ten)}</b>. Tiến độ của em được lưu lên lớp tự động.</p>
-        <div class="hang"><a class="nut" href="#/lo-trinh${window.capHoc() ? '/' + window.capHoc() : ''}">Vào học</a><a class="nut phu" href="#/lap-trinh">Bài lập trình</a></div>
+        <p>Xin chào <b>${esc(hoSo.ten)}</b>. Tiến độ và bài làm của em được lưu lên lớp tự động để thầy cô xem.</p>
+        <div class="hang"><a class="nut" href="#/lo-trinh${window.capHoc() ? '/' + window.capHoc() : ''}">Vào học</a><a class="nut phu" href="#/lap-trinh">Bài lập trình</a></div><div class="em-giao" data-du></div>
         <details class="vl-doi"><summary>Đổi sang lớp khác</summary><form class="vl-form"><label>Mã lớp mới<input name="ma" inputmode="numeric" autocomplete="off" maxlength="7" pattern="[0-9 ]*" required></label><button class="nut phu">Đổi lớp</button><p class="vl-loi" role="alert"></p></form></details></div></div>`;
     } else {
       const g = nguoi && !nguoi.isAnonymous;
@@ -250,14 +258,14 @@ window.trangVaoLop = (khung, maSan = '') => {
         <form class="vl-form">
           <label>Mã lớp<input class="vl-ma" name="ma" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" value="${esc(maSan)}" required></label>
           ${g ? `<p class="nho">Em đang đăng nhập Google: <b>${esc(hoSo?.ten || nguoi.displayName)}</b></p>` : `<label>Họ và tên<input name="ten" autocomplete="name" maxlength="60" placeholder="Ví dụ: Nguyễn Văn An" required></label>
-          <p class="nho">Chỉ thầy cô của lớp thấy tên này.</p>
+          <p class="nho">Chỉ thầy cô của lớp thấy tên này. Thầy cô cũng xem được bài làm, câu trả lời và tiến độ học của em.</p>
           ${coTienDoMay() ? '<label class="vl-chon"><input type="checkbox" name="mang"> Mang tiến độ đang có trên máy này vào lớp (chỉ chọn nếu đây là máy của em)</label>' : ''}`}
           <button class="nut vl-vao">Vào lớp</button><p class="vl-loi" role="alert"></p>
         </form>
         ${g ? '' : `<p class="vl-hoac">hoặc</p><button type="button" class="nut phu tk-rong vl-gg">Đăng nhập bằng Google để giữ tiến độ trên mọi máy</button>`}</div></div>`;
       const gg = khung.querySelector('.vl-gg'); if (gg) gg.onclick = () => dangNhapGoogle().catch(e => alert('Không đăng nhập được: ' + (e.code || e.message)));
     }
-    const f = khung.querySelector('.vl-form'); if (!f) return;
+    window.veEmGiao?.(); const f = khung.querySelector('.vl-form'); if (!f) return;
     const o = f.elements.ma; o.oninput = () => { const d = o.value.replace(/\D/g, '').slice(0, 6); o.value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d };
     if (o.value) o.oninput();
     f.onsubmit = async e => {
@@ -278,4 +286,4 @@ window.trangVaoLop = (khung, maSan = '') => {
 
 ve();
 // Module tải sau app.js: nếu đang ở trang cần module này thì vẽ lại
-if (/^#\/(vao-lop|giao-vien)/.test(location.hash)) dispatchEvent(new Event('hashchange'));
+if (/^#\/(vao-lop|giao-vien$)/.test(location.hash)) dispatchEvent(new Event('hashchange'));

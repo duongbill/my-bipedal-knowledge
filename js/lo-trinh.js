@@ -11,16 +11,16 @@ window.HANHTRINH = [
 // Tiểu học: "lam" là việc em làm trong bài, "hoc" là điều em nói hoặc làm được sau bài. Bài có "di" là bài đã chơi được.
 window.TIEUHOC = [
  { ten: 'Gặp bạn robot', bai: [
-  { ten: 'Cơ thể của robot', lam: 'Chạm vào hông, gối, cổ chân của robot rồi chỉ vào chân mình.', hoc: 'Gọi đúng tên ba chỗ gập ở chân robot.' },
-  { ten: 'Lắp robot', lam: 'Kéo từng bộ phận vào đúng chỗ, từ bàn chân lên tới thân.', hoc: 'Kể được thứ tự lắp một cái chân.' }] },
+  { ten: 'Cơ thể của robot', lam: 'Ghép khối để gập hông, gối, cổ chân của robot, rồi chỉ vào chân mình.', hoc: 'Gọi đúng tên ba chỗ gập ở chân robot.', di: '#/lap-trinh/ba-cho-gap' },
+  { ten: 'Lắp robot', lam: 'Kéo từng bộ phận vào đúng chỗ, từ thân xuống tới bàn chân.', hoc: 'Kể được thứ tự lắp một cái chân.', di: '#/lap-trinh/lap-chan' }] },
  { ten: 'Ôi, robot ngã rồi!', bai: [
   { ten: 'Vì sao robot ngã?', lam: 'Đoán trước, rồi thả robot khi động cơ đang tắt.', hoc: 'Nói được: động cơ tắt thì khớp mềm, robot sụp xuống.', di: '#/choi/vi-sao-nga' },
-  { ten: 'Động cơ là cơ bắp của robot', lam: 'Bật từng động cơ xem khớp nào cứng lên.', hoc: 'Chỉ ra được động cơ giữ hông, gối và cổ chân.' }] },
+  { ten: 'Động cơ là cơ bắp của robot', lam: 'Bật động cơ ở từng chỗ gập, rồi hạ robot xuống sàn xem nó có đứng được không.', hoc: 'Chỉ ra được động cơ giữ hông, gối và cổ chân.', di: '#/lap-trinh/dong-co' }] },
  { ten: 'Giúp robot đứng vững', bai: [
-  { ten: 'Đứng thế nào cho khỏi ngã', lam: 'Đổi dáng đứng của robot rồi đẩy nhẹ. Em cũng thử với bạn mình.', hoc: 'Chọn được dáng đứng vững hơn và nói lí do.' },
-  { ten: 'Robot biết mình đang nghiêng', lam: 'Nghiêng robot và xem cảm biến báo gì.', hoc: 'Nói được cảm biến giúp robot biết mình nghiêng.' }] },
+  { ten: 'Đứng thế nào cho khỏi ngã', lam: 'Đổi dáng đứng của robot rồi đẩy nhẹ. Em cũng thử với bạn mình.', hoc: 'Chọn được dáng đứng vững hơn và nói lí do.', di: '#/lap-trinh/dung-vung' },
+  { ten: 'Robot biết mình đang nghiêng', lam: 'Dạy robot tự nói khi nó bị nghiêng.', hoc: 'Nói được cảm biến giúp robot biết mình nghiêng.', di: '#/lap-trinh/biet-nghieng' }] },
  { ten: 'Dạy robot tập đi', bai: [
-  { ten: 'Một bước đi có mấy phần', lam: 'Đi thật chậm, rồi xếp tranh: nhấc chân, đưa chân, đặt chân.', hoc: 'Xếp đúng thứ tự của một bước đi.' },
+  { ten: 'Một bước đi có mấy phần', lam: 'Đi thật chậm, rồi xếp khối lệnh: nhấc chân, đưa chân, đặt chân.', hoc: 'Xếp đúng thứ tự của một bước đi.', di: '#/lap-trinh/mot-buoc-di' },
   { ten: 'Robot bước theo lệnh của em', lam: 'Ghép khối lệnh, bấm Chạy và xem robot bước tới vùng xanh.', hoc: 'Nói được: chương trình chạy lần lượt từng lệnh, từ trên xuống dưới.', di: '#/lap-trinh/buoc-dau-tien' }] },
  { ten: 'Robot đi được rồi!', bai: [
   { ten: 'Ra lệnh cho robot', lam: 'Kéo thả khối lệnh kiểu Scratch để robot đi tới cục pin.', hoc: 'Viết được chương trình ngắn, sửa lỗi và dùng khối "lặp lại".', di: '#/choi/ra-lenh' },
@@ -34,27 +34,27 @@ thcs: { bac: 'THCS', ten: 'Hiểu robot', mota: 'Đi từ lúc robot còn sụp 
  dat: ['Gọi đúng tên các khớp và trục quay của chân robot', 'Giải thích vì sao robot sụp, mỏi khớp hoặc ngã', 'Tính moment lực trong tình huống đơn giản', 'Mô tả cách cảm biến và động cơ giữ robot đứng vững', 'Viết thuật toán bước đi bằng khối lệnh', 'Viết dáng đi bằng if/else và lái robot bằng tay cầm', 'Đề xuất một cải tiến có số liệu chứng minh'],
  chang: [
   { ten: 'Cơ thể của robot', anh: 'thcs-1', bai: [
-   { ten: 'Cấu trúc cơ bản của robot hai chân', mt: 'Nêu được chức năng của thân, chân, động cơ và cảm biến.', phut: 35, loai: 'Mô phỏng 3D', can: 'Không yêu cầu', tl: '2.1-co-the-va-muoi-khop' },
+   { ten: 'Cấu trúc cơ bản của robot hai chân', mt: 'Nêu được chức năng của thân, chân, động cơ và cảm biến.', phut: 35, loai: 'Mô phỏng 3D', can: 'Không yêu cầu', tl: '2.1-co-the-va-muoi-khop', di: '#/lap-trinh/co-the-robot' },
    { ten: 'Khớp, trục quay và bậc tự do', mt: 'Xác định được trục quay của 5 khớp ở mỗi chân.', phut: 40, loai: 'Lập trình', can: 'Bài trước', tl: '2.1-co-the-va-muoi-khop', di: '#/lap-trinh/doc-goc-khop' },
-   { ten: 'Mạch nguồn và dòng điện trong robot', mt: 'Chỉ ra được đường đi của điện từ pin đến động cơ.', phut: 40, loai: 'Mô phỏng 3D', can: 'Mạch điện đơn giản' }] },
+   { ten: 'Mạch nguồn và dòng điện trong robot', mt: 'Chỉ ra được đường đi của điện từ pin đến động cơ.', phut: 40, loai: 'Mô phỏng 3D', can: 'Mạch điện đơn giản', di: '#/lap-trinh/mach-nguon' }] },
   { ten: 'Vì sao robot ngã', anh: 'thcs-2', bai: [
-   { ten: 'Thí nghiệm thả robot khi động cơ tắt', mt: 'Quan sát, ghi lại được khớp nào gập trước và nêu được nguyên nhân robot sụp.', phut: 35, loai: 'Mô phỏng 3D', can: 'Khái niệm lực, trọng lượng', tl: '3.3-tha-robot-khong-dieu-khien' },
+   { ten: 'Thí nghiệm thả robot khi động cơ tắt', mt: 'Quan sát, ghi lại được khớp nào gập trước và nêu được nguyên nhân robot sụp.', phut: 35, loai: 'Mô phỏng 3D', can: 'Khái niệm lực, trọng lượng', tl: '3.3-tha-robot-khong-dieu-khien', di: '#/lap-trinh/tha-robot' },
    { ma: 'moment' },
-   { ten: 'An toàn khi vận hành robot', mt: 'Nêu được sáu yêu cầu an toàn và giải thích được vì sao robot có thể rơi khi ngắt điện.', phut: 35, loai: 'Tình huống', can: 'Hai bài trước' }] },
+   { ten: 'An toàn khi vận hành robot', mt: 'Nêu được sáu yêu cầu an toàn và giải thích được vì sao robot có thể rơi khi ngắt điện.', phut: 35, loai: 'Tình huống', can: 'Hai bài trước', di: '#/lap-trinh/an-toan-ha' }] },
   { ten: 'Giúp robot đứng vững', anh: 'thcs-3', bai: [
-   { ten: 'Trọng tâm của robot', mt: 'Xác định được trọng tâm thay đổi thế nào khi robot đổi tư thế.', phut: 40, loai: 'Mô phỏng 3D', can: 'Khái niệm lực, khối lượng' },
-   { ten: 'Chân đế và điều kiện đứng vững', mt: 'Dự đoán được khi nào robot đổ dựa vào trọng tâm và vùng chân đế.', phut: 40, loai: 'Mô phỏng 3D', can: 'Trọng tâm, moment lực' },
+   { ten: 'Trọng tâm của robot', mt: 'Xác định được trọng tâm thay đổi thế nào khi robot đổi tư thế.', phut: 40, loai: 'Mô phỏng 3D', can: 'Khái niệm lực, khối lượng', di: '#/lap-trinh/trong-tam' },
+   { ten: 'Chân đế và điều kiện đứng vững', mt: 'Dự đoán được khi nào robot đổ dựa vào trọng tâm và vùng chân đế.', phut: 40, loai: 'Mô phỏng 3D', can: 'Trọng tâm, moment lực', di: '#/lap-trinh/chan-de' },
    { ten: 'Cảm biến quán tính và góc nghiêng', mt: 'Giải thích được robot biết mình đang nghiêng bằng cách nào.', phut: 40, loai: 'Lập trình', can: 'Góc, lực', di: '#/lap-trinh/cam-bien-nghieng' },
-   { ten: 'Vòng điều khiển kín', mt: 'Mô tả được chu trình đọc, nghĩ, gửi, làm, báo lại giúp khớp giữ đúng góc.', phut: 35, loai: 'Mô phỏng 3D', can: 'Hai bài trước', tl: '4.1-bo-dieu-khien-pd' }] },
+   { ten: 'Vòng điều khiển kín', mt: 'Mô tả được chu trình đọc, nghĩ, gửi, làm, báo lại giúp khớp giữ đúng góc.', phut: 35, loai: 'Mô phỏng 3D', can: 'Hai bài trước', tl: '4.1-bo-dieu-khien-pd', di: '#/lap-trinh/vong-kin' }] },
   { ten: 'Dạy robot tập đi', anh: 'thpt-3', bai: [
-   { ten: 'Thuật toán của một chu kì bước', mt: 'Chia được một bước đi thành pha chống và pha vung theo đúng thứ tự.', phut: 40, loai: 'Lập trình khối', can: 'Khớp và trục quay' },
+   { ten: 'Thuật toán của một chu kì bước', mt: 'Chia được một bước đi thành pha chống và pha vung theo đúng thứ tự.', phut: 40, loai: 'Lập trình khối', can: 'Khớp và trục quay', di: '#/lap-trinh/chu-ki-buoc' },
    { ten: 'Cấu trúc lặp và rẽ nhánh trong điều khiển bước đi', mt: 'Rút gọn được chương trình bằng vòng lặp và xử lí được vật cản.', phut: 45, loai: 'Lập trình', can: 'Bài trước', di: '#/lap-trinh/tranh-vat-can' },
    { ten: 'Đi bộ bằng if/else', mt: 'Viết được luật đổi chân để robot bước đi trong mô phỏng.', phut: 40, loai: 'Lập trình', can: 'Vòng điều khiển kín, rẽ nhánh', di: '#/lap-trinh/di-if-else' },
    { ten: 'Nối tay cầm với robot', mt: 'Viết được chương trình đọc tay cầm, chuyển thành lệnh tốc độ và lái robot tới đích.', phut: 35, loai: 'Lập trình', can: 'Vòng lặp', di: '#/lap-trinh/tay-cam' }] },
   { ten: 'Robot đi được trong mô phỏng', anh: 'thcs-4', bai: [
-   { ten: 'Kiểm tra dáng đi trong mô phỏng', mt: 'Lập được bảng kiểm tra đứng, đi, xoay và kết luận robot đạt hay chưa đạt.', phut: 40, loai: 'Mô phỏng 3D', can: 'Nối tay cầm với robot', tl: '8.7-robot-di-duoc' },
-   { ten: 'Vì sao phải thử ở hai phần mềm mô phỏng', mt: 'Nêu được lí do robot đi tốt ở phần mềm này có thể ngã ở phần mềm khác.', phut: 35, loai: 'Tình huống', can: 'Bài trước', tl: '0.2-ban-do-hanh-trinh' },
-   { ten: 'Dự án: Cải tiến bàn chân để tăng độ vững', mt: 'Đề xuất, thử nghiệm và trình bày được một phương án có số liệu.', phut: 90, loai: 'Dự án', can: 'Toàn bộ lộ trình' }] }] },
+   { ten: 'Kiểm tra dáng đi trong mô phỏng', mt: 'Lập được bảng kiểm tra đứng, đi, xoay và kết luận robot đạt hay chưa đạt.', phut: 40, loai: 'Mô phỏng 3D', can: 'Nối tay cầm với robot', tl: '8.7-robot-di-duoc', di: '#/lap-trinh/kiem-tra-dang-di' },
+   { ten: 'Vì sao phải thử ở hai phần mềm mô phỏng', mt: 'Nêu được lí do robot đi tốt ở phần mềm này có thể ngã ở phần mềm khác.', phut: 35, loai: 'Tình huống', can: 'Bài trước', tl: '0.2-ban-do-hanh-trinh', di: '#/lap-trinh/hai-mo-phong' },
+   { ten: 'Dự án: Cải tiến bàn chân để tăng độ vững', mt: 'Đề xuất, thử nghiệm và trình bày được một phương án có số liệu.', phut: 90, loai: 'Dự án', can: 'Toàn bộ lộ trình', di: '#/lap-trinh/ban-chan' }] }] },
 
 thpt: { bac: 'THPT', ten: 'Điều khiển và dạy robot', mota: 'Dùng toán, vật lí và lập trình để đưa robot từ chỗ sụp xuống tới đi được trong mô phỏng, và kiểm chứng bằng số liệu.', trinhdo: 'Dành cho lớp 10 đến lớp 12',
  mon: 'Toán, Vật lí, Tin học',
@@ -92,6 +92,9 @@ thpt: { bac: 'THPT', ten: 'Điều khiển và dạy robot', mota: 'Dùng toán,
 
 // Đạt bài kiểm tra trong một chặng thì lắp thêm phần robot tương ứng: [nhóm khớp trong js/robot3d.js, tên hiện ra]
 LOTRINH.thcs.lap = LOTRINH.thpt.lap = [[['ankle'], 'bàn chân'], [['knee'], 'cẳng chân và khớp gối'], [['yaw'], 'đùi'], [['root', 'pitch', 'roll'], 'khớp hông'], [['than'], 'thân máy']];
+
+// Bài lập trình học thêm trong từng chặng (chỉ số chặng tính từ 0). Mỗi bài có đủ ba bước Kiến thức, Lập trình, Đúc kết (js/kien-thuc.js)
+window.THUCHANH = { 'tieu-hoc': { 4: ['di-hinh-vuong'] }, thcs: { 2: ['ngoi-xuom'] }, thpt: { 2: ['may-trang-thai'], 3: ['giu-thang-bang', 'bam-huong'], 4: ['sai-so-toc-do'] } };
 
 window.THANGDO = ['Hoàn toàn không đồng ý', 'Không đồng ý', 'Bình thường', 'Đồng ý', 'Hoàn toàn đồng ý'];
 window.PHANHOI = [['hieu', 'Em hiểu nội dung chính của bài.'], ['tutin', 'Em tự tin làm được bài tập tương tự.'], ['mophong', 'Mô phỏng 3D giúp em hiểu hơn so với chỉ đọc chữ.'], ['hungthu', 'Bài học khiến em muốn tìm hiểu thêm.'], ['dokho', 'Độ khó của bài phù hợp với em.']];
