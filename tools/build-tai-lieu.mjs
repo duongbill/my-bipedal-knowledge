@@ -20,7 +20,7 @@ for (const dong of readme.split(/\r?\n/)) {
   if ((m = dong.match(/^###\s+(.+)/))) { phan = { ten: m[1].trim(), chuong: [] }; muc.push(phan); chuong = null }
   else if ((m = dong.match(/^\*\*(\d+|[A-Z])\.\s+(.+)\*\*\s*$/)) && phan) { chuong = { so: m[1], ten: m[2].trim(), bai: [] }; phan.chuong.push(chuong) }
   else if ((m = dong.match(/^-\s+\[([^\]]+)\]\(([^)]+\.md)\)/)) && phan) {
-    if (!chuong) { chuong = { so: '', ten: 'Phụ lục A–K', bai: [] }; phan.chuong.push(chuong) }
+    if (!chuong) { chuong = { so: '', ten: 'Bảng tra và phụ lục', bai: [] }; phan.chuong.push(chuong) }
     chuong.bai.push({ id: idTu(m[2]), ten: m[1].trim(), file: m[2] });
   }
   else if (/^---\s*$/.test(dong) || /^##\s/.test(dong)) { if (phan) { phan = null; chuong = null } }
@@ -69,13 +69,14 @@ function dich(md, fileTuongDoi) {
       },
     },
   });
-  // Ô chờ ảnh AI: <!-- anh-ai: ten | chú thích --> → hiện ảnh nếu có hinh/ai/ten.(webp|png|jpg)
-  md = md.replace(/<!--\s*anh-ai:\s*([\w-]+)\s*\|\s*([^>]*?)\s*-->/g, (_, ten, cap) => {
-    const duoi = ['webp', 'png', 'jpg', 'jpeg'].find(d => existsSync(join(thuMuc, 'hinh', 'ai', `${ten}.${d}`)));
-    return duoi ? `<figure class="hinh hinh-ai"><img src="tai-lieu/hinh/ai/${ten}.${duoi}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)} <span class="nho">(ảnh minh họa tạo bằng AI)</span></figcaption></figure>` : '';
-  });
   let html = mk.parse(md);
+  // Khung lưu ý: "> [!NOTE]" (IMPORTANT, WARNING, CAUTION), và đoạn mở đầu bằng ⚠️ hoặc 📌 trong các trang cũ
+  const LUU = { NOTE: ['ghi-chu', 'Ghi chú'], IMPORTANT: ['quan-trong', 'Quan trọng'], WARNING: ['canh-bao', 'Cảnh báo'], CAUTION: ['nguy', 'Nguy hiểm'] };
+  const khungLuu = (k, than) => `<div class="tl-luu ${LUU[k][0]}" role="note"><b>${LUU[k][1]}</b>${than}</div>`;
+  html = html.replace(/<blockquote>\s*<p>\[!(NOTE|IMPORTANT|WARNING|CAUTION)\]\s*([\s\S]*?)<\/blockquote>/g, (_, k, than) => khungLuu(k, '<p>' + than))
+    .replace(/<p>(⚠️|📌)\s*([\s\S]*?)<\/p>/g, (_, b, than) => khungLuu(b == '📌' ? 'NOTE' : 'WARNING', `<p>${than}</p>`));
   html = html.replace(/<p>((?:\s*<figure[\s\S]*?<\/figure>)+)\s*<\/p>/g, (_, f) => (f.match(/<figure/g).length > 1 ? `<div class="hinh-doi">${f}</div>` : f)).replace(/<p>\s*<\/p>/g, '');
+  let soHinh = 0; html = html.replace(/<figcaption>/g, () => `<figcaption><b>Hình ${++soHinh}.</b> `);
   // Đánh dấu nhãn đặc biệt để tô màu (bỏ qua khối code)
   const NHAN = /(?:<code>)?\[(Suy ra(?: từ cấu hình)?|Lệch tài liệu gốc|Đã kiểm chứng|Bài tập|Nâng cao|Cơ bản|Ngoài phạm vi chính)\](?:<\/code>)?/g;
   html = html.split(/(<pre[\s\S]*?<\/pre>)/).map(p => p.startsWith('<pre') ? p : p.replace(NHAN, (_, t) => `<span class="nhan nhan-${slug(t)}">${t}</span>`)).join('');

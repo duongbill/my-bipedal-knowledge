@@ -1,4 +1,4 @@
-// Bài mẫu Tiểu học "Ra lệnh cho robot" (#/choi/ra-lenh/<màn>): lập trình kéo thả kiểu Scratch, mỗi màn một kiến thức, cuối bài có Thử tài.
+// Khung chơi chung cho các bài Tiểu học, và bài "Ra lệnh cho robot" (#/choi/ra-lenh/<màn>): lập trình kéo thả kiểu Scratch, mỗi màn một kiến thức, cuối bài có Thử tài.
 // Sửa lời nói, bản đồ và câu hỏi ở MAN, HOI. Khối: T = tiến 1 ô, P = quay phải, X = quay trái, L = lặp lại (js/khoi.js).
 // ban: c, r = số cột, số hàng; dau = [cột, hàng, hướng] (hướng 0 lên, 1 phải, 2 xuống, 3 trái); dich = ô có pin; hop = các ô có hộp
 // tu: [từ mới, giải thích] hiện khi qua màn. toi: số khối tối đa. goi: lời gợi ý sau hai lần sai
@@ -40,10 +40,14 @@ function lenhCua(b) { let d = b.dau[2], ra = ''; const p = duong(b); for (let i 
 function banMoi() { const so = n => Math.floor(Math.random() * n); for (;;) { const b = { c: 4, r: 3, dau: [so(4), 2, 0], dich: [so(4), so(2)], hop: [] }; for (let i = 0; i < 3; i++) { const h = [so(4), so(3)]; if (khoa(...h) != khoa(b.dau[0], b.dau[1]) && khoa(...h) != khoa(...b.dich)) b.hop.push(h) } const p = duong(b); if (p && p.length > 3 && lenhCua(b).length <= 9) return b } }
 window.CHOI_DUONG = { MAN, HOI, lenhCua };
 
+// Mỗi bài: MAN, HOI, so (số màn tính điểm), khoa (nơi lưu tiến độ trong st), canh (cảnh 3D), KIEU (các kiểu màn riêng). Bài khác ở js/choi-nga.js
+(window.BAICHOI = window.BAICHOI || {})['ra-lenh'] = { ten: 'Ra lệnh cho robot', so: SO, khoa: 'c1', canh: 'choi', MAN, HOI, huy: 'Lập trình viên nhí', biet: 'Em đã biết: lệnh, chương trình, thứ tự, gỡ lỗi và lặp lại.', lai: 5, tiep: ['Chơi bản đồ mới', '#/choi/ra-lenh/' + (SO + 1)], hoiTiep: 'Em muốn chơi thêm bản đồ mới không?' };
+
 window.CHOI = K => {
+let ma = 'ra-lenh', BC = BAICHOI[ma], MAN = BC.MAN, HOI = BC.HOI, SO = BC.so;
 const { $, $$, el, nut, st, luu, anhTG, keu, nutAm } = K;
 let c3 = null, luot = 0;
-const nho = () => st.c1 = st.c1 || { man: 0 }, mo = i => st.gv || i <= nho().man;
+const nho = () => st[BC.khoa] = st[BC.khoa] || { man: 0 }, mo = i => st.gv || i <= nho().man;
 const cho = ms => new Promise(r => setTimeout(r, ms));
 
 /* đọc lời nói bằng giọng tiếng Việt của máy, nếu máy có */
@@ -71,20 +75,20 @@ function khung() {
  <div class="choi-san"><div class="choi-loi">${anhTG('a', '')}<p role="status"></p><button type="button" aria-label="Nghe đọc" title="Nghe đọc" hidden>${hinh('nghe')}</button></div></div><section class="choi-ban" aria-label="Bàn điều khiển"></section></div>`;
  ['pointerdown', 'pointerup', 'keydown'].forEach(x => $('.choi').addEventListener(x, henNhac)); $('.choi-ban').addEventListener('wheel', () => tay && henNhac(), { passive: true });
  nutAm($('.hoc-am')); $('.hoc-am').addEventListener('click', () => st.tat && window.speechSynthesis?.cancel());
- const s = el('', 'san'); $('.choi-san').prepend(s); c3 = window.R3 ? R3.mount(s, 'choi') : null; if (!c3) { s.append(el('Chưa tải được robot 3D.', 'nogl')); c3 = { set() {}, destroy() {} } }
+ const s = el('', 'san'); $('.choi-san').prepend(s); c3 = window.R3 ? R3.mount(s, BC.canh) : null; if (!c3) { s.append(el('Chưa tải được robot 3D.', 'nogl')); c3 = { set() {}, destroy() {} } }
  const b = $('.choi-loi button'), hien = () => { b.hidden = !giong() }; hien(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = hien; b.onclick = () => { if (st.tat) $('.hoc-am').click(); doc($('.choi-loi p').textContent) } }
 
 function man(i) {
  const M = MAN[i], L = ++luot, con = () => c3 && L == luot, ban = $('.choi-ban'), san = $('.choi-san .san'), B0 = M.moi ? banMoi() : M.ban; let B = B0;
  const noi = t => { $('.choi-loi p').textContent = t; doc(t) };
- const diem = () => $('.choi header nav').innerHTML = MAN.slice(0, SO).map((x, j) => { const t = `Màn ${j + 1}: ${x.ten}`, c = nho().man > j ? 'roi' : ''; return mo(j) ? `<a class="${c}" href="#/choi/ra-lenh/${j + 1}" aria-label="${t}" title="${t}" ${j == i ? 'aria-current="step"' : ''}>${j + 1}</a>` : `<span class="${c}">${j + 1}</span>` }).join('');
- K.giu?.huy(); K.giu = null; $('.choi').classList.toggle('choi-lt', M.kieu == 'khoi' || M.kieu == 'hoi'); st.mo = `#/choi/ra-lenh/${i + 1}`; luu(); $('.choi h1').textContent = M.ten; diem(); ban.innerHTML = ''; ban.className = 'choi-ban'; san.onclick = null; chi = null; daDoc = false; henNhac();
+ const diem = () => $('.choi header nav').innerHTML = MAN.slice(0, SO).map((x, j) => { const t = `Màn ${j + 1}: ${x.ten}`, c = nho().man > j ? 'roi' : ''; return mo(j) ? `<a class="${c}" href="#/choi/${ma}/${j + 1}" aria-label="${t}" title="${t}" ${j == i ? 'aria-current="step"' : ''}>${j + 1}</a>` : `<span class="${c}">${j + 1}</span>` }).join('');
+ K.giu?.huy(); K.giu = null; $('.choi').classList.toggle('choi-lt', M.kieu == 'khoi' || M.kieu == 'hoi'); $('.choi').classList.toggle('choi-nga', BC.canh == 'nga'); st.mo = `#/choi/${ma}/${i + 1}`; luu(); $('.choi h1').textContent = M.ten; diem(); ban.innerHTML = ''; ban.className = 'choi-ban'; san.onclick = null; chi = null; daDoc = false; henNhac();
  const V = { x: 0, y: 0, d: 0 }, datLai = () => { [V.x, V.y, V.d] = B.dau; c3.set({ dat: [V.x, V.y, V.d] }) };
  // chờ robot diễn xong; nếu mô hình không chạy được thì vẫn đi tiếp
  const dien = (n, ms = 3000) => new Promise(r => { let roi = false; dangDien++; const f = () => { if (!roi) { roi = true; dangDien--; r() } }; c3.set({ ...n, xong: f }); setTimeout(f, ms) });
  const veThe = W => { const t = el('', 'choi-the'); if (M.tu) t.append(el(`<small>Từ mới</small><b>${M.tu[0]}</b><p>${M.tu[1]}</p>`, 'choi-tu')); if (W) t.append(KHOILENH.tinh(W.ds)); return t };
- const thang = W => { if (!con()) return; if (i < SO) nho().man = Math.max(nho().man, i + 1); luu(); diem(); noi(M.khen); if (M.tu && giong() && !st.tat) doc(`${M.khen} ${M.tu[0]}: ${M.tu[1]}`); keu('dung'); c3.set({ vui: 1 }); sao();
-  ban.className = 'choi-ban choi-xong'; ban.innerHTML = ''; const t = Object.assign(document.createElement('a'), { className: 'nut', href: `#/choi/ra-lenh/${i + 2}`, textContent: M.moi ? 'Bản đồ khác' : 'Màn tiếp theo' }); if (M.moi) t.onclick = e => { e.preventDefault(); man(i) };
+ const thang = (W, khen = M.khen) => { if (!con()) return; if (i < SO) nho().man = Math.max(nho().man, i + 1); luu(); diem(); noi(khen); if (M.tu && giong() && !st.tat) doc(`${khen} ${M.tu[0]}: ${M.tu[1]}`); keu('dung'); c3.set({ vui: 1 }); sao();
+  ban.className = 'choi-ban choi-xong'; ban.innerHTML = ''; const t = Object.assign(document.createElement('a'), { className: 'nut', href: `#/choi/${ma}/${i + 2}`, textContent: M.moi ? 'Bản đồ khác' : 'Màn tiếp theo' }); if (M.moi) t.onclick = e => { e.preventDefault(); man(i) };
   const h = el('', 'choi-hang'); h.append(nut('Chơi lại', () => man(i), 'phu'), t); ban.append(veThe(W), h); t.focus({ preventScroll: true }) };
  const sao = () => { const s = el('★'.repeat(10).split('').map((x, j) => `<i style="--g:${j * 36}deg;--k:${j % 2 ? 1 : .65}">${x}</i>`).join(''), 'choi-sao'); s.setAttribute('aria-hidden', 'true'); $('.choi-san').append(s); setTimeout(() => s.remove(), 1300) };
  const nutLenh = (k, f) => { const b = nut(hinh(k) + `<span>${TEN[k]}</span>`, f, 'choi-lenh l' + k); return b };
@@ -116,23 +120,24 @@ function man(i) {
    if (!W.ds.length) return { keo: [kho(M.lenh.includes('L') && M.toi ? 'L' : lenhCua(B)[0]), $('.kb-goc', ban)] }; if (rong) return { keo: [kho('T'), rong] };
    if (ma(W.ds) != saiMa) return { tay: $('.kb-chay', ban) }; const so = $('.kb-goc .kb-so', ban), loi = $('.kb.loi', ban);
    return loi ? { tay: loi, noi: goi } : so && M.toi && KHOILENH.dem(W.ds) >= M.toi ? { tay: so, noi: goi } : { e: $$('.kb-kho .kb', ban), noi: goi } } }
+ BC.KIEU?.[M.kieu]?.({ M, ban, noi, thang, con, cho, dien, nut, el, keu, nho, luu, tron: K.tron, set: n => c3.set(n), chi: f => { chi = f } });
  if (M.kieu == 'hoi') {
   let j = 0, dung = 0; const cauHoi = K.tron(HOI.map((_, k) => k)).sort((a, b) => a - b);
-  const hoi = () => { const q = HOI[cauHoi[j]], ds = q.ma && (q.ma == 'L3' ? [{ k: 'L', n: 3, con: [{ k: 'T' }] }] : KHOILENH.doc(q.ma)); ban.innerHTML = ''; ban.className = 'choi-ban choi-hoi'; B = q.ban || { c: 1, r: 1, dau: [0, 0, 2] }; c3.set({ ban: B, gan: q.ban ? 0 : 1, ngu: 0, goi: null }); datLai();
+  const hoi = () => { const q = HOI[cauHoi[j]], ds = q.ma && (q.ma == 'L3' ? [{ k: 'L', n: 3, con: [{ k: 'T' }] }] : KHOILENH.doc(q.ma)); ban.innerHTML = ''; ban.className = 'choi-ban choi-hoi'; B = q.ban || { c: 1, r: 1, dau: [0, 0, 2] }; c3.set({ ban: B, gan: q.ban ? 0 : 1, ngu: 0, goi: null }); datLai(); if (q.canh) c3.set({ hien: 1, ...q.canh, ngay: 1 });
    const t = el(`<small>Câu ${j + 1}/${HOI.length}</small><h2>${q.q}</h2>`), d = el('', 'choi-dap'), kq = el('', 'choi-kq'), hinh1 = ds && KHOILENH.tinh(ds); kq.setAttribute('role', 'status');
    K.tron(q.a.map((x, k) => [x, k])).forEach(([x, k]) => d.append(nut(x, async e => { const b = e.currentTarget; $$('button', d).forEach(z => { z.disabled = true }); b.classList.add(k ? 'sai' : 'dung'); if (k) [...d.children].find(z => z.textContent == q.a[0]).classList.add('dung'); else dung++; keu(k ? 'sai' : 'dung');
-     const l = `${k ? 'Chưa đúng.' : 'Đúng rồi!'} ${q.g}`; kq.className = 'choi-kq ' + (k ? 'sai' : 'dung'); kq.textContent = l; doc(l); if (ds) await chayKhoi(ds, null, con); if (!con()) return; if (!k && !ds) c3.set({ vui: 1 });
+     const l = `${k ? 'Chưa đúng.' : 'Đúng rồi!'} ${q.g}`; kq.className = 'choi-kq ' + (k ? 'sai' : 'dung'); kq.textContent = l; doc(l); if (ds) await chayKhoi(ds, null, con); if (q.sau) await dien({ hien: 1, ...q.sau }); if (!con()) return; if (!k && !ds && !q.sau) c3.set({ vui: 1 });
      const n = nut(j + 1 < HOI.length ? 'Câu tiếp theo' : 'Xem kết quả', () => { j++; j < HOI.length ? hoi() : ket() }); ban.append(n); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }) }, 'phu')));
    ban.append(t); if (hinh1) ban.append(hinh1); ban.append(d, kq); if (j) noi(q.q); else noi(M.loi);
    chi = () => { const n = ban.lastChild; return n.matches?.('button') ? { tay: n } : d.firstChild.disabled ? null : { e: [...d.children] } } }; // chưa trả lời: nhấp nháy cả ba đáp án, không lộ đáp án đúng
-  const ket = () => { const dat = dung >= DAT; nho().diem = Math.max(nho().diem || 0, dung); if (dat) nho().man = Math.max(nho().man, SO); luu(); diem(); c3.set({ ban: { c: 1, r: 1, dau: [0, 0, 2] }, gan: 1, ngu: 0 }); ban.innerHTML = ''; ban.className = 'choi-ban choi-hoi choi-ket';
-   ban.append(el(`<div class="choi-hh ${dat ? '' : 'chua'}"><b>${dung}/${HOI.length}</b></div><h2>${dat ? 'Huy hiệu Lập trình viên nhí' : 'Gần được rồi!'}</h2><p>${dat ? 'Em đã biết: lệnh, chương trình, thứ tự, gỡ lỗi và lặp lại.' : `Em cần đúng ${DAT} câu. Chơi lại vài màn rồi thử tiếp nhé.`}</p>`));
+  const ket = () => { const dat = dung >= DAT; nho().diem = Math.max(nho().diem || 0, dung); if (dat) nho().man = Math.max(nho().man, SO); luu(); diem(); c3.set({ ban: { c: 1, r: 1, dau: [0, 0, 2] }, gan: 1, ngu: 0, dung: 1 }); ban.innerHTML = ''; ban.className = 'choi-ban choi-hoi choi-ket';
+   ban.append(el(`<div class="choi-hh ${dat ? '' : 'chua'}"><b>${dung}/${HOI.length}</b></div><h2>${dat ? 'Huy hiệu ' + BC.huy : 'Gần được rồi!'}</h2><p>${dat ? BC.biet : `Em cần đúng ${DAT} câu. Chơi lại vài màn rồi thử tiếp nhé.`}</p>`));
    if (dat) { keu('het'); c3.set({ vui: 1 }); sao(); noi('Em làm tốt lắm! Em thấy bài này thế nào?');
-    const m = el('', 'choi-mat'), ve = () => $$('button', m).forEach((b, k) => b.setAttribute('aria-pressed', nho().mat == k + 1)); MAT.forEach(([t, d], k) => m.append(nut(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.500 9v1.200M15.500 9v1.200${d}"/></svg><span>${t}</span>`, () => { nho().mat = k + 1; luu(); ve(); keu('buoc'); noi('Cảm ơn em! Em muốn chơi thêm bản đồ mới không?') }, 'phu'))); ve(); ban.append(m) } else noi('Không sao đâu, em xem lại rồi thử lần nữa nhé.');
-   const a = (t, h, c = '') => Object.assign(document.createElement('a'), { className: 'nut ' + c, href: h, textContent: t }), h = el('', 'choi-hang'); if (dat) h.append(a('Nghỉ thôi', '#/lo-trinh/tieu-hoc', 'phu'), a('Chơi bản đồ mới', `#/choi/ra-lenh/${SO + 1}`)); else h.append(a('Xem lại bài', '#/choi/ra-lenh/5', 'phu'), nut('Thử lại', () => man(i))); ban.append(h); chi = () => dat && !nho().mat ? { e: $$('.choi-mat .nut', ban) } : { tay: h.lastChild } };
+    const m = el('', 'choi-mat'), ve = () => $$('button', m).forEach((b, k) => b.setAttribute('aria-pressed', nho().mat == k + 1)); MAT.forEach(([t, d], k) => m.append(nut(`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.500 9v1.200M15.500 9v1.200${d}"/></svg><span>${t}</span>`, () => { nho().mat = k + 1; luu(); ve(); keu('buoc'); noi('Cảm ơn em! ' + BC.hoiTiep) }, 'phu'))); ve(); ban.append(m) } else noi('Không sao đâu, em xem lại rồi thử lần nữa nhé.');
+   const a = (t, h, c = '') => Object.assign(document.createElement('a'), { className: 'nut ' + c, href: h, textContent: t }), h = el('', 'choi-hang'); if (dat) h.append(a('Nghỉ thôi', '#/lo-trinh/tieu-hoc', 'phu'), a(...BC.tiep)); else h.append(a('Xem lại bài', `#/choi/${ma}/${BC.lai}`, 'phu'), nut('Thử lại', () => man(i))); ban.append(h); chi = () => dat && !nho().mat ? { e: $$('.choi-mat .nut', ban) } : { tay: h.lastChild } };
   hoi(); $('.choi h1').focus({ preventScroll: true }); return }
  noi(M.loi); $('.choi h1').focus({ preventScroll: true }) }
 
 return { dong() { luot++; clearTimeout(henN); tay = null; chi = null; K.giu?.huy(); K.giu = null; if (c3) { c3.destroy(); c3 = null; try { speechSynthesis.cancel() } catch (e) {} } },
- mo(so) { let i = so ? Math.max(0, Math.min(MAN.length - 1, so - 1)) : nho().man >= SO ? 0 : nho().man; if (!mo(i)) i = nho().man; if (so != i + 1) history.replaceState(null, '', `#/choi/ra-lenh/${i + 1}`); if (!c3) khung(); man(i) } } };
+ mo(b, so) { b = BAICHOI[b] ? b : 'ra-lenh'; if (b != ma) { this.dong(); ma = b; BC = BAICHOI[b]; MAN = BC.MAN; HOI = BC.HOI; SO = BC.so } let i = so ? Math.max(0, Math.min(MAN.length - 1, so - 1)) : nho().man >= SO ? 0 : nho().man; if (!mo(i)) i = nho().man; if (so != i + 1) history.replaceState(null, '', `#/choi/${ma}/${i + 1}`); if (!c3) khung(); man(i) } } };
 })();

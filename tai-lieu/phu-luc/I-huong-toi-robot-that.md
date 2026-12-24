@@ -2,8 +2,6 @@
 
 `[Ngoài phạm vi chính]` Phụ lục này chỉ giới thiệu những gì khác đi khi chạy trên robot thật, dựa trên mã và tài liệu của kho deploy. Không dùng phụ lục này làm hướng dẫn vận hành an toàn.
 
-<!-- anh-ai: robot-that | Từ màn hình ra đời thật -->
-
 ![Robot thật đi thẳng](../hinh/that-di-thang.webp) ![Robot thật xoay](../hinh/that-xoay.webp) ![Robot thật đi ngang](../hinh/that-di-ngang.webp)
 
 ## I.1 Khác biệt so với Sim2Sim

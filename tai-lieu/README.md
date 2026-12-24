@@ -1,8 +1,8 @@
-# Tài liệu Mybipedal: Từ ngã đến đi
+# Tài liệu My Bipedal
 
-Tài liệu này đi qua toàn bộ quy trình làm cho robot hai chân **Mybipedal** đi được trong mô phỏng. Điểm xuất phát là một mô hình chưa tự đứng nổi. Tiếp theo là huấn luyện bằng học tăng cường trong Isaac Lab. Cuối cùng, chính sách đã huấn luyện được chạy trong MuJoCo bằng chính phần mềm sẽ chạy trên robot thật.
+Tài liệu kỹ thuật của robot hai chân **My Bipedal**: phần cứng, lập trình, và toàn bộ quy trình dạy robot đi bằng học tăng cường, từ mô hình chưa tự đứng nổi tới chính sách chạy trong MuJoCo bằng chính phần mềm của robot thật.
 
-Mọi con số, tên file và tên tham số đều lấy từ hai kho mã:
+Số liệu, tên file và tên tham số lấy từ hai kho mã:
 
 | Kho mã | Vai trò | Ngôn ngữ chính |
 |---|---|---|
@@ -13,15 +13,11 @@ Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48` và `Myb
 
 ---
 
-<div class="tuongtac" data-tt="robot3d"></div>
-
 ![Tám giai đoạn của hành trình "từ ngã đến đi"](hinh/hanh-trinh.svg)
-
-<!-- anh-ai: bia-tong-quan | Robot Mybipedal tập những bước đầu tiên -->
 
 ## Mục lục
 
-### PHẦN I: MỞ ĐẦU
+### Tổng quan
 
 **0. Giới thiệu**
 - [0.1 Mybipedal là gì](00-mo-dau/0.1-mybipedal-la-gi.md)
@@ -30,6 +26,37 @@ Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48` và `Myb
 - [0.4 Cách đọc tài liệu này](00-mo-dau/0.4-cach-doc-tai-lieu.md)
 - [0.5 Kiến thức cần có trước](00-mo-dau/0.5-kien-thuc-can-co.md)
 
+### Bắt đầu nhanh
+
+**Q. Bắt đầu nhanh**
+- [Q.1 Lái robot trên trình duyệt](bat-dau-nhanh/Q.1-lai-tren-trinh-duyet.md)
+- [Q.2 Chương trình đầu tiên](bat-dau-nhanh/Q.2-chuong-trinh-dau-tien.md)
+- [Q.3 Vận hành robot thật](bat-dau-nhanh/Q.3-van-hanh-robot-that.md)
+
+### Phần cứng
+
+**P. Phần cứng**
+- [P.1 Thông số kỹ thuật](phan-cung/P.1-thong-so-ky-thuat.md)
+- [P.2 Vì sao mười bậc tự do](phan-cung/P.2-muoi-bac-tu-do.md)
+- [P.3 Động cơ QDD](phan-cung/P.3-dong-co-qdd.md)
+- [P.4 Thiết kế chân](phan-cung/P.4-thiet-ke-chan.md)
+- [P.5 In 3D chi tiết](phan-cung/P.5-in-3d.md)
+- [P.6 Vẽ chi tiết trên Onshape](phan-cung/P.6-ve-chi-tiet-onshape.md)
+- [P.7 Điện và truyền thông](phan-cung/P.7-dien-va-truyen-thong.md)
+- [P.8 Lắp robot trên mô hình 3D](phan-cung/P.8-lap-robot-3d.md)
+
+### Phần mềm
+
+**S. Lập trình với myrobot_sdk**
+- [S.1 Tổng quan myrobot_sdk](phan-mem/S.1-tong-quan-myrobot-sdk.md)
+- [S.2 Danh sách hàm](phan-mem/S.2-danh-sach-ham.md)
+- [S.3 Đọc cảm biến](phan-mem/S.3-doc-cam-bien.md)
+- [S.4 Nhận lệnh tay cầm](phan-mem/S.4-nhan-lenh-tay-cam.md)
+- [S.5 Dáng đi bằng if/else](phan-mem/S.5-dang-di-if-else.md)
+- [S.6 Mô phỏng trên web](phan-mem/S.6-mo-phong-tren-web.md)
+
+### Học tăng cường: từ ngã đến đi
+
 **N. Kiến thức nền**
 - [N.1 Hệ trục, phép quay và trọng lực chiếu](nen-tang/N.1-he-truc-phep-quay.md)
 - [N.2 Động lực học một khớp và hệ bậc hai](nen-tang/N.2-dong-luc-hoc-khop.md)
@@ -37,8 +64,6 @@ Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48` và `Myb
 - [N.4 Xác suất cho học tăng cường](nen-tang/N.4-xac-suat.md)
 - [N.5 Mạng nơ-ron: MLP, hàm kích hoạt và tối ưu](nen-tang/N.5-mang-no-ron.md)
 - [N.6 Lý thuyết học tăng cường: từ MDP tới PPO](nen-tang/N.6-ly-thuyet-rl.md)
-
-### PHẦN II: HÀNH TRÌNH "TỪ NGÃ ĐẾN ĐI"
 
 **1. Chuẩn bị môi trường**
 - [1.1 Yêu cầu máy tính](01-chuan-bi-moi-truong/1.1-yeu-cau-may.md)
@@ -113,7 +138,11 @@ Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48` và `Myb
 - [8.7 Robot đi được](08-sim2sim-mujoco/8.7-robot-di-duoc.md)
 - [8.8 Ôn tập chương 8](08-sim2sim-mujoco/8.8-on-tap.md)
 
-### PHẦN III: PHỤ LỤC TRA CỨU
+**9. Môi trường mẫu**
+- [9.1 Chọn môi trường huấn luyện](09-moi-truong-mau/9.1-chon-moi-truong.md)
+- [9.2 Môi trường mẫu chạy bằng CPU](09-moi-truong-mau/9.2-moi-truong-mau-cpu.md)
+
+### Tra cứu
 
 - [A. Bảng mười khớp](phu-luc/A-bang-khop.md)
 - [B. Bảng quan sát và đầu vào mạng](phu-luc/B-bang-quan-sat.md)
@@ -131,7 +160,7 @@ Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48` và `Myb
 
 ## Khuôn của mỗi mục
 
-Mọi mục trong Phần II dùng chung một khuôn, nên người đọc luôn biết phần nào nằm ở đâu. Mục thuần lý thuyết có thể lược bớt vài phần.
+Mọi mục trong phần Học tăng cường dùng chung một khuôn, nên người đọc luôn biết phần nào nằm ở đâu. Mục thuần lý thuyết có thể lược bớt vài phần.
 
 | Phần | Nội dung |
 |---|---|

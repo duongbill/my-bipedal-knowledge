@@ -57,16 +57,16 @@
   // ---------- Trang tổng quan: dựng riêng cho dễ nhìn ----------
   const tim = p => T.thuTu.find(x => x.startsWith(p));
   const MO_TA = {
-    '0': 'Mybipedal là gì và cách đọc giáo trình', 'N': 'Toán, vật lý và lý thuyết RL dùng trong cả giáo trình',
+    '0': 'My Bipedal là gì và cách đọc tài liệu', 'Q': 'Lái robot trên web, viết chương trình đầu tiên, vận hành robot thật', 'P': 'Thông số, khớp, động cơ, thiết kế chân, in 3D, điện', 'S': 'Thư viện Python, cảm biến, tay cầm, dáng đi if/else', '9': 'Mẫu môi trường chạy được trên CPU và so sánh các lựa chọn', 'N': 'Toán, vật lý và lý thuyết RL dùng trong cả giáo trình',
     '1': 'Cài Isaac Lab, kho huấn luyện, kho deploy, MuJoCo', '2': 'URDF, MJCF, khối lượng và quán tính',
     '3': 'Thả robot vào mô phỏng: nó đổ sụp', '4': 'Kp, Kd, giới hạn mô-men, máy trạng thái',
     '5': 'Lệnh, hành động, quan sát, phần thưởng', '6': 'Chạy PPO và đọc TensorBoard',
     '7': 'Chạy thử chính sách, xuất ONNX', '8': 'Chạy chính sách bằng C++ và AimRT, lái bằng tay cầm', '': 'Bảng tra, lệnh nhanh, thuật ngữ, cần kiểm chứng'
   };
   const LO_TRINH = [
-    { ten: 'Mới bắt đầu', bieu: '🌱', mo: 'Đọc lần lượt từ đầu. Gặp chỗ khó thì tra chương Kiến thức nền.', ds: [['0.1', 'Mybipedal là gì'], ['0.2', 'Bản đồ hành trình'], ['N.1', 'Kiến thức nền'], ['3.3', 'Thí nghiệm: robot ngã']] },
-    { ten: 'Muốn chạy ngay', bieu: '🚀', mo: 'Cài đặt, huấn luyện rồi chạy Sim2Sim. Đọc lý thuyết sau.', ds: [['1.1', 'Yêu cầu máy tính'], ['6.3', 'Chạy huấn luyện'], ['8.5', 'Chạy mô phỏng MuJoCo'], ['F-', 'Lệnh nhanh']] },
-    { ten: 'Soạn bài giảng', bieu: '🎓', mo: 'Khối Đào sâu, bài tập có đáp án và danh sách cần kiểm chứng.', ds: [['N.6', 'Lý thuyết RL'], ['5.1', 'PPO và khối Đào sâu'], ['5.11', 'Ôn tập chương 5'], ['K-', 'Cần kiểm chứng']] }
+    { ten: 'Tôi muốn dùng thử', mo: 'Lái robot và viết chương trình ngay trên trình duyệt.', ds: [['Q.1', 'Lái robot trên trình duyệt'], ['Q.2', 'Chương trình đầu tiên'], ['S.2', 'Danh sách hàm']] },
+    { ten: 'Tôi muốn làm robot', mo: 'Thông số, động cơ, thiết kế chân, in 3D, đấu nối và vận hành.', ds: [['P.1', 'Thông số kỹ thuật'], ['P.4', 'Thiết kế chân'], ['P.7', 'Điện và truyền thông'], ['Q.3', 'Vận hành robot thật']] },
+    { ten: 'Tôi muốn huấn luyện robot', mo: 'Chọn môi trường, cài đặt, huấn luyện rồi chạy Sim2Sim.', ds: [['9.1', 'Chọn môi trường'], ['5.1', 'Học tăng cường và PPO'], ['6.3', 'Chạy huấn luyện'], ['8.5', 'Chạy trên MuJoCo']] }
   ];
   const tongQuan = html => {
     const tong = T.thuTu.length, xong = T.thuTu.filter(x => daDoc[x]).length, tiep = T.thuTu.find(x => !daDoc[x]) || T.thuTu[0];
@@ -74,25 +74,22 @@
     const iHr = html.indexOf('<hr>'), sau = iHr < 0 ? html : html.slice(iHr + 4);
     const iMl = sau.indexOf('<h2 id="muc-luc">'), iHr2 = sau.indexOf('<hr>', iMl);
     const hinh = iMl < 0 ? '' : sau.slice(0, iMl), khuon = iMl < 0 ? sau : sau.slice(iHr2 + 4);
-    const the = c => {
-      const x = c.bai.filter(b => daDoc[b.id]).length, dau = c.bai.find(b => !daDoc[b.id]) || c.bai[0];
-      return `<a class="tq-chuong ${x == c.bai.length ? 'xong' : ''}" href="${link(dau.id)}">
-        <span class="tq-so">${c.so || 'PL'}</span><b>${esc(c.ten.replace(/^Phụ lục /, 'Phụ lục '))}</b>
-        <small>${esc(MO_TA[c.so] || '')}</small>
-        <span class="tq-tien"><i style="width:${Math.round(x / c.bai.length * 100)}%"></i></span>
-        <em>${c.bai.length} mục${x ? ` · đã đọc ${x}` : ''}</em></a>`;
+    // Mục lục kiểu sách: trái là chương, phải là từng mục. Mục lớn chỉ có một chương thì không lặp lại tên ở tiêu đề
+    const hang = c => {
+      const x = c.bai.filter(b => daDoc[b.id]).length;
+      return `<section class="tq-hang"><div><h3>${c.so ? `<span>${c.so}</span>` : ''}${esc(c.ten)}</h3><p>${esc(MO_TA[c.so] || '')}</p>${x ? `<small>Đã đọc ${x}/${c.bai.length}</small>` : ''}</div>
+        <ol>${c.bai.map(b => { const m = b.ten.match(/^([A-Z0-9]+(?:\.\d+)?)\.?\s+(.+)$/); return `<li><a href="${link(b.id)}" class="${daDoc[b.id] ? 'roi' : ''}"><span>${m ? m[1] : ''}</span>${esc(m ? m[2] : b.ten)}</a></li>` }).join('')}</ol></section>`;
     };
     return `<header class="tq-dau">
-        <p class="tq-nhan">Giáo trình mở · ${tong} mục · có mô hình 3D và hình tương tác</p>
-        <h1>Từ ngã đến đi</h1>
-        <p class="tq-mo">Từng bước đưa robot hai chân <b>Mybipedal</b> từ chỗ chưa đứng nổi tới đi được: mô phỏng, điều khiển PD, học tăng cường trong Isaac Lab, rồi chạy trên MuJoCo bằng chính phần mềm của robot thật.</p>
-        <div class="hang tl-mo"><a class="nut" href="${link(xong ? tiep : T.thuTu[0])}">${xong ? 'Đọc tiếp' : 'Bắt đầu đọc'}</a><a class="nut phu" href="${link(tim('N.1'))}">Kiến thức nền</a></div>
+        <h1>Tài liệu My Bipedal</h1>
+        <p class="tq-mo">Tài liệu kỹ thuật của robot hai chân in 3D My Bipedal: phần cứng, lập trình bằng Python, và quy trình dạy robot đi bằng học tăng cường.</p>
+        <div class="hang tl-mo"><a class="nut" href="${link(xong ? tiep : T.thuTu[0])}">${xong ? 'Đọc tiếp' : 'Đọc từ đầu'}</a><a class="nut phu" href="${link(tim('S.2'))}">Danh sách hàm</a></div>
         <div class="tq-tiendo" aria-label="Tiến độ đọc"><span class="tq-tien"><i style="width:${pt}%"></i></span><small>${xong ? `Đã đọc ${xong}/${tong} mục (${pt}%)` : 'Tiến độ đọc được lưu trên trình duyệt này'}</small></div>
       </header>
-      <h2 class="tq-h">Chọn lộ trình</h2>
-      <div class="tq-lo">${LO_TRINH.map(l => `<section class="tq-lt"><h3><span aria-hidden="true">${l.bieu}</span> ${l.ten}</h3><p>${l.mo}</p><ol>${l.ds.map(([p, ten]) => { const i = tim(p); return i ? `<li><a href="${link(i)}">${ten}</a></li>` : '' }).join('')}</ol></section>`).join('')}</div>
-      <div class="tl-than tq-hinh">${hinh}</div>
-      ${T.muc.map(p => `<h2 class="tq-h">${esc(p.ten.replace(/^PHẦN\s+([IVX]+):\s*(.*)$/i, (_, so, ten) => 'Phần ' + so + ' · ' + ten.charAt(0) + ten.slice(1).toLowerCase()).replace(/"([^"]*)"/g, '“$1”'))}</h2><div class="tq-luoi">${p.chuong.map(the).join('')}</div>`).join('')}
+      <h2 class="tq-h">Bạn cần gì?</h2>
+      <div class="tq-lo">${LO_TRINH.map(l => `<section class="tq-lt"><h3>${l.ten}</h3><p>${l.mo}</p><ol>${l.ds.map(([p, ten]) => { const i = tim(p); return i ? `<li><a href="${link(i)}">${ten}</a></li>` : '' }).join('')}</ol></section>`).join('')}</div>
+      <h2 class="tq-h">Mục lục</h2>
+      <div class="tq-ml">${T.muc.map(p => p.chuong.length > 1 ? `<h2 class="tq-phan">${esc(p.ten)}</h2><div class="tl-than tq-hinh">${hinh}</div>${p.chuong.map(hang).join('')}` : hang(p.chuong[0])).join('')}</div>
       <h2 class="tq-h">Hai kho mã nguồn</h2>
       <p class="tq-phu">Mọi con số, tên file và tham số trong tài liệu đều lấy từ hai kho này. Đường dẫn trong tài liệu tính từ gốc của từng kho.</p>
       <div class="tq-kho">
@@ -175,9 +172,9 @@
     if (!t) { app.innerHTML = `<div class="hep"><h1>Không có mục này</h1><p><a href="${link('')}">Về trang tổng quan tài liệu</a></p></div>`; return }
     const vt = viTri[id], k = T.thuTu.indexOf(id), truoc = k > 0 ? T.thuTu[k - 1] : (k == 0 ? '' : null), sau = T.thuTu[k + 1];
     const tenT = x => x === '' ? 'Tổng quan' : T.trang[x].ten;
-    const duong = vt ? `<a href="${link('')}">Tài liệu</a> / ${esc(vt.p.ten.replace(/^PHẦN\s+[IVX]+:\s*/i, ''))}${vt.c.so ? ' / Chương ' + vt.c.so : ''}` : 'Tài liệu';
+    const duong = vt ? `<a href="${link('')}">Tài liệu</a> / ${esc(vt.p.ten.replace(/^PHẦN\s+[IVX]+:\s*/i, ''))}${/^\d/.test(vt.c.so) ? ' / Chương ' + vt.c.so : ''}` : 'Tài liệu';
     const trenTrang = t.muc.filter(m => m[0] <= 3);
-    app.innerHTML = `<div class="lop tl"><article class="noi ${vt ? '' : 'tq'}">
+    app.innerHTML = `<div class="lop tl${vt ? ' tl-ba' : ''}"><article class="noi ${vt ? '' : 'tq'}">
       ${vt ? `<p class="duong">${duong}</p><h1>${esc(t.ten)}</h1>
       <p class="phu1">Mục ${k + 1} trên ${T.thuTu.length}${daDoc[id] ? ' · <span class="tl-roi">Đã đọc</span>' : ''}</p>
       ${trenTrang.length > 3 ? `<details class="tl-tren"><summary>Trên trang này</summary><ol>${trenTrang.map(m => `<li class="c${m[0]}"><a href="${link(id, m[1])}">${esc(m[2])}</a></li>`).join('')}</ol></details>` : ''}
@@ -185,6 +182,7 @@
       ${vt ? `<p class="tl-danh"><label><input type="checkbox" ${daDoc[id] ? 'checked' : ''}> Đánh dấu đã đọc mục này</label></p>` : ''}
       <nav class="tl-chuyen" aria-label="Chuyển mục">${truoc !== null && truoc !== undefined ? `<a href="${link(truoc)}"><small>Mục trước</small>${esc(tenT(truoc))}</a>` : '<span></span>'}${sau ? `<a class="sau" href="${link(sau)}"><small>Mục tiếp</small>${esc(tenT(sau))}</a>` : ''}</nav>
     </article>
+    ${vt && trenTrang.length > 1 ? `<nav class="tl-phai" aria-label="Trên trang này"><b>Trên trang này</b><ol>${trenTrang.map(m => `<li class="c${m[0]}"><a href="${link(id, m[1])}" data-neo="${esc(m[1])}">${esc(m[2])}</a></li>`).join('')}</ol><button type="button" class="tl-in">In trang này</button></nav>` : ''}
     <aside class="ben" id="ben"><header><b>Mục lục tài liệu</b><button type="button" class="nut phu nhonho dong">Đóng</button></header>
       <form class="tl-tim" role="search"><input type="search" placeholder="Tìm trong tài liệu (không cần dấu)" aria-label="Tìm trong tài liệu" value="${esc(qCu)}"></form>
       <nav aria-label="Mục lục tài liệu"><a class="tl-tq ${id === '' ? 'dang' : ''}" href="${link('')}">Tổng quan và mục lục</a><div class="tl-ds"></div></nav>
@@ -204,9 +202,10 @@
     // Tô sáng tiểu mục đang nằm trên màn hình
     let quan = null;
     if (vt && 'IntersectionObserver' in window) {
-      const hs = $$('.tl-than h3[id]', app), thay = new Map();
+      const hs = $$('.tl-than :is(h2,h3)[id]', app), thay = new Map();
       const dat = () => {
         const dang = hs.filter(h => h.getBoundingClientRect().top < innerHeight * 0.35).pop() || hs[0];
+        $$('.tl-phai a', app).forEach(x => x.classList.toggle('dang-xem', !!dang && x.dataset.neo == dang.id));
         $$('.tl-con a', ds).forEach(x => x.classList.toggle('dang-xem', !!dang && x.dataset.neo == dang.id && x.closest('.tl-cha')?.querySelector('a[aria-current]')));
       };
       quan = new IntersectionObserver(dat, { rootMargin: '0px 0px -60% 0px' });
@@ -222,6 +221,7 @@
       const neo = a.dataset.neo, h = neo && a.closest('.tl-cha')?.querySelector('a[aria-current]') && document.getElementById(neo);
       if (h) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); h.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
     });
+    const phai = $('.tl-phai', app); if (phai) { $('.tl-in', phai).onclick = () => print(); phai.addEventListener('click', e => { const a = e.target.closest('a[data-neo]'), h = a && document.getElementById(a.dataset.neo); if (!h) return; e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }) }
     const hop = $('.tl-danh input', app);
     const danhDau = () => { if (hop.checked) daDoc[id] = 1; else delete daDoc[id]; luu(); ve(); const r = $('.phu1', app); if (r) r.innerHTML = `Mục ${k + 1} trên ${T.thuTu.length}${hop.checked ? ' · <span class="tl-roi">Đã đọc</span>' : ''}` };
     // Người đọc tự kéo tới cuối mục thì đánh dấu đã đọc. Nhảy bằng mục lục không tính; đã bỏ dấu bằng tay thì không đánh dấu lại trong lần mở này
@@ -251,7 +251,7 @@
     let donTu = null;
     if (vt) { const than = $('.tl-than', app); chuThich(than, id); donTu = ganTu(than, id) }
     donDep = () => { if (donTT) donTT(); if (quan) quan.disconnect(); donCuoi?.(); donTu?.() };
-    $('a.dang', ben)?.scrollIntoView({ block: 'nearest' });
+    const dangO = $('a.dang', ben); if (dangO) { const r = dangO.getBoundingClientRect(), k = ben.getBoundingClientRect(); if (r.bottom > k.bottom || r.top < k.top) ben.scrollTop += r.top - k.top - k.height / 3 }
     const dich = neo && document.getElementById(neo);
     if (dich) dich.scrollIntoView(); else scrollTo(0, 0);
   };

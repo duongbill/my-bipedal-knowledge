@@ -15,22 +15,22 @@ Mybipedal_rl_lab/
 │       │   └── actuator_pd.py                  # DelayedImplicitActuator
 │       ├── assets/
 │       │   ├── config/
-│       │   │   ├── solefoot_mybipedal_cfg.py   # ★ robot SF: URDF, tư thế, động cơ
+│       │   │   ├── solefoot_mybipedal_cfg.py   # (chính) robot SF: URDF, tư thế, động cơ
 │       │   │   └── wheelfoot_mybipedal_cfg.py  # biến thể chân bánh xe
 │       │   └── usd/SF_MYBIPEDAL/
 │       │       ├── meshes/                     # 22 STL
-│       │       ├── urdf/mybipedal_real_normalized_rev.urdf   # ★ được dùng
+│       │       ├── urdf/mybipedal_real_normalized_rev.urdf   # (chính) được dùng
 │       │       ├── urdf/mybipedal_real_rev.urdf
-│       │       └── xml/mrbombastic.xml         # ⚠️ trục khác URDF
+│       │       └── xml/mrbombastic.xml         # (dễ nhầm) trục khác URDF
 │       ├── tasks/locomotion/
-│       │   ├── agents/mybipedal_rsl_rl_ppo_cfg.py         # ★ PPO, encoder
-│       │   ├── cfg/SF_MYBIPEDAL/mybipedal_base_env_cfg.py # ★ cảnh, lệnh, quan sát, thưởng…
+│       │   ├── agents/mybipedal_rsl_rl_ppo_cfg.py         # (chính) PPO, encoder
+│       │   ├── cfg/SF_MYBIPEDAL/mybipedal_base_env_cfg.py # (chính) cảnh, lệnh, quan sát, thưởng…
 │       │   ├── cfg/WF_MYBIPEDAL/...
 │       │   ├── mdp/
 │       │   │   ├── commands/gait_command.py, commands_cfg.py
 │       │   │   ├── observations.py, rewards.py, events.py, curriculums.py
 │       │   └── robots/
-│       │       ├── __init__.py                 # ★ đăng ký task Gym
+│       │       ├── __init__.py                 # (chính) đăng ký task Gym
 │       │       ├── solefoot_mybipedal_env_cfg.py  # BaseEnv, BlindFlat, Play
 │       │       └── wheelfoot_mybipedal_env_cfg.py
 │       └── utils/
@@ -58,17 +58,17 @@ Mybipedal-deploy/
     ├── pkg/pkg1/pkg_main.cc                    # đăng ký 5 module → libpkg1.so
     ├── install/linux/bin/
     │   ├── run_sim.sh, run.sh, run_with_recording.sh, record.sh, can_setup.sh, ros2_setup.sh
-    │   └── cfg/mybipedal_cfg_sim.yaml, mybipedal_cfg.yaml   # ★ cấu hình AimRT
+    │   └── cfg/mybipedal_cfg_sim.yaml, mybipedal_cfg.yaml   # (chính) cấu hình AimRT
     └── module/
         ├── control_module/
-        │   ├── cfg/rl_mybipedal_sim.yaml, rl_mybipedal.yaml  # ★
+        │   ├── cfg/rl_mybipedal_sim.yaml, rl_mybipedal.yaml  # (chính)
         │   ├── policy/rl_walk_actor{,1}.onnx, rl_walk_encoder{,1}.onnx
         │   ├── src/control_module.cc, rl_controller.cc, pd_controller.cc, utilities.cc
         │   ├── include/control_module/state_machine.h, ...
         │   └── third_party/  (ONNX Runtime 1.19.2, x86-64)
         ├── sim_module/
         │   ├── cfg/sim_mybipedal.yaml
-        │   ├── model/mjcf/minibot_flat.xml, robot/mjmodel.xml (★), robot/minibot_real_rev.xml (⚠️), environment/flat.xml
+        │   ├── model/mjcf/minibot_flat.xml, robot/mjmodel.xml (chính), robot/minibot_real_rev.xml (dễ nhầm), environment/flat.xml
         │   ├── src/sim_module.cc, simulate.cc, glfw_*.cc
         │   └── third_party/  (MuJoCo)
         ├── joy_stick_module/  (SDL2, qpOASES; cfg/joy_mybipedal.yaml)
@@ -77,4 +77,4 @@ Mybipedal-deploy/
         └── oled_module/  (không được biên dịch)
 ```
 
-★ = file quan trọng nhất; ⚠️ = dễ dùng nhầm.
+(chính) = file quan trọng nhất; (dễ nhầm) = file cũ, không dùng.

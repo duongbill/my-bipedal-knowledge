@@ -1,0 +1,166 @@
+<!-- Tạo bởi tools/build-mo-hinh.mjs từ Mybipedal-deploy (MulanPSL-2.0). Không sửa tay. -->
+<mujoco model="mybipedal">
+  <compiler angle='radian' eulerseq="XYZ" 
+    autolimits="true" />
+  <option timestep="0.001"/>
+  
+  <default>
+    <geom contype = "0" conaffinity = "0" solref = "0.005 1" condim = "3" friction = "1 1" />
+    <equality solref = "0.005 1" />
+    <default class = "zhiyuan">
+    </default>
+    <default class = "collision">
+        <geom contype = "1" group = "3" type = "capsule" />
+        <default class = "collision-left">
+            <geom contype = "2" conaffinity = "4" />
+        </default>
+        <default class = "collision-right">
+            <geom contype = "4" conaffinity = "2" />
+        </default>
+    </default>
+  </default>
+  <asset>
+    <mesh name="vo_than" vertex="0.0054 0.067 -0.00377 -0.09957 0.067 0.1337 0.01213 0.06566 -0.01051 0.02559 0.06298 0.15389 -0.09957 0.067 -0.00377 0.03055 0.062 -0.01935 -0.09617 0.0594 0.17191 -0.09957 0.06566 -0.01051 0.03359 0.06139 0.14589 -0.09957 0.06048 0.1665 0.00701 0.05928 0.1725 0.03359 0.06139 -0.01631 -0.09826 0.05973 0.17024 -0.07957 0.05697 -0.0315 -0.11937 0.0596 0.06825 -0.09357 0.05928 0.1725 -0.0993 0.06518 -0.01167 -0.09897 0.05996 0.1691 0.0184 0.05697 -0.0315 -0.0995 0.06538 -0.01119 0.0434 0.04944 -0.0065 -0.11937 0.0596 0.06145 -0.0949 0.05931 0.17235 0.0434 0.04944 0.13609 -0.09731 0.05954 0.17119 -0.09898 0.06501 -0.01209 -0.09942 0.06021 0.16784 0.0434 -0.04944 -0.0065 -0.09617 -0.0594 0.17191 -0.07957 -0.05697 -0.0315 0.0434 -0.04944 0.13609 -0.11937 -0.0395 0.08345 0.0184 -0.05697 -0.0315 0.00701 -0.05928 0.1725 -0.09898 -0.06501 -0.01209 -0.09826 -0.05973 0.17024 -0.11937 -0.0596 0.06145 -0.0949 -0.05931 0.17235 -0.09897 -0.05996 0.1691 -0.0993 -0.06518 -0.01167 -0.09731 -0.05954 0.17119 0.03359 -0.06139 0.14589 -0.11937 -0.0596 0.06825 0.03055 -0.062 -0.01935 -0.09357 -0.05928 0.1725 -0.09957 -0.06559 -0.01067 0.03359 -0.06139 -0.01631 -0.09942 -0.06021 0.16784 0.02559 -0.06298 0.15389 -0.0995 -0.06538 -0.01119 -0.09957 -0.067 -0.00377 -0.09957 -0.067 0.1337 -0.09957 -0.06566 -0.01051"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0 0 0.37">
+      <freejoint name="floating_base"/>
+      <inertial pos="-0.0227544 -9.02508e-06 0.0497123" quat="0.999979 0 0.00646884 0" mass="1.28589" diaginertia="0.00753138 0.006963 0.00528962"/>
+      <geom type="mesh" mesh="vo_than" class="collision"/>
+      <body name="imu_link">
+        <inertial pos="0 0 0" mass="0.0001" diaginertia="0 0 0"/>
+      </body>
+      <site name = "imu" size = "0.001" pos = "0 0 0" />
+      <body name="battery_1" pos="-0.005466 0 0.06425">
+        <inertial pos="-0.0570557 2.04763e-05 0.0368659" quat="0 0.690964 0 0.722889" mass="0.679747" diaginertia="0.00111204 0.001082 0.000601961"/>
+      </body>
+      <body name="RS02_1_1" pos="-0.0371 0.0554 0.0225">
+        <inertial pos="0.000686404 -0.0190126 -0.00110839" quat="0.707388 -0.0729626 -0.0791499 0.69858" mass="0.383794" diaginertia="0.000355021 0.000265643 0.000251335"/>
+      </body>
+      <body name="RS02_2_1" pos="-0.0371 -0.0554 0.0225">
+        <inertial pos="0.000686404 0.0190126 0.00110839" quat="0.69858 0.0791499 0.0729626 0.707388" mass="0.383794" diaginertia="0.000355021 0.000265643 0.000251335"/>
+      </body>
+      <body name="left_hip_pitch_link" pos="-0.0371 0.059 0.0225">
+        <inertial pos="-0.00417062 0.0422641 -3.15653e-05" quat="0.705568 0.705568 0.0466288 0.0466288" mass="0.0943321" diaginertia="0.000121664 9.8e-05 8.33362e-05"/>
+        <joint name="left_hip_pitch_joint" pos="0 0 0" axis="0 1 0" damping='0.01' armature="0.01" range="-3.14 2.61" actuatorfrcrange="-17 17"/>
+        <body name="RS02_4_1" pos="0.02 0.0525 0">
+          <inertial pos="-0.0190126 0.000686403 0.00110839" quat="0.994169 -0.10756 0.00437509 0.00622816" mass="0.383794" diaginertia="0.000355021 0.000265643 0.000251335"/>
+        </body>
+        <body name="left_hip_roll_link" pos="0.025 0.0525 0">
+          <inertial pos="-0.0209284 -4.58136e-05 -0.0295141" quat="0.65488 0.266705 0.266705 0.65488" mass="0.214014" diaginertia="0.000269 0.000220506 0.000178494"/>
+          <joint name="left_hip_roll_joint" pos="0 0 0" axis="-1 0 0" damping='0.01' armature="0.01" range="-3.1 0.3" actuatorfrcrange="-17 17"/>
+          <body name="left_hip_yaw_link" pos="-0.02415 0 -0.055">
+            <inertial pos="0.00453541 -0.00012515 -0.0827174" quat="0.999918 -0.00395755 0.012187 0.000547296" mass="0.234011" diaginertia="0.000718268 0.000645024 0.000266708"/>
+            <joint name="left_hip_yaw_joint" pos="0 0 0" axis="0 0 1" damping='0.01' armature="0.01" range="-3 3" actuatorfrcrange="-6 6"/>
+              <geom class="collision" fromto="0 0 -0.02 0 0 -0.125" size="0.042"/>
+            <body name="RS05_1_1" pos="0 0 -0.015">
+              <inertial pos="-0.000131581 4.9559e-05 -0.0188055" mass="0.222271" diaginertia="8.8e-05 8.8e-05 7.5e-05"/>
+            </body>
+            <body name="left_knee_link" pos="0 0.0267 -0.133">
+              <inertial pos="1.57859e-06 -0.0275984 -0.0746707" quat="0.707107 0 0 0.707107" mass="0.248334" diaginertia="0.001112 0.001081 0.000184"/>
+              <joint name="left_knee_joint" pos="0 0 0" axis="0 -1 0" damping='0.01' armature="0.01" range="-1.57 0.25" actuatorfrcrange="-14 14"/>
+              <geom class="collision" fromto="0 -0.0276 -0.01 0 -0.0276 -0.115" size="0.034"/>
+              <body name="RS00_1_1" pos="0 -0.001 0">
+                <inertial pos="0.000353564 -0.0222804 -1.31516e-05" quat="0.5 0.5 -0.5 0.5" mass="0.325391" diaginertia="0.000192 0.000189 0.000176"/>
+              </body>
+              <body name="RS00_2_1" pos="0 -0.001 -0.154">
+                <inertial pos="0.000353564 -0.0222804 -1.31516e-05" quat="0.5 0.5 -0.5 0.5" mass="0.325391" diaginertia="0.000192 0.000189 0.000176"/>
+              </body>
+              <body name="left_ankle_pitch_link" pos="0 0 -0.154">
+                <inertial pos="0.00537725 -0.0248724 -0.0258705" quat="-0.0116192 0.738553 -0.0212994 0.673758" mass="0.151095" diaginertia="0.000303287 0.000262924 0.000160789"/>
+                <joint name="left_ankle_pitch_joint" pos="0 0 0" axis="0 1 0" damping='0.01' armature="0.01" range="-1.6 1.46" actuatorfrcrange="-14 14"/>
+                <geom type = "sphere" size = "0.01" pos = "0.075 -0.005 -0.038" class = "collision"  />
+                <geom type = "sphere" size = "0.01" pos = "0.075 -0.047 -0.038" class = "collision"  />
+                <geom type = "sphere" size = "0.01" pos = "-0.051 -0.005 -0.038" class = "collision"  />
+                <geom type = "sphere" size = "0.01" pos = "-0.051 -0.047 -0.038" class = "collision"  />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_pitch_link" pos="-0.0371 -0.059 0.0225">
+        <inertial pos="-0.00417062 -0.0422641 3.15673e-05" quat="0.705568 0.705568 -0.0466288 -0.0466288" mass="0.0943321" diaginertia="0.000121664 9.8e-05 8.33362e-05"/>
+        <joint name="right_hip_pitch_joint" pos="0 0 0" axis="0 1 0" damping='0.01' armature="0.01" range="-3.14 2.61" actuatorfrcrange="-17 17"/>
+        <body name="RS02_3_1" pos="0.02 -0.0525 0">
+          <inertial pos="-0.0190126 0.000686407 0.00110839" quat="0.994169 -0.10756 0.00437509 0.00622816" mass="0.383794" diaginertia="0.000355021 0.000265643 0.000251335"/>
+        </body>
+        <body name="right_hip_roll_link" pos="0.025 -0.0525 0">
+          <inertial pos="-0.0209284 -4.58099e-05 -0.0295141" quat="0.65488 0.266705 0.266705 0.65488" mass="0.214014" diaginertia="0.000269 0.000220506 0.000178494"/>
+          <joint name="right_hip_roll_joint" pos="0 0 0" axis="-1 0 0" damping='0.01' armature="0.01" range="-0.3 3.1" actuatorfrcrange="-17 17"/>
+          <body name="right_hip_yaw_link" pos="-0.02415 0 -0.055">
+            <inertial pos="0.00453591 0.000125209 -0.0827174" quat="0.999918 0.00395755 0.012187 -0.000547296" mass="0.234013" diaginertia="0.000718268 0.000645024 0.000266708"/>
+            <joint name="right_hip_yaw_joint" pos="0 0 0" axis="0 0 1" damping='0.01' armature="0.01" range="-3 3" actuatorfrcrange="-6 6"/>
+              <geom class="collision" fromto="0 0 -0.02 0 0 -0.125" size="0.042"/>
+            <body name="RS05_2_1" pos="0 0 -0.015">
+              <inertial pos="-0.000131581 4.95628e-05 -0.0188055" mass="0.222271" diaginertia="8.8e-05 8.8e-05 7.5e-05"/>
+            </body>
+            <body name="right_knee_link" pos="0 -0.0267 -0.133">
+              <inertial pos="-1.57825e-06 0.0275984 -0.0746707" quat="0.707107 0 0 0.707107" mass="0.248334" diaginertia="0.001112 0.001081 0.000184"/>
+              <joint name="right_knee_joint" pos="0 0 0" axis="0 -1 0" damping='0.01' armature="0.01" range="-1.57 0.25" actuatorfrcrange="-14 14"/>
+              <geom class="collision" fromto="0 0.0276 -0.01 0 0.0276 -0.115" size="0.034"/>
+              <body name="RS00_3_1" pos="0 0.001 0">
+                <inertial pos="-0.000353564 0.0222805 -1.3151e-05" quat="0.5 0.5 -0.5 0.5" mass="0.325391" diaginertia="0.000192 0.000189 0.000176"/>
+              </body>
+              <body name="RS00_4_1" pos="0 0.001 -0.154">
+                <inertial pos="-0.000353564 0.0222805 -1.3151e-05" quat="0.5 0.5 -0.5 0.5" mass="0.325391" diaginertia="0.000192 0.000189 0.000176"/>
+              </body>
+              <body name="right_ankle_pitch_link" pos="0 0 -0.154">
+                <inertial pos="0.00537756 0.0248694 -0.0258709" quat="0.0120009 0.738759 0.0217376 0.673513" mass="0.151085" diaginertia="0.000302297 0.000262922 0.000160781"/>
+                <joint name="right_ankle_pitch_joint" pos="0 0 0" axis="0 1 0" damping='0.01' armature="0.01" range="-1.6 1.46" actuatorfrcrange="-14 14"/>
+                <geom type = "sphere" size = "0.01" pos = "0.075 0.047 -0.038" class = "collision"  />
+                <geom type = "sphere" size = "0.01" pos = "0.075 0.005 -0.038" class = "collision"  />
+                <geom type = "sphere" size = "0.01" pos = "-0.051 0.047 -0.038" class = "collision"  />
+                <geom type = "sphere" size = "0.01" pos = "-0.051 0.005 -0.038" class = "collision"  />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name='left_hip_pitch_joint'  joint='left_hip_pitch_joint'  gear="1" ctrlrange='-100 100'/>
+    <motor name='left_hip_roll_joint'   joint='left_hip_roll_joint'   gear="1" ctrlrange='-100 100'/>
+    <motor name='left_hip_yaw_joint'    joint='left_hip_yaw_joint'    gear="1" ctrlrange='-100 100'/>
+    <motor name='left_knee_joint'       joint='left_knee_joint'       gear="1" ctrlrange='-100 100'/>
+    <motor name='left_ankle_pitch_joint'      joint='left_ankle_pitch_joint'      gear="1" ctrlrange='-100 100'/>
+    <motor name='right_hip_pitch_joint' joint='right_hip_pitch_joint' gear="1" ctrlrange='-100 100'/>
+    <motor name='right_hip_roll_joint'  joint='right_hip_roll_joint'  gear="1" ctrlrange='-100 100'/>
+    <motor name='right_hip_yaw_joint'   joint='right_hip_yaw_joint'   gear="1" ctrlrange='-100 100'/>
+    <motor name='right_knee_joint'      joint='right_knee_joint'      gear="1" ctrlrange='-100 100'/>
+    <motor name='right_ankle_pitch_joint'     joint='right_ankle_pitch_joint'     gear="1" ctrlrange='-100 100'/>
+  </actuator>
+  <sensor>
+    <!-- imu sensor -->
+    <framequat name="body-orientation" objtype="site" objname="imu" noise="0"/>
+    <gyro name="body-angular-velocity" site="imu" noise="0.001"/>
+    <framepos name="body-linear-pos" objtype="site" objname="imu"/>
+    <velocimeter name="body-linear-vel" site="imu"/>
+    <accelerometer name="body-linear-acceleration" site="imu" noise="0.001"/>
+
+    <jointpos name = 'jointpos_left_hip_pitch_joint' joint = 'left_hip_pitch_joint' noise = "0" />
+    <jointpos name = 'jointpos_left_hip_roll_joint' joint = 'left_hip_roll_joint' noise = "0" />
+    <jointpos name = 'jointpos_left_hip_yaw_joint' joint = 'left_hip_yaw_joint' noise = "0" />
+    <jointpos name = 'jointpos_left_knee_joint' joint = 'left_knee_joint' noise = "0" />
+    <jointpos name = 'jointpos_left_ankle_pitch_joint' joint = 'left_ankle_pitch_joint' noise = "0" />
+
+    <jointpos name = 'jointpos_right_hip_pitch_joint' joint = 'right_hip_pitch_joint' noise = "0" />
+    <jointpos name = 'jointpos_right_hip_roll_joint' joint = 'right_hip_roll_joint' noise = "0" />
+    <jointpos name = 'jointpos_right_hip_yaw_joint' joint = 'right_hip_yaw_joint' noise = "0" />
+    <jointpos name = 'jointpos_right_knee_joint' joint = 'right_knee_joint' noise = "0" />
+    <jointpos name = 'jointpos_right_ankle_pitch_joint' joint = 'right_ankle_pitch_joint' noise = "0" />
+
+    <jointvel name = 'jointvel_left_hip_pitch_joint' joint = 'left_hip_pitch_joint' noise = "0" />
+    <jointvel name = 'jointvel_left_hip_roll_joint' joint = 'left_hip_roll_joint' noise = "0" />
+    <jointvel name = 'jointvel_left_hip_yaw_joint' joint = 'left_hip_yaw_joint' noise = "0" />
+    <jointvel name = 'jointvel_left_knee_joint' joint = 'left_knee_joint' noise = "0" />
+    <jointvel name = 'jointvel_left_ankle_pitch_joint' joint = 'left_ankle_pitch_joint' noise = "0" />
+
+    <jointvel name = 'jointvel_right_hip_pitch_joint' joint = 'right_hip_pitch_joint' noise = "0" />
+    <jointvel name = 'jointvel_right_hip_roll_joint' joint = 'right_hip_roll_joint' noise = "0" />
+    <jointvel name = 'jointvel_right_hip_yaw_joint' joint = 'right_hip_yaw_joint' noise = "0" />
+    <jointvel name = 'jointvel_right_knee_joint' joint = 'right_knee_joint' noise = "0" />
+    <jointvel name = 'jointvel_right_ankle_pitch_joint' joint = 'right_ankle_pitch_joint' noise = "0" />
+  </sensor>
+</mujoco>

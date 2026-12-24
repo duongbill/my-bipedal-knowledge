@@ -1,5 +1,5 @@
 // Hình tương tác trong tài liệu. Trong file .md đặt: <div class="tuongtac" data-tt="TÊN"></div>
-// TÊN: robot3d | may-trang-thai | pd | tu-the | pha | thuong
+// TÊN: khop3d | robot3d | may-trang-thai | pd | tu-the | pha | thuong
 // TLTT.gan(gốc) dựng mọi hình trong gốc, trả về hàm dọn dẹp (dừng hoạt ảnh, giải phóng 3D).
 (() => {
   const vn = (x, n = 2) => (+x).toFixed(n).replace('.', ',').replace('-', '−');
@@ -190,6 +190,25 @@
     };
     [lc, th, sg].forEach(k => k.i.addEventListener('input', ve)); const ro = new ResizeObserver(ve); ro.observe(v.c); ve();
     return () => ro.disconnect();
+  };
+
+  // Mô hình thật của robot: kéo từng khớp, trục quay hiện bằng thanh màu
+  T.khop3d = el => {
+    let r = null, song = true, truc = null; el.innerHTML = '<div class="k3-san"><p class="sc-tai" role="status">Đang tải mô hình 3D…</p></div><div class="k3-ben"></div>';
+    const khung = el.firstChild, ben = el.lastChild, tai = khung.firstChild, RAD = Math.PI / 180;
+    const TEN = [['Hông pitch', -60, 40, -0.2], ['Hông roll', -40, 15, 0], ['Hông yaw', -45, 45, 0], ['Gối', -90, 14, -0.5], ['Cổ chân pitch', -50, 40, -0.3]];
+    let chon = 0; const ke = TEN.map(([ten, a, b, g], i) => { const k = thanhKeo(ten, a, b, 1, Math.round(g / RAD), 'độ', 0); const f = () => { chon = i; dat() }; k.i.addEventListener('input', f); k.i.addEventListener('focus', f); return k });
+    const dat = () => { if (!r) return; const k = r.dat([...ke.map(x => x.v() * RAD), ...TEN.map(x => x[3])])[chon], X = window.THREE; truc.position.set(...k.tam); truc.quaternion.setFromUnitVectors(new X.Vector3(0, 1, 0), new X.Vector3(...k.truc)) };
+    const lai = h('<button type="button" class="nut phu nhonho">Về tư thế đứng</button>'); lai.onclick = () => { ke.forEach((k, i) => k.dat(Math.round(TEN[i][3] / RAD))); dat() };
+    ben.append(h('<p class="nho">Kéo để quay từng khớp của chân trái. Thanh màu cam là trục quay của khớp đang chọn.</p>'), ...ke, lai);
+    // Tự tải khi người đọc sắp cuộn tới
+    const mo = async () => {
+      try { const m = await import('./mophong/tu-the.js'); if (!song) return; r = await m.moTuThe(khung) } catch (e) { console.error(e); tai.textContent = 'Không tải được mô hình. Hãy kiểm tra mạng rồi tải lại trang.'; return }
+      if (!song) return r?.huy(); if (!r) return; tai.remove(); const X = window.THREE;
+      truc = new X.Mesh(new X.CylinderGeometry(.004, .004, .26, 12), new X.MeshBasicMaterial({ color: 0xd9480f, depthTest: false, transparent: true })); truc.renderOrder = 9; r.V.s.add(truc); dat();
+    };
+    const canh = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { canh.disconnect(); mo() } }, { rootMargin: '700px' }); canh.observe(el);
+    return () => { song = false; canh.disconnect(); truc?.geometry.dispose(); r?.huy() };
   };
 
   window.TLTT = {

@@ -1,5 +1,6 @@
 // Phần "Lớp học" trên trang Giáo viên: tạo lớp, chiếu mã, xem tiến độ cả lớp trực tiếp, duyệt giáo viên.
 import { collection, doc, getDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp, arrayUnion, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+const CAP = { 'tieu-hoc': 'Tiểu học', thcs: 'THCS', thpt: 'THPT' };
 import { db, TK, esc, dangNhapGoogle, xinLamGV } from './tai-khoan.js';
 
 let huy = [], huyBang = null;   // các lắng nghe onSnapshot đang mở
@@ -55,6 +56,7 @@ function veGV(khung) {
   khung.innerHTML = `<div class="lh"><div class="lh-dau"><h2>Lớp học của tôi</h2><span class="tk-vt">${TK.laQT ? 'Quản trị' : 'Giáo viên'}</span></div>
     <form class="lh-tao"><label>Tên lớp<input name="ten" maxlength="80" placeholder="Ví dụ: 10A1 – Tiết robot" required></label>
       <label>Trường<input name="truong" maxlength="120" placeholder="Ví dụ: THPT Lê Quý Đôn" required></label>
+      <label>Cấp học<select name="cap" required><option value="">Chọn cấp</option>${Object.entries(CAP).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
       <button class="nut">Tạo lớp và lấy mã</button><p class="vl-loi" role="alert"></p></form>
     <div class="lh-ds"><p class="nho">Đang tải…</p></div>
     ${TK.laQT ? '<div class="lh-qt"></div>' : ''}</div>`;
@@ -63,7 +65,7 @@ function veGV(khung) {
   f.onsubmit = async e => {
     e.preventDefault(); const bt = f.querySelector('button'), loi = f.querySelector('.vl-loi'); bt.disabled = true; loi.textContent = '';
     try {
-      const ma = await taoMa(), L = { ten: f.elements.ten.value.trim(), truong: f.elements.truong.value.trim(), giaoVien: uid, tenGV: TK.hoSo.ten || '', mo: true, an: [], taoLuc: serverTimestamp() };
+      const ma = await taoMa(), L = { ten: f.elements.ten.value.trim(), truong: f.elements.truong.value.trim(), cap: f.elements.cap.value, giaoVien: uid, tenGV: TK.hoSo.ten || '', mo: true, an: [], taoLuc: serverTimestamp() };
       await setDoc(doc(db, 'lop', ma), L); localStorage.setItem('my-bipedal-truong', JSON.stringify(L.truong));
       f.elements.ten.value = ''; chieuMa(ma, L);
     } catch (er) { console.error(er); loi.textContent = 'Không tạo được lớp: ' + (er.code || er.message) }
@@ -76,7 +78,7 @@ function veGV(khung) {
     if (!lop.length) { ds.innerHTML = '<p class="nho">Chưa có lớp nào. Tạo lớp ở trên để nhận mã 6 số.</p>'; return }
     ds.innerHTML = lop.map(L => `<article class="lh-lop ${L.mo ? '' : 'lh-dong'}" data-ma="${L.ma}">
       <div class="lh-ma"><small>Mã lớp</small><b>${maDep(L.ma)}</b></div>
-      <div class="lh-tt"><h3>${esc(L.ten)}</h3><p>${esc(L.truong)} · tạo ${ngay(L.taoLuc)}</p><span class="lh-nhan">${L.mo ? 'Đang mở: học sinh vào được' : 'Đã đóng: không nhận thêm học sinh'}</span></div>
+      <div class="lh-tt"><h3>${esc(L.ten)}</h3><p>${CAP[L.cap] ? CAP[L.cap] + ' · ' : ''}${esc(L.truong)} · tạo ${ngay(L.taoLuc)}</p><span class="lh-nhan">${L.mo ? 'Đang mở: học sinh vào được' : 'Đã đóng: không nhận thêm học sinh'}</span></div>
       <div class="lh-nut"><button type="button" class="nut nhonho" data-x="chieu">Chiếu mã</button><button type="button" class="nut phu nhonho" data-x="xem">Xem tiến độ</button>
         <button type="button" class="nut phu nhonho" data-x="mo">${L.mo ? 'Đóng lớp' : 'Mở lại'}</button><button type="button" class="nut phu nhonho" data-x="chep">Chép link</button><button type="button" class="nut phu nhonho lh-xoa" data-x="xoa">Xóa</button></div>
       <div class="lh-ct"></div></article>`).join('');

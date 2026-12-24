@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My Bipedal</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Bangers&display=swap">
+<link rel="stylesheet" href="font/font.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fcc038'/%3E%3Cpath d='M10 5h12v9H10zM8 13h4v13h3v3H6v-3h2zM20 13h4v13h3v3h-9v-3h2z' fill='%2312243a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="top"><a class="ten" href="#/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcc038"/><path d="M10 5h12v9H10zM8 13h4v13h3v3H6v-3h2zM20 13h4v13h3v3h-9v-3h2z" fill="#12243a"/></svg>My Bipedal</a>
-<nav id="menu" aria-label="Chính"><a href="#/du-an">Dự án</a>
+<nav id="menu" aria-label="Chính"><a href="#/du-an">Dự án</a><a href="#/lap-trinh">Lập trình</a><a href="#/san-choi">Sân chơi</a>
 <div class="nhom"><button type="button" aria-expanded="false">Chương trình học<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><span class="nh">Chương trình học</span><div class="tha"><a href="#/lo-trinh/tieu-hoc"><b>Tiểu học</b><small>Làm quen với robot, lớp 3 đến 5</small></a><a href="#/lo-trinh/thcs"><b>THCS</b><small>Hiểu robot, lớp 6 đến lớp 9</small></a><a href="#/lo-trinh/thpt"><b>THPT</b><small>Điều khiển và dạy robot, lớp 10 đến lớp 12</small></a></div></div>
 <div class="nhom"><button type="button" aria-expanded="false">Tài liệu<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><span class="nh">Tài liệu</span><div class="tha"><a href="#/tai-lieu"><b>Giáo trình kỹ thuật</b><small>Từ lúc robot chưa đứng được tới lúc đi được</small></a><a href="#/so-tay"><b>Sổ tay thuật ngữ</b><small>Tra từ khó, có ví dụ trên robot</small></a></div></div>
 <a href="#/giao-vien">Giáo viên</a></nav>
@@ -19,7 +18,7 @@
 <main id="app"></main>
 <footer class="chan"><div><section><a class="ten" href="#/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcc038"/><path d="M10 5h12v9H10zM8 13h4v13h3v3H6v-3h2zM20 13h4v13h3v3h-9v-3h2z" fill="#12243a"/></svg>My Bipedal</a><p>Học liệu về robot hai chân in 3D, xây dựng từ dự án My Bipedal của học sinh trung học.</p></section>
 <nav aria-label="Dự án"><h2>Dự án</h2><a href="#/du-an">Giới thiệu</a><a href="#/du-an/robot">Thông số robot</a><a href="#/du-an/ket-qua">Kết quả thử nghiệm</a></nav>
-<nav aria-label="Các cấp học"><h2>Chương trình học</h2><a href="#/lo-trinh/tieu-hoc">Tiểu học</a><a href="#/lo-trinh/thcs">THCS</a><a href="#/lo-trinh/thpt">THPT</a></nav>
+<nav aria-label="Các cấp học"><h2>Chương trình học</h2><a href="#/lo-trinh/tieu-hoc">Tiểu học</a><a href="#/lo-trinh/thcs">THCS</a><a href="#/lo-trinh/thpt">THPT</a><a href="#/lap-rap">Lắp robot 3D</a><a href="#/san-choi">Sân chơi mô phỏng</a></nav>
 <nav aria-label="Tài liệu"><h2>Tài liệu</h2><a href="#/tai-lieu">Giáo trình kỹ thuật</a><a href="#/so-tay">Sổ tay thuật ngữ</a><a href="#/giao-vien">Dành cho giáo viên</a><a href="https://github.com/duongbill/my-bipedal-knowledge" target="_blank" rel="noopener">Mã nguồn trên GitHub</a></nav></div></footer>
 <div id="pop" role="dialog" aria-label="Giải thích thuật ngữ" hidden></div>
 <noscript>Trang này cần bật JavaScript.</noscript>
@@ -28,16 +27,24 @@
 <script src="js/so-tay.js"></script>
 <script src="js/so-tay-openarm.js"></script>
 <script src="js/lo-trinh.js"></script>
+<script src="js/ke-hoach.js"></script>
 <script src="js/bai-moment.js"></script>
 <script src="js/bai-ham-thuong.js"></script>
 <script src="js/hoc-moment.js"></script>
 <script src="js/hoc.js"></script>
 <script src="js/khoi.js"></script>
+<script src="js/choi-nga.js"></script>
 <script src="js/choi.js"></script>
 <script src="js/tai-lieu-data.js"></script>
 <script src="js/tai-lieu-tuongtac.js"></script>
 <script src="js/tai-lieu.js"></script>
 <script src="js/du-an.js"></script>
+<script src="js/san-choi.js"></script>
+<script src="js/lap-rap.js"></script>
+<script src="js/khoi-robot.js"></script>
+<script src="js/soan-python.js"></script>
+<script src="js/bai-lap-trinh.js"></script>
+<script src="js/lap-trinh.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/app.js"></script>
 <script type="module" src="js/tai-khoan.js"></script>

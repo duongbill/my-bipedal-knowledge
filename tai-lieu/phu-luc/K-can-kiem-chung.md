@@ -32,6 +32,13 @@ Mốc đối chiếu: `Mybipedal_rl_lab@1dadd48`, `Mybipedal-deploy@6032fdf`.
 | K17 | Bật backend `ros2` thì topic hiện trong `ros2 topic list` | 8.1 | Thử trực tiếp |
 | K18 | Hai dòng chính sách lập lịch thời gian thực cần quyền đặc biệt trên PC | 8.1 | Chạy sim bằng user thường, đọc log |
 | K19 | Trễ hệ thống trên robot thật (CAN, driver) cộng với 14,2 ms của bộ lọc vẫn dưới 20 ms | 8.6 | Đo trên robot thật: gửi bậc góc đích, ghi thời điểm encoder bắt đầu đổi |
+| K20 | Robot thật nặng 8,4 kg, mô hình mô phỏng nặng 7,13 kg. Chưa rõ 1,27 kg chênh lệch nằm ở đâu (dây, vít, mạch, vỏ) | P.1 | Cân từng cụm rồi so với khối lượng trong `mjmodel.xml` |
+| K21 | Lí do nhóm chọn 5 khớp mỗi chân, bỏ khớp nghiêng cổ chân | P.2 | Hỏi người thiết kế |
+| K22 | Vật liệu của bản lắp cuối: mô tả dự án ghi ABS-CF, thiết lập in ghi PETG-CF và PLA-CF | P.5 | Hỏi nhóm in, xem cuộn nhựa đã dùng |
+| K23 | Mô-men định mức của RS02 (các nguồn ghi 6 hoặc 7 N·m), tỉ số truyền của RS00 và RS05 | P.3 | Datasheet đi kèm động cơ |
+| K24 | Bản mẫu RL trên CPU huấn luyện đủ lâu thì robot đi được | 9.2 | Chạy `huan_luyen.py` nhiều triệu bước, xem bằng `xem.py` |
+| K25 | Dáng đi viết bằng if/else giữ được trên robot thật | S.5 | Chưa nên thử. Cần thêm trễ và nhiễu vào mô phỏng trước |
+| K26 | Thứ tự lắp trên mô hình 3D trùng với thứ tự lắp robot thật | P.8 | Hỏi người lắp, hoặc quay lại một lần lắp thật |
 
 ### K.2 Đã kiểm chứng
 

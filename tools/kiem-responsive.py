@@ -12,11 +12,11 @@ import subprocess, sys, re, html, urllib.parse, os, shutil, tempfile, concurrent
 E = next((p for p in [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
                       r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
                       shutil.which('msedge') or '', shutil.which('google-chrome') or '', shutil.which('chromium') or ''] if p and os.path.exists(p)), None)
-GOC = 'http://localhost:8123/tools/kiem-khung.html'
-TRANG = ['#/', '#/lo-trinh', '#/lo-trinh/tieu-hoc', '#/lo-trinh/thcs', '#/lo-trinh/thpt', '#/du-an', '#/du-an/robot', '#/du-an/ket-qua',
+GOC = os.environ.get('GOC_KIEM', 'http://localhost:8123') + '/tools/kiem-khung.html'
+TRANG = ['#/', '#/san-choi/vat-can', '#/lap-rap', '#/lap-trinh', '#/lap-trinh/gap-tuong', '#/lap-trinh/tay-cam', '#/lap-trinh/kp-kd', '#/lo-trinh', '#/lo-trinh/tieu-hoc', '#/lo-trinh/thcs', '#/lo-trinh/thpt', '#/du-an', '#/du-an/robot', '#/du-an/ket-qua',
          '#/bai/moment', '#/bai/ham-thuong', '#/hoc/moment', '#/choi/ra-lenh', '#/so-tay', '#/so-tay/pd', '#/giao-vien', '#/vao-lop',
-         '#/tai-lieu', '#/tai-lieu/2.2-urdf', '#/tai-lieu/4.2-he-so-kp-kd', '#/tai-lieu/8.3-rl-controller', '#/tai-lieu/N.1-he-truc-phep-quay']
-CO = [(360, 740), (390, 844), (768, 1024), (844, 390), (1024, 768), (1366, 768), (1920, 1080)]
+         '#/tai-lieu', '#/tai-lieu/P.1-thong-so-ky-thuat', '#/tai-lieu/P.4-thiet-ke-chan', '#/tai-lieu/S.2-danh-sach-ham', '#/tai-lieu/2.2-urdf', '#/tai-lieu/4.2-he-so-kp-kd', '#/tai-lieu/8.3-rl-controller', '#/tai-lieu/N.1-he-truc-phep-quay']
+CO = [(360, 740), (390, 844), (768, 1024), (844, 390), (1024, 768), (1366, 768), (1920, 1080), (2560, 1440)]
 
 args = sys.argv[1:]; ANH = None
 if '--anh' in args:

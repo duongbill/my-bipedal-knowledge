@@ -31,6 +31,19 @@ README của rl_lab đề nghị trích dẫn như sau:
 | MuJoCo | Bản đi kèm `sim_module/third_party/` | <https://mujoco.org/> |
 | qpOASES | Bản đi kèm `joy_stick_module/third_party/` | |
 
+### Phần mềm chạy trên trang web
+
+| Phần mềm | Phiên bản | Giấy phép |
+|---|---|---|
+| [MuJoCo](https://github.com/google-deepmind/mujoco), bản WebAssembly `@mujoco/mujoco` | 4.2.0 | Apache-2.0 |
+| [Blockly](https://github.com/RaspberryPiFoundation/blockly) | 13.5.1 | Apache-2.0 |
+| [Pyodide](https://pyodide.org/) | 314.0.8 | MPL-2.0 |
+| [three.js](https://threejs.org/) | r128 | MIT |
+
+Phông chữ Be Vietnam Pro và Bangers trong `font/` dùng giấy phép SIL Open Font License 1.1, văn bản giấy phép nằm cùng thư mục.
+
+Mô hình robot và chính sách trong `mo-hinh/` lấy từ kho Mybipedal-deploy, dùng với sự đồng ý của tác giả. Lưới hiển thị đã được rút gọn bằng `tools/build-mo-hinh.mjs`.
+
 ## J.3 Kiến thức nền
 
 - Schulman và cộng sự, *Proximal Policy Optimization Algorithms*, 2017: thuật toán PPO.

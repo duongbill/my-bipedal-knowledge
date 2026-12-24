@@ -4,7 +4,7 @@
 //  - Đăng nhập Google: giữ tiến độ trên mọi máy; nhập mã để vào lớp.
 //
 // Dữ liệu Firestore:
-//   lop/{ma}       : ten, truong, giaoVien (uid), tenGV, mo, an[], taoLuc
+//   lop/{ma}       : ten, truong, cap ('tieu-hoc'|'thcs'|'thpt', lớp cũ không có), giaoVien (uid), tenGV, mo, an[], taoLuc
 //   users/{uid}    : ten, email, anh, vaiTro ('hoc_vien'|'giao_vien'|'quan_tri'), lop, gvLop, truong, tenLop, anDanh, xinGV, lanCuoi, taoLuc
 //   tien_do/{uid}  : hocLieu (JSON), taiLieu (JSON), soMucDaDoc, soBaiQua, ten, lop, gvLop, anDanh, capNhat
 // Luật bảo mật: firestore.rules (dán vào Firebase console, không đưa lên GitHub).
@@ -41,6 +41,7 @@ function gopHoc(m = {}, l = {}) {
   r.xong = { ...(m.xong || {}) }; for (const k in l.xong || {}) r.xong[k] = hop(r.xong[k], l.xong[k]);
   r.buoc = { ...(m.buoc || {}), ...(l.buoc || {}) };
   r.du = { ...(m.du || {}), ...(l.du || {}) };
+  r.lt = { ...(m.lt || {}) }; for (const k in l.lt || {}) r.lt[k] = { ...r.lt[k], ...l.lt[k], ...(r.lt[k]?.qua || l.lt[k].qua ? { qua: 1 } : {}) }; // bài lập trình: giữ bài làm trên máy này
   r.lan = hopTheo(m.lan, l.lan, x => x.id + '@' + x.t);
   r.ph = hopTheo(m.ph, l.ph, x => x.id + '@' + x.t);
   r.sao = hop(m.sao, l.sao);
@@ -51,7 +52,7 @@ function gopHoc(m = {}, l = {}) {
 const par = x => { try { return JSON.parse(x || '{}') } catch (e) { return {} } };
 
 /* ---------- trạng thái ---------- */
-let nguoi = null, hoSo = null, trangThai = 'tat', hen = null, dangNap = false, dangVaoLop = false;
+let capLop = '', nguoi = null, hoSo = null, trangThai = 'tat', hen = null, dangNap = false, dangVaoLop = false;
 const nut = document.getElementById('tk');
 const baoDoi = () => dispatchEvent(new Event('tk-doi'));
 export const TK = {
@@ -59,6 +60,9 @@ export const TK = {
   get laGV() { return !!hoSo && ['giao_vien', 'quan_tri'].includes(hoSo.vaiTro) }, get laQT() { return hoSo?.vaiTro == 'quan_tri' }
 };
 window.TK = TK;
+// Cấp học của lớp em đang vào; '' nếu chưa vào lớp hoặc lớp tạo trước khi có mục chọn cấp
+window.capHoc = () => hoSo?.lop ? capLop : '';
+const CAPHOC = ['tieu-hoc', 'thcs', 'thpt'], datCap = L => { capLop = CAPHOC.includes(L?.cap) ? L.cap : '' };
 
 /* ---------- đồng bộ ---------- */
 async function dayLen() {
@@ -67,7 +71,7 @@ async function dayLen() {
   const hl = doc_(K_HOC), tl = doc_(K_TL);
   try {
     await setDoc(doc(db, 'tien_do', nguoi.uid), {
-      hocLieu: JSON.stringify(hl), taiLieu: JSON.stringify(tl), soMucDaDoc: Object.keys(tl).length, soBaiQua: Object.keys(hl.qua || {}).length,
+      hocLieu: JSON.stringify(hl), taiLieu: JSON.stringify(tl), soMucDaDoc: Object.keys(tl).length, soBaiQua: Object.keys(hl.qua || {}).length + Object.values(hl.lt || {}).filter(x => x.qua).length,
       ten: hoSo.ten || '', lop: hoSo.lop || '', gvLop: hoSo.gvLop || '', anDanh: !!nguoi.isAnonymous, capNhat: serverTimestamp()
     });
     dat('xong');
@@ -97,6 +101,7 @@ async function napVe(u) {
       hoSo = { ten: tenGoogle(u), email: u.email || '', anh: u.photoURL || '', vaiTro: 'hoc_vien', lop: '', gvLop: '', truong: '', tenLop: '', anDanh: false, xinGV: false, lanCuoi: serverTimestamp(), taoLuc: serverTimestamp() };
       await setDoc(ru, hoSo);
     } else { hoSo = null; dangNap = false; await signOut(auth); return } // ẩn danh mà chưa có hồ sơ: phiên vào lớp bị dở dang
+    datCap(null); if (hoSo.lop) await getDoc(doc(db, 'lop', hoSo.lop)).then(s => datCap(s.data())).catch(() => {});
     await napTienDo(u);
     dangNap = false; baoDoi();
     await dayLen();
@@ -123,7 +128,7 @@ export const LOI_LOP = { 'khong-co': 'Không có lớp nào với mã này. Ki�
 async function docLop(ma) {
   const s = await getDoc(doc(db, 'lop', ma));
   if (!s.exists()) throw new Error('khong-co');
-  const L = s.data(); if (!L.mo) throw new Error('dong');
+  const L = s.data(); if (!L.mo) throw new Error('dong'); datCap(L);
   return L;
 }
 const truongLop = (ma, L) => ({ lop: ma, gvLop: L.giaoVien, truong: L.truong || '', tenLop: L.ten || '' });
@@ -211,7 +216,7 @@ function moBang() {
     const an = nguoi.isAnonymous, tl = doc_(K_TL), hl = doc_(K_HOC);
     b.innerHTML = `<p class="tk-ten"><b>${esc(hoSo?.ten || nguoi.displayName || 'Học sinh')}</b><small>${an ? 'Vào bằng mã lớp (không cần tài khoản)' : esc(nguoi.email)}</small>${TK.laGV ? `<small class="tk-vt">${TK.laQT ? 'Quản trị' : 'Giáo viên'}</small>` : ''}</p>
       ${hoSo?.lop ? `<p class="tk-lop"><span>Lớp</span><b>${esc(hoSo.tenLop)}</b><small>${esc(hoSo.truong)} · mã ${esc(hoSo.lop)}</small></p>` : (hoSo ? `<p class="tk-lop"><span>Chưa vào lớp nào</span><a href="#/vao-lop">Nhập mã lớp</a></p>` : '')}
-      <p class="tk-so"><span><b>${Object.keys(tl).length}</b> mục tài liệu đã đọc</span><span><b>${Object.keys(hl.qua || {}).length}</b> bài đã đạt</span></p>
+      <p class="tk-so"><span><b>${Object.keys(tl).length}</b> mục tài liệu đã đọc</span><span><b>${Object.keys(hl.qua || {}).length + Object.values(hl.lt || {}).filter(x => x.qua).length}</b> bài đã đạt</span></p>
       <p class="tk-tt tk-${trangThai}">${TT[trangThai]}</p>
       ${an ? `<button type="button" class="nut phu tk-rong tk-lk">Liên kết Google để giữ tiến độ</button>
         <button type="button" class="nut tk-rong tk-ra">Kết thúc buổi học</button>
@@ -236,7 +241,7 @@ window.trangVaoLop = (khung, maSan = '') => {
     if (nguoi && hoSo?.lop) {
       khung.innerHTML = `<div class="hep vl"><div class="vl-the vl-xong"><p class="vl-nhan">Em đang ở lớp</p><h1>${esc(hoSo.tenLop)}</h1><p class="vl-truong">${esc(hoSo.truong)}</p>
         <p>Xin chào <b>${esc(hoSo.ten)}</b>. Tiến độ của em được lưu lên lớp tự động.</p>
-        <div class="hang"><a class="nut" href="#/lo-trinh">Vào học</a><a class="nut phu" href="#/tai-lieu">Đọc tài liệu</a></div>
+        <div class="hang"><a class="nut" href="#/lo-trinh${window.capHoc() ? '/' + window.capHoc() : ''}">Vào học</a><a class="nut phu" href="#/lap-trinh">Bài lập trình</a></div>
         <details class="vl-doi"><summary>Đổi sang lớp khác</summary><form class="vl-form"><label>Mã lớp mới<input name="ma" inputmode="numeric" autocomplete="off" maxlength="7" pattern="[0-9 ]*" required></label><button class="nut phu">Đổi lớp</button><p class="vl-loi" role="alert"></p></form></details></div></div>`;
     } else {
       const g = nguoi && !nguoi.isAnonymous;

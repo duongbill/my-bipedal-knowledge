@@ -181,6 +181,34 @@ const SCENES={
     if(ngo>.5&&!calm)b.g.rotation.x=.1+Math.sin(t*1.6)*.03;bo.rotation.y=th;mui.visible=!gan;const ch=ngo>.4?.12:t%3.4<.13&&!calm?.12:1;mat.forEach(m=>m.scale.y=ch);
     if(pin&&!calm){pin.position.y=1.2+Math.sin(t*2.2)*.12;pin.rotation.y=t}}}},
 
+ // Robot treo trên dây rồi thả, dùng cho bài Tiểu học "Vì sao robot ngã?". on: {hong, goi, co} động cơ bật hay tắt.
+ // set({treo:1}): treo lên; {tha:1, xong}: thả dây; {nam: on}: ngã sẵn; {dung:1}: đứng dậy; {khuyu:1}: từ từ khuỵu gối; {hien}: vòng xanh ở khớp đang bật; {ngay:1}: đổi dáng luôn
+ nga({scene,orb}){
+  Object.assign(orb,{az:.95,el:.1,w:7.4,h:8.6,t:V(0,3,0)});const b=Robot();scene.add(b.g);
+  add(b.g,box(1.02,.78,.08),M.dark,0,4.68,.68);const mat=[-.24,.24].map(x=>{const m=new THREE.Mesh(new THREE.CircleGeometry(.14,24),new THREE.MeshBasicMaterial({color:C(0xffd34d)}));m.position.set(x,4.7,.725);b.g.add(m);return m});
+  const day=add(scene,cyl(.05,7,10),M.orange,0,0,0),KH=['hong','goi','co'],vo=KH.map((k,i)=>{const m=new THREE.MeshStandardMaterial({color:C(0x3ecf7a),emissive:C(0x1f9d57),emissiveIntensity:.5,roughness:.5,transparent:true,opacity:0});[b.R,b.L].forEach(q=>{const v=new THREE.Mesh(cyl([.52,.46,.42][i],[.95,.72,.7][i]),m);v.rotation.z=H;q[['roll','knee','ankle'][i]].add(v)});return m});
+  // dáng: [thân, đùi, cẳng chân, bàn chân], góc so với phương thẳng đứng
+  const DG=[0,-.32,.32,0],GOI=[.25,-1.2,1.05,0],HG=[1.5,-.32,.32,0],HGOI=[1.2,-1.2,1.05,0],NAM=[1.6,1.6,1.75,1.5];
+  const nga=o=>!o.co?(o.goi?[NAM]:[GOI,NAM]):!o.goi?[o.hong?GOI:HGOI]:o.hong?[DG]:[HG];
+  let on={hong:0,goi:0,co:0},p=[...DG],nang=1,treo=1,hien=1,vui=0,A=[],xong=null,dy=0;const ong=[0,0,0];
+  const den=(to,s,l=0,roi=0)=>A.push({to,s:calm?s*.5:s,l,roi,t:0,tu:null}),het=()=>{while(A.length){const q=A.shift();p=[...q.to];nang=q.l}};
+  return{set(n){if('hien'in n)hien=n.hien;if(n.on)on={...n.on};
+    if(n.treo){treo=1;dy=0;A=[];den(DG,.6,1)}
+    if(n.nam){on={...n.nam};treo=0;dy=9;A=[];nga(on).forEach(d=>den(d,.01));het()}
+    if(n.tha){treo=0;A=[];den(DG,.24,0,1);nga(on).forEach(d=>den(d,d==NAM?.75:d==DG?.3:.5,0,1))}
+    if(n.dung){on={hong:1,goi:1,co:1};treo=0;dy=9;A=[];den(DG,1.1)}
+    if(n.khuyu){on={hong:1,goi:0,co:1};treo=0;A=[];den(GOI,1.7)}
+    if(n.vui)vui=1.5;if(n.ngay)het();if('xong'in n){xong=n.xong;if(!A.length){const f=xong;xong=null;setTimeout(f,500)}}},
+   tick(dt,t){
+    if(A.length){const q=A[0];if(!q.tu){q.tu=[...p];q.l0=nang}q.t+=dt;const k=Math.min(1,q.t/q.s),e=q.roi?k*k:k*k*(3-2*k);p=q.tu.map((x,i)=>x+(q.to[i]-x)*e);nang=q.l0+(q.l-q.l0)*e;if(k>=1){A.shift();if(!A.length&&xong){const f=xong;xong=null;f()}}}
+    KH.forEach((k,i)=>{ong[i]+=((on[k]?1:0)-ong[i])*Math.min(1,dt*7);vo[i].opacity=hien?ong[i]*.85:0;vo[i].visible=vo[i].opacity>.02});
+    const[be,th,ca,ba]=p,cao=.7*Math.cos(ba)+Math.sin(ba)+.05+1.45*Math.cos(ca)+2*Math.cos(th)+nang*.8,xa=1.45*Math.sin(ca)+2*Math.sin(th);
+    [[b.R,0],[b.L,2.1]].forEach(([q,f])=>{const s=calm?.6:Math.sin(t*2.7+f),d=[.3*s,.34*(1+s),.42*Math.sin(t*3.6+f)].map((x,i)=>x*(1-ong[i])*nang);pose(q,th-be+d[0],0,0,ca-th+d[1],ba-ca+d[2])});
+    if(vui>0)vui-=dt;const nhay=vui>0&&!calm&&!nang&&be<.1&&!A.length?Math.abs(Math.sin(vui*6.3))*.4:0;
+    b.g.rotation.x=be;b.g.position.set(0,cao-4.2*Math.cos(be)+nhay,xa*.5-4.2*Math.sin(be));
+    if(!treo)dy+=dt*9;day.visible=dy<9;day.position.set(0,cao+1.55+3.5+dy,xa*.5);
+    const nham=be>1?.12:t%3.4<.13&&!calm?.12:1;mat.forEach(m=>m.scale.y=nham)}}},
+
  // Robot thật đứng trên một chân, dùng cho màn hình học từng bước. Cẳng chân thẳng đứng, đùi nghiêng th độ, đùi dài 0,20 m.
  // set({th, m, hien}): hien gồm P (trọng lượng), g (giá của lực), d (cánh tay đòn), M. set({nhip:[a,b]}): tự chùng qua lại.
  // set({thu:{lech, xong, va}}): lech > 0 động cơ yếu, robot khuỵu; < 0 động cơ thừa sức, gối bật thẳng; 0 đứng vững. set({vui:1}): gật nhẹ
