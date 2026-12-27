@@ -20,11 +20,11 @@
       ],
       "headers": [
         {
-          "source": "**/*.@(html|js|mjs|css|json|py|xml)",
+          "source": "**/*.@(html|js|mjs|css|json|py|xml|wasm|bin)",
           "headers": [
             {
               "key": "Cache-Control",
-              "value": "no-cache"
+              "value": "public, max-age=0, must-revalidate"
             }
           ]
         },
@@ -33,12 +33,12 @@
           "headers": [
             {
               "key": "Cache-Control",
-              "value": "no-cache"
+              "value": "public, max-age=0, must-revalidate"
             }
           ]
         },
         {
-          "source": "**/*.@(webp|png|jpg|svg|woff2|wasm|bin)",
+          "source": "**/*.@(webp|png|jpg|svg|woff2)",
           "headers": [
             {
               "key": "Cache-Control",

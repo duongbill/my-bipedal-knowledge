@@ -9,12 +9,16 @@ const PHIM = [['KeyQ', 'Q', 'Sang trái'], ['KeyW', 'W', 'Tiến'], ['KeyE', 'E'
 const TUONGDUONG = { KeyW: 'ArrowUp', KeyS: 'ArrowDown', KeyA: 'ArrowLeft', KeyD: 'ArrowRight' };
 const viec = (v, ten, phim) => `<button type="button" data-v="${v}" aria-label="${ten}"${phim ? ` title="${ten} (phím ${phim})"` : ` title="${ten}"`}>${H[v]}<span>${ten}</span></button>`;
 let san = null, luot = 0;
+// Tải trước để bấm vào là chơi được: mở thẳng trang, hoặc vừa rê chuột, chạm vào link sân chơi. Máy tính mạng tốt thì tải sẵn lúc rảnh, chỉ để vào bộ nhớ đệm.
+const canTai = h => /^#\/san-choi(?!\/kham-pha)/.test(h || ''), som = () => import('./mophong/san.js').then(m => m.napTruoc()).catch(() => {});
+if (canTai(location.hash)) som(); for (const t of ['pointerover', 'touchstart', 'focusin']) addEventListener(t, e => { if (canTai(e.target.closest?.('a[href]')?.getAttribute('href'))) som() }, { passive: true });
+addEventListener('load', () => setTimeout(() => { const c = navigator.connection; if (innerWidth < 900 || c?.saveData || (c && c.effectiveType != '4g')) return; ['js/lib/mujoco/mujoco.js', 'js/lib/mujoco/mujoco.wasm', 'mo-hinh/robot.bin', 'mo-hinh/policy.bin'].reduce((p, u) => p.then(() => fetch(u, { priority: 'low' })).then(r => r.arrayBuffer()), Promise.resolve()).catch(() => {}) }, 4000));
 window.dongSanChoi = () => { luot++; san?.huy(); san = null; window.dongSanTay?.(); document.body.classList.remove('sc-mo') };
 
 window.trangSanChoi = async (app, canh, them) => {
  if (canh == 'hai-tay') return trangHaiTay(app); if (canh == 'kham-pha') return trangKhamPha(app, them);
  const l = ++luot;
- app.innerHTML = `<div class="sc"><section class="sc-san" aria-label="Mô phỏng robot"><h1 class="sc-an">Sân chơi mô phỏng</h1><p class="sc-tai" role="status">Đang tải mô phỏng (khoảng 8 MB ở lần đầu)…</p>
+ app.innerHTML = `<div class="sc"><section class="sc-san" aria-label="Mô phỏng robot"><h1 class="sc-an">Sân chơi mô phỏng</h1><p class="sc-tai" role="status">Đang bật bộ vật lý…</p>
   <div class="sc-dau">${cheDoSan('')}<div class="sc-canh" role="group" aria-label="Chọn cảnh"></div><p class="sc-mota"></p></div>
   <aside class="sc-so" aria-label="Số đo" hidden>
    <table><thead><tr><th scope="col">Tốc độ</th><th scope="col">Lệnh</th><th scope="col">Thật</th></tr></thead><tbody>${[['Tiến', 'm/s'], ['Ngang', 'm/s'], ['Xoay', 'rad/s']].map(([t, d]) => `<tr><th scope="row">${t} <small>${d}</small></th><td data-lenh></td><td data-that></td></tr>`).join('')}</tbody></table>
@@ -51,13 +55,14 @@ window.trangSanChoi = async (app, canh, them) => {
   $('.sc-cham').hidden = !x.cham; if (!daToi && !S.nga && S.toiDich()) { daToi = true; hien('Tới đích rồi!', 'Đi lại') } }
 
  try { m = await import('./mophong/san.js'); if (l != luot) return;
+  // Hiện sẵn các cảnh, bấm được khi bộ vật lý đã chạy
+  const cc = $('.sc-canh'), dau = m.CANH[canh] ? canh : 'phang'; cc.innerHTML = Object.entries(m.CANH).filter(x => !x[1].an).map(([k, v]) => `<button type="button" data-canh="${k}" aria-pressed="${k == dau}" disabled>${v.ten}</button>`).join(''); $('.sc-mota').textContent = m.CANH[dau].mo;
   const PH = { Digit1: 'idle', Digit2: 'zero', Digit3: 'stand', Digit4: 'walk' };
-  const s = await m.taoSan(host, { canh, xanh: 1, moiKhung, phim: c => { if (PH[c]) return doi(PH[c]), true; if (c == 'KeyR') return lam('lai'), true; if (c == 'KeyF') return lam('day'), true } });
+  const s = await m.taoSan(host, { canh, xanh: 1, moiKhung, nhin: V => { V.lech = 26; V.q.xa = host.clientHeight < 420 ? 2.3 : 1.85; V.co() }, phim: c => { if (PH[c]) return doi(PH[c]), true; if (c == 'KeyR') return lam('lai'), true; if (c == 'KeyF') return lam('day'), true } });
   if (l != luot) return s?.huy(); if (!s) return; san = s; $('.sc-tai').remove(); $$('.sc-dau,.sc-so,.sc-phim,.sc-dock').forEach(e => e.hidden = false);
-  s.V.lech = 26; s.V.q.xa = host.clientHeight < 420 ? 2.3 : 1.85; s.V.co();
   s.S.nghe.add(t => { if (t == 'lai') { bao.hidden = true; daToi = false; if (daDi) noi('') } if (t == 'nga') { noi(''); hien('Robot ngã rồi.', 'Đặt lại') } veTT() }); veTT(); moiDi();
-  const cc = $('.sc-canh'), veCanh = () => { $$('[data-canh]').forEach(b => { const d = b.dataset.canh == s.S.canh; b.setAttribute('aria-pressed', d); if (d) cc.scrollLeft = b.offsetLeft - (cc.clientWidth - b.offsetWidth) / 2 }); $('.sc-mota').textContent = m.CANH[s.S.canh].mo };
-  cc.innerHTML = Object.entries(m.CANH).filter(x => !x[1].an).map(([k, v]) => `<button type="button" data-canh="${k}">${v.ten}</button>`).join(''); veCanh();
+  const veCanh = () => { $$('[data-canh]').forEach(b => { const d = b.dataset.canh == s.S.canh; b.setAttribute('aria-pressed', d); if (d) cc.scrollLeft = b.offsetLeft - (cc.clientWidth - b.offsetWidth) / 2 }); $('.sc-mota').textContent = m.CANH[s.S.canh].mo };
+  $$('[data-canh]').forEach(b => b.disabled = false); veCanh();
   cc.onclick = e => { const b = e.target.closest('[data-canh]'); if (!b) return; s.datCanh(b.dataset.canh); veCanh(); history.replaceState(null, '', '#/san-choi/' + b.dataset.canh); b.blur() };
   $('.sc-dock').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.dataset.tt ? doi(b.dataset.tt) : lam(b.dataset.v); b.blur() };
   // Phím trên màn hình: giữ để đi, thả ra thì dừng

@@ -1,17 +1,38 @@
 // Sân mô phỏng dùng chung cho trang Sân chơi và các bài lập trình: nạp MuJoCo, chạy theo thời gian thực, nhận bàn phím, tay cầm, cần ảo.
 //   const san = await taoSan(host, { canh: 'phang' });  san.S là MoPhong;  san.huy() khi rời trang
-import { MoPhong, CANH, KHOP, TRUOC } from './mo-phong.js'; import { Ve, docLuoi } from './ve.js';
+import { MoPhong, CANH, DUNG, KHOP, TRUOC } from './mo-phong.js'; import { Ve, docLuoi } from './ve.js'; import { docThan, tinhTuThe } from './tu-the.js';
 export { CANH, KHOP, TRUOC };
 const goc = new URL('../../', import.meta.url); let tai = null;
-export const lay = t => fetch(new URL('mo-hinh/' + t, goc)).then(r => { if (!r.ok) throw Error('Không tải được ' + t); return r.arrayBuffer() });
-export const napHet = () => tai = tai || Promise.all([import('../lib/mujoco/mujoco.js').then(m => m.default({ locateFile: f => new URL('js/lib/mujoco/' + f, goc).href })), lay('robot.json').then(b => JSON.parse(new TextDecoder().decode(b))), lay('robot.bin')]).then(([M, mo, bin]) => ({ M, mo, bin })).catch(e => { tai = null; throw e });
+// Tiến độ tải, tính theo dung lượng đã nén: [byte khi giải nén, trọng số]. Số byte chỉ để vẽ thanh phần trăm, lệch một chút cũng không sao.
+const CO = { 'mujoco.wasm': [6143410, 1340], 'policy.bin': [1326644, 1220], 'robot.bin': [785808, 300], 'hai-tay.bin': [429436, 165] }, da = {}, ngheTai = new Set(), kho = {};
+const phanTram = () => { let a = 0, b = 0; for (const k in da) { a += da[k] * CO[k][1]; b += CO[k][1] } return b ? a / b : 0 }, baoTai = () => ngheTai.forEach(f => f(phanTram()));
+// Đọc một bản sao để đếm byte, trả lại bản gốc nguyên vẹn (trình duyệt cần bản gốc để nhớ sẵn mã WASM đã dịch)
+async function tep(url, ten) { const r = await fetch(url, { priority: ten == 'robot.bin' ? 'high' : ten == 'policy.bin' ? 'low' : 'auto' }); if (!r.ok) throw Error('Không tải được ' + ten);
+ if (CO[ten] && r.body) { da[ten] = da[ten] || 0; (async () => { const d = r.clone().body.getReader(); let n = 0; for (;;) { const { done, value } = await d.read(); if (done) break; n += value.length; da[ten] = Math.min(.99, n / CO[ten][0]); baoTai() } da[ten] = 1; baoTai() })().catch(() => {}) } return r }
+// Mỗi file chỉ tải một lần trong cả lượt mở web
+export const lay = t => kho[t] = kho[t] || (CO[t] && (da[t] = 0), tep(new URL('mo-hinh/' + t, goc), t).then(r => r.arrayBuffer()).catch(e => { delete kho[t]; delete da[t]; throw e }));
+const chu = t => lay(t).then(b => new TextDecoder().decode(b));
+const mujoco = () => new Promise((duoc, hong) => { da['mujoco.wasm'] = 0; const u = new URL('js/lib/mujoco/mujoco.wasm', goc), sai = e => { delete da['mujoco.wasm']; hong(e) };
+ const nap = async nhap => { const r = await tep(u, 'mujoco.wasm'); if (WebAssembly.instantiateStreaming && /wasm/.test(r.headers.get('content-type'))) return WebAssembly.instantiateStreaming(r, nhap); return WebAssembly.instantiate(await r.arrayBuffer(), nhap) };
+ import('../lib/mujoco/mujoco.js').then(m => m.default({ locateFile: () => u.href, instantiateWasm: (nhap, xong) => { nap(nhap).then(k => xong(k.instance, k.module)).catch(sai); return {} } })).then(duoc, sai) });
+export const napHet = () => tai = tai || Promise.all([mujoco(), chu('robot.json').then(JSON.parse), lay('robot.bin')]).then(([M, mo, bin]) => ({ M, mo, bin })).catch(e => { tai = null; throw e });
+// Tải trước mọi thứ của robot hai chân, cùng một lúc
+export const napTruoc = () => { for (const t of ['policy.bin', 'policy.json', 'mybipedal.xml']) lay(t).catch(() => {}); const h = napHet(); h.catch(() => {}); return h };
+// Gắn thanh phần trăm vào dòng "Đang tải…" (.sc-tai) của trang. Tự thôi khi dòng đó bị gỡ.
+export function theoTai(host) { const e = host.querySelector('.sc-tai'); if (!e) return; let t = e.querySelector('i'); if (!t) { e.insertAdjacentHTML('beforeend', '<b aria-hidden="true"></b><i aria-hidden="true"></i>'); t = e.querySelector('i') } const so = e.querySelector('b');
+ const ve = p => { if (!e.isConnected || !t.isConnected) return ngheTai.delete(ve); so.textContent = Math.round(p * 100) + '%'; t.style.setProperty('--r', p) }; ngheTai.add(ve); ve(phanTram()) }
 const PHIM = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyQ: [1, 1], KeyE: [1, -1], KeyA: [2, 1], ArrowLeft: [2, 1], KeyD: [2, -1], ArrowRight: [2, -1] };
 export const TOCDO = [.5, .3, .8]; // tốc độ khi giữ phím: tiến (m/s), ngang (m/s), xoay (rad/s)
 
 export async function taoSan(host, o = {}) {
- const { M, mo, bin } = await napHet(); if (!host.isConnected) return null; // người học đã rời trang trong lúc tải
- const S = await MoPhong.nap(M, lay); if (!host.isConnected) { S.huy(); return null }
- const V = new Ve(host, docLuoi(mo, bin), { xanh: o.xanh }); let song = true, dung = false, no = 0, truoc = 0, cham = 0, ct = null, ban = false;
+ const cho = napTruoc(), roi = () => !host.isConnected; theoTai(host); // roi: người học đã rời trang trong lúc tải
+ // Lưới 3D nhẹ nên về trước: vẽ ngay robot ở tư thế đứng, không cần bộ vật lý. Vật lý về sau thì thay vào đúng chỗ đó.
+ const [mo, bin, xml] = await Promise.all([chu('robot.json').then(JSON.parse), lay('robot.bin'), chu('mybipedal.xml')]); if (roi()) return null;
+ const V = new Ve(host, docLuoi(mo, bin), { xanh: o.xanh }), C0 = CANH[o.canh] ? o.canh : 'phang', cao = CANH[C0].treo || .359, ds = docThan(xml), S0 = { than: Object.fromEntries(ds.map((b, i) => [b.ten, i])), viTri: [0, 0, cao], d: tinhTuThe(ds, DUNG, cao) }; let doiVL = true;
+ V.datCanh(C0); o.nhin?.(V); host.querySelector('.sc-tai')?.classList.add('co-hinh'); (function anh() { if (!doiVL || roi()) return; V.ve(S0); requestAnimationFrame(anh) })();
+ let S; try { const { M } = await cho; if (!roi()) S = await MoPhong.nap(M, lay) } catch (e) { doiVL = false; V.huy(); host.querySelector('.sc-tai')?.classList.remove('co-hinh'); throw e }
+ doiVL = false; if (roi()) { V.huy(); S?.huy(); return null }
+ let song = true, dung = false, no = 0, truoc = 0, cham = 0, ct = null, ban = false;
  const phim = new Set(), can = [0, 0, 0], tay = { lenh: [0, 0, 0], nut: {} };
  const dat = c => { S.datCanh(c); V.datCanh(S.canh) }; dat(o.canh || 'phang');
  const dangGo = e => e.target.closest?.('input,textarea,select,[contenteditable=true],.blocklyWidgetDiv,.blocklySvg');
