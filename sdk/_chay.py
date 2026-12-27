@@ -57,6 +57,12 @@ class _Doi(ast.NodeTransformer):
         self.trong.pop()
         return n
 
+    def visit_GeneratorExp(self, n):
+        # sum(ham(x) for x in ds): có chờ bên trong thì phải tính sẵn thành danh sách, vì sum không nhận bộ sinh bất đồng bộ
+        self.generic_visit(n)
+        cho = any(isinstance(c, ast.Await) for c in ast.walk(n))
+        return ast.copy_location(ast.ListComp(n.elt, n.generators), n) if cho else n
+
     def visit_Call(self, n):
         self.generic_visit(n)
         return ast.copy_location(ast.Await(n), n) if self.trong[-1] and _ten(n) in self.cho else n

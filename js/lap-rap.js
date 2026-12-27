@@ -9,19 +9,23 @@ const CHAN = [
  ['RS02', ['RS02_4_1', 'RS02_3_1'], [-.11, 0, 0], 'Động cơ hông roll', 'Đưa chân sang ngang, giữ robot không đổ sang bên.'],
  ['hong-roll', ['left_hip_roll_link', 'right_hip_roll_link'], [.12, 0, 0], 'Khung hông roll', 'Có hai má ôm động cơ, đỡ trục ở cả hai phía.'],
  ['dui', ['left_hip_yaw_link', 'right_hip_yaw_link'], [0, 0, -.15], 'Đùi', 'Ống rỗng: đầu trên mang khớp xoay hông, đầu dưới nối với gối.'],
- ['RS05', ['RS05_1_1', 'RS05_2_1'], [0, 0, .06], 'Động cơ hông yaw', 'Nằm ở đầu trên của đùi, xoay cả chân quanh trục đứng khi robot rẽ.'],
+ ['RS05', ['RS05_1_1', 'RS05_2_1'], [0, 0, .06], 'Động cơ hông yaw', 'Nằm ở đầu trên của đùi, xoay cả chân quanh trục đứng khi robot rẽ. Tên bán ra là EduLite 05.'],
  ['cang-chan', ['left_knee_link', 'right_knee_link'], [0, 0, -.13], 'Cẳng chân', 'Hai đầu là hai ổ động cơ: gối ở trên, cổ chân ở dưới.'],
  ['RS00', ['RS00_1_1', 'RS00_3_1'], [0, .1, 0], 'Động cơ gối', 'Gập và duỗi gối. Khi đứng, khớp này chịu phần lớn sức nặng của robot.'],
  ['RS00', ['RS00_2_1', 'RS00_4_1'], [0, .1, 0], 'Động cơ cổ chân', 'Nghiêng bàn chân lên xuống để giữ thăng bằng trước sau.'],
  ['ban-chan', ['left_ankle_pitch_link', 'right_ankle_pitch_link'], [0, 0, -.1], 'Bàn chân', 'Đế phẳng, hai má ôm động cơ cổ chân. Đây là chỗ duy nhất chạm sàn.']];
+// Tên và lời dễ hiểu cho Tiểu học, cùng thứ tự với CHAN; dùng khi mở trang này từ một bài Tiểu học
+const DE = [['Động cơ bước chân', 'Đưa cả chân ra trước và ra sau.'], ['Khung hông trên', 'Nối động cơ bước chân với phần chân bên dưới.'], ['Động cơ dang chân', 'Đưa chân sang ngang để robot không đổ sang bên.'], ['Khung hông dưới', 'Nối động cơ dang chân với đùi.'], ['Đùi', 'Nối hông với gối.'], ['Động cơ xoay chân', 'Xoay cả chân khi robot rẽ.'], ['Cẳng chân', 'Nối gối với cổ chân.'], ['Động cơ gối', 'Gập và duỗi gối.'], ['Động cơ cổ chân', 'Nghiêng bàn chân lên xuống để robot khỏi ngã.'], ['Bàn chân', 'Chạm xuống sàn và đỡ cả robot.']], DELOAI = { RS02: 'Động cơ hông', RS05: 'Động cơ xoay chân', RS00: 'Động cơ gối và cổ chân' };
+let de1 = false;
 const BP = [{ id: 'battery_1', loai: 'pin', huong: [-.2, 0, 0], ten: 'Pin', viec: 'Nằm trong thân, cấp điện cho động cơ và máy tính.' }];
-[['trái', 1], ['phải', -1]].forEach(([ben, d], i) => CHAN.forEach(([k, id, h, ten, viec], j) => BP.push({ id: id[i], loai: /^RS/.test(k) ? k : k + i, huong: [h[0], h[1] * d, h[2]], ten: ten + ' ' + ben, viec, can: { 1: 0, 3: 2, 9: 8 }[j] == null ? null : CHAN[j - 1][1][i] }))); // can: động cơ phải có trước vì khung bắt vào mặt quay của nó
+[['trái', 1], ['phải', -1]].forEach(([ben, d], i) => CHAN.forEach(([k, id, h, ten, viec], j) => BP.push({ id: id[i], loai: /^RS/.test(k) ? k : k + i, huong: [h[0], h[1] * d, h[2]], ten2: [ten + ' ' + ben, DE[j][0] + ' ' + ben], viec2: [viec, DE[j][1]], ten: ten + ' ' + ben, viec, can: { 1: 0, 3: 2, 9: 8 }[j] == null ? null : CHAN[j - 1][1][i] }))); // can: động cơ phải có trước vì khung bắt vào mặt quay của nó
 const LOAI = [...new Set(BP.map(b => b.loai))].sort((a, b) => { const t = x => x == 'pin' ? 0 : /^RS/.test(x) ? 1 : x.endsWith('0') ? 2 : 3; return t(a) - t(b) });
-const tenLoai = k => /^RS/.test(k) ? 'Động cơ ' + k : BP.find(b => b.loai == k).ten, hoaDau = s => s[0].toLowerCase() + s.slice(1);
+const tenLoai = k => /^RS/.test(k) ? de1 ? DELOAI[k] : 'Động cơ ' + k : BP.find(b => b.loai == k).ten, hoaDau = s => s[0].toLowerCase() + s.slice(1);
 let X = null, luot = 0;
 window.dongLapRap = () => { luot++; if (!X) return; X.huy(); X = null; document.body.classList.remove('sc-mo') };
 
 window.trangLapRap = async app => {
+ de1 = BAILT.find(b => b.id == sessionStorage.phieuLap)?.cap == 'tieu-hoc'; BP.forEach(b => { if (b.ten2) [b.ten, b.viec] = [b.ten2[+de1], b.viec2[+de1]] });
  const l = ++luot, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, don = []; let song = true; X = { huy() { song = false; don.forEach(f => f()) } };
  app.innerHTML = `<div class="lr"><section class="sc-san lr-san" aria-label="Mô hình 3D đang lắp"><p class="sc-tai" role="status">Đang tải mô hình 3D…</p><div class="sc-bao" role="status" hidden></div>
   <div class="lr-dock" hidden><label><span>Tách rời</span><input type="range" id="lr-tach" min="0" max="1" step="0.01" value="0"></label><button type="button" id="lr-xuyen" aria-pressed="false">Nhìn xuyên vỏ</button></div></section>
@@ -51,7 +55,7 @@ window.trangLapRap = async app => {
  let chon = null, xem = null, keo = null, tachDich = 0, tach = 0, hen = 0, ngang = false;
  khay.innerHTML = LOAI.map(k => `<button type="button" data-k="${k}"><img src="${ANH[k]}" alt="" width="200" height="150" draggable="false"><span>${tenLoai(k)}</span><small></small></button>`).join('');
  const noi = (h, nut) => { tin.innerHTML = h; if (nut) { const b = document.createElement('button'); b.type = 'button'; b.className = 'nut phu nhonho'; b.textContent = nut[0]; b.onclick = nut[1]; tin.append(b) } };
- const the = b => `<b>${b.ten}</b><p>${b.viec}</p><p class="lr-sl">Nặng ${KG(b.nang)} · ${[b.co.x, b.co.y, b.co.z].map(x => Math.round(x * 1000)).join(' × ')} mm · Gắn vào ${tenCha(b)}</p>`;
+ const the = b => `<b>${b.ten}</b><p>${b.viec}</p><p class="lr-sl">Nặng ${KG(b.nang)} · ${de1 ? '' : [b.co.x, b.co.y, b.co.z].map(x => Math.round(x * 1000)).join(' × ') + ' mm · '} Gắn vào ${tenCha(b)}</p>`;
  const moDau = () => noi('<p>Thân robot đã nằm trên giá. Kéo một bộ phận vào mô hình, hoặc bấm chọn nó rồi bấm vào chỗ sáng màu cam.</p>');
  function ve() { const n = da.size - 1; $('.lr-dem').textContent = `${n}/${BP.length} bộ phận · ${KG(ds.reduce((a, b) => a + (da.has(b.ten) ? b.nang : 0), 0))}`; $('.lr-tien i').style.width = n / BP.length * 100 + '%';
   khay.querySelectorAll('button').forEach(e => { const k = e.dataset.k, c = conLai(k).length, t = choTrong(k).length; e.disabled = !c; e.classList.toggle('chua', c > 0 && !t); e.setAttribute('aria-pressed', chon == k); e.lastChild.textContent = !c ? 'Đã lắp' : !t ? 'Chưa tới lượt' : c > 1 ? `Còn ${c}` : 'Còn 1' });

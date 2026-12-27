@@ -5,6 +5,9 @@ Mục này tóm tắt trình tự chạy robot thật theo kho `Mybipedal-deploy
 > [!CAUTION]
 > Robot có mười động cơ, mô-men đỉnh tới 17 N·m, đủ sức kẹp đau tay. Người dưới 18 tuổi chỉ vận hành khi có người lớn hướng dẫn.
 
+> [!IMPORTANT]
+> Mục này dành cho robot **đã chạy được**. Robot mới lắp, hoặc vừa thay động cơ, IMU, dây CAN, phải làm đủ [R.1 Danh sách kiểm tra](../chay-that/R.1-checklist.md) trước.
+
 ## An toàn trước khi bật
 
 - Treo robot trên giá hoặc dây an toàn khi chạy lần đầu, hoặc sau mỗi lần sửa phần cứng hay phần mềm.
@@ -52,14 +55,19 @@ sudo LD_LIBRARY_PATH=/opt/ros/humble/lib ./run.sh
 | 3 | A | `stand` | Hai bàn chân phẳng, thân thẳng |
 | 4 | X | `walk` | Hạ robot xuống sàn trước khi bấm |
 
+Hai lần bấm phải cách nhau hơn 1 giây.
+
 Khi đã ở `walk`, giữ LB rồi đẩy cần để lái. Bắt đầu với cần đẩy nhẹ.
 
 ## Bước 5. Dừng
 
-1. Thả cần, chờ robot bước tại chỗ.
+1. Đưa cần về giữa, chờ robot bước tại chỗ, rồi mới thả LB. Thả LB khi cần đang đẩy thì robot giữ tốc độ cũ.
 2. Bấm A để về `stand`.
-3. Đỡ hoặc treo robot, rồi bấm START để về `idle`.
-4. Tắt nguồn.
+3. Đỡ hoặc treo robot, chờ hơn 1 giây rồi bấm START để về `idle`.
+4. Nhấn Ctrl+C, chờ chương trình thoát. Không dùng `kill -9`.
+5. Tắt nguồn.
+
+Khi khẩn cấp thì ngắt công tắc nguồn ngay. Gặp lỗi, tra [R.6](../chay-that/R.6-loi-thuong-gap.md).
 
 > [!NOTE]
 > Từ `walk` không chuyển thẳng về `idle` được, phải qua `stand`. Lí do nằm ở [4.5 Máy trạng thái](../04-dung-vung-bang-pd/4.5-may-trang-thai.md).

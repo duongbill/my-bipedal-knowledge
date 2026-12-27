@@ -100,7 +100,7 @@ Các hàm này nằm trong `robot.sim`. Robot thật không có.
 |---|---|
 | `sim.reset()` | Đặt robot về vạch xuất phát |
 | `sim.push(fx, fy, seconds=0.2)` | Đẩy vào thân bằng lực (N) |
-| `sim.lower()` | Hạ robot đang treo trên giá xuống sàn (chỉ có trong các bài Tiểu học dùng giá treo) |
+| `sim.lower()` | Hạ robot đang treo trên giá xuống sàn (chỉ có trong các bài dùng giá treo) |
 | `sim.get_distance(angle_deg=0)` | Khoảng cách tới vật cản theo một hướng, xa nhất 3 m |
 | `sim.get_position()` | Vị trí `(x, y)` trên sân (m) |
 

@@ -1,15 +1,16 @@
-# Tài liệu My Bipedal
+# Tài liệu MyBiRobot
 
-Tài liệu kỹ thuật của robot hai chân **My Bipedal**: phần cứng, lập trình, và toàn bộ quy trình dạy robot đi bằng học tăng cường, từ mô hình chưa tự đứng nổi tới chính sách chạy trong MuJoCo bằng chính phần mềm của robot thật.
+Tài liệu kỹ thuật của robot hai chân **MyBipedal** và robot hai tay **MyBimanual**. Phần lớn nội dung nói về robot hai chân: phần cứng, lập trình, và toàn bộ quy trình dạy robot đi bằng học tăng cường, từ mô hình chưa tự đứng nổi tới chính sách chạy trong MuJoCo bằng chính phần mềm của robot thật.
 
-Số liệu, tên file và tên tham số lấy từ hai kho mã:
+Số liệu, tên file và tên tham số lấy từ ba kho mã:
 
 | Kho mã | Vai trò | Ngôn ngữ chính |
 |---|---|---|
-| [`Mybipedal_rl_lab`](https://github.com/long-vuhoang/Mybipedal_rl_lab) | Huấn luyện chính sách đi bằng PPO trên Isaac Lab | Python |
-| [`Mybipedal-deploy`](https://github.com/long-vuhoang/Mybipedal-deploy) | Chạy chính sách trên MuJoCo hoặc robot thật, dùng middleware AimRT | C++20 |
+| [`Mybipedal_rl_lab`](https://github.com/mybirobot/mybipedal_rl_lab) | Huấn luyện chính sách đi bằng PPO trên Isaac Lab | Python |
+| [`Mybipedal-deploy`](https://github.com/mybirobot/Mybipedal-deploy) | Chạy chính sách trên MuJoCo hoặc robot thật, dùng middleware AimRT | C++20 |
+| [`mybimanual_isaac_lab`](https://github.com/mybirobot/mybimanual_isaac_lab) | Huấn luyện robot hai tay thao tác trên Isaac Lab ([chương M](hai-tay/M.1-mybimanual-la-gi.md)) | Python |
 
-Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48` và `Mybipedal-deploy@6032fdf`. Đường dẫn trong tài liệu tính từ gốc của từng kho, ví dụ `Mybipedal_rl_lab/exts/...`.
+Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48`, `Mybipedal-deploy@6032fdf` và `mybimanual_isaac_lab@b0840e6`. Đường dẫn trong tài liệu tính từ gốc của từng kho, ví dụ `Mybipedal_rl_lab/exts/...`.
 
 ---
 
@@ -44,6 +45,14 @@ Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48` và `Myb
 - [P.6 Vẽ chi tiết trên Onshape](phan-cung/P.6-ve-chi-tiet-onshape.md)
 - [P.7 Điện và truyền thông](phan-cung/P.7-dien-va-truyen-thong.md)
 - [P.8 Lắp robot trên mô hình 3D](phan-cung/P.8-lap-robot-3d.md)
+
+**R. Chạy robot thật lần đầu**
+- [R.1 Danh sách kiểm tra](chay-that/R.1-checklist.md)
+- [R.2 CAN và ID động cơ](chay-that/R.2-can-va-id.md)
+- [R.3 Điểm 0 và chiều quay](chay-that/R.3-diem-0-va-chieu-quay.md)
+- [R.4 Kiểm tra IMU](chay-that/R.4-kiem-tra-imu.md)
+- [R.5 Chạy lần đầu](chay-that/R.5-chay-lan-dau.md)
+- [R.6 Lỗi thường gặp trên robot thật](chay-that/R.6-loi-thuong-gap.md)
 
 ### Phần mềm
 
@@ -141,6 +150,15 @@ Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48` và `Myb
 **9. Môi trường mẫu**
 - [9.1 Chọn môi trường huấn luyện](09-moi-truong-mau/9.1-chon-moi-truong.md)
 - [9.2 Môi trường mẫu chạy bằng CPU](09-moi-truong-mau/9.2-moi-truong-mau-cpu.md)
+
+### Robot hai tay
+
+**M. MyBimanual**
+- [M.1 MyBimanual là gì](hai-tay/M.1-mybimanual-la-gi.md)
+- [M.2 Từ chân thành tay](hai-tay/M.2-tu-chan-thanh-tay.md)
+- [M.3 Động cơ và tay kẹp](hai-tay/M.3-dong-co-tay-kep.md)
+- [M.4 Sáu bài tập trong Isaac Lab](hai-tay/M.4-bai-tap-isaac-lab.md)
+- [M.5 Bên trong bài gắp khối](hai-tay/M.5-bai-gap-khoi.md)
 
 ### Tra cứu
 

@@ -3,15 +3,15 @@
 import { MoPhong, CANH, KHOP, TRUOC } from './mo-phong.js'; import { Ve, docLuoi } from './ve.js';
 export { CANH, KHOP, TRUOC };
 const goc = new URL('../../', import.meta.url); let tai = null;
-const lay = t => fetch(new URL('mo-hinh/' + t, goc)).then(r => { if (!r.ok) throw Error('Không tải được ' + t); return r.arrayBuffer() });
-const napHet = () => tai = tai || Promise.all([import('../lib/mujoco/mujoco.js').then(m => m.default({ locateFile: f => new URL('js/lib/mujoco/' + f, goc).href })), lay('robot.json').then(b => JSON.parse(new TextDecoder().decode(b))), lay('robot.bin')]).then(([M, mo, bin]) => ({ M, mo, bin })).catch(e => { tai = null; throw e });
+export const lay = t => fetch(new URL('mo-hinh/' + t, goc)).then(r => { if (!r.ok) throw Error('Không tải được ' + t); return r.arrayBuffer() });
+export const napHet = () => tai = tai || Promise.all([import('../lib/mujoco/mujoco.js').then(m => m.default({ locateFile: f => new URL('js/lib/mujoco/' + f, goc).href })), lay('robot.json').then(b => JSON.parse(new TextDecoder().decode(b))), lay('robot.bin')]).then(([M, mo, bin]) => ({ M, mo, bin })).catch(e => { tai = null; throw e });
 const PHIM = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyQ: [1, 1], KeyE: [1, -1], KeyA: [2, 1], ArrowLeft: [2, 1], KeyD: [2, -1], ArrowRight: [2, -1] };
 export const TOCDO = [.5, .3, .8]; // tốc độ khi giữ phím: tiến (m/s), ngang (m/s), xoay (rad/s)
 
 export async function taoSan(host, o = {}) {
  const { M, mo, bin } = await napHet(); if (!host.isConnected) return null; // người học đã rời trang trong lúc tải
  const S = await MoPhong.nap(M, lay); if (!host.isConnected) { S.huy(); return null }
- const V = new Ve(host, docLuoi(mo, bin)); let song = true, dung = false, no = 0, truoc = 0, cham = 0, ct = null, ban = false;
+ const V = new Ve(host, docLuoi(mo, bin), { xanh: o.xanh }); let song = true, dung = false, no = 0, truoc = 0, cham = 0, ct = null, ban = false;
  const phim = new Set(), can = [0, 0, 0], tay = { lenh: [0, 0, 0], nut: {} };
  const dat = c => { S.datCanh(c); V.datCanh(S.canh) }; dat(o.canh || 'phang');
  const dangGo = e => e.target.closest?.('input,textarea,select,[contenteditable=true],.blocklyWidgetDiv,.blocklySvg');

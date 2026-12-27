@@ -61,40 +61,40 @@ thpt: { bac: 'THPT', ten: 'Điều khiển và dạy robot', mota: 'Dùng toán,
  dat: ['Mô tả vị trí bàn chân bằng vector và lượng giác', 'Lập phương trình chuyển động của một khớp dưới trọng lực', 'Chỉnh bộ điều khiển PD để robot đứng vững và ít rung', 'Tính và diễn giải sai số RMS, độ lệch chuẩn', 'Phân tích bài toán theo trạng thái, hành động, phần thưởng', 'Thiết kế, đánh giá hàm thưởng và đọc đồ thị huấn luyện', 'Kiểm chứng chính sách trên phần mềm mô phỏng thứ hai'],
  chang: [
   { ten: 'Mô tả robot bằng toán học', anh: 'thpt-1', bai: [
-   { ten: 'Hệ tọa độ và vector trong robot', mt: 'Biểu diễn được vị trí các khớp bằng vector.', phut: 45, loai: 'Mô phỏng 3D', can: 'Vector trong mặt phẳng', tl: 'N.1-he-truc-phep-quay' },
-   { ten: 'Động học thuận của chân hai khâu', mt: 'Lập được công thức vị trí bàn chân theo góc hông và góc gối.', phut: 45, loai: 'Lập trình Python', can: 'Tỉ số lượng giác' },
-   { ten: 'Mô hình robot trong máy tính', mt: 'Đọc được khối lượng, quán tính và giới hạn khớp trong tệp mô tả robot.', phut: 45, loai: 'Phân tích số liệu', can: 'Hai bài trước', tl: '2.5-gioi-han-khoi-luong-quan-tinh' }] },
+   { ten: 'Hệ tọa độ và vector trong robot', mt: 'Biểu diễn được vị trí các khớp bằng vector.', phut: 45, loai: 'Mô phỏng 3D', can: 'Vector trong mặt phẳng', tl: 'N.1-he-truc-phep-quay', di: '#/lap-trinh/vector-chan' },
+   { ten: 'Động học thuận của chân hai khâu', mt: 'Lập được công thức vị trí bàn chân theo góc hông và góc gối.', phut: 45, loai: 'Lập trình Python', can: 'Tỉ số lượng giác', di: '#/lap-trinh/dong-hoc-thuan' },
+   { ten: 'Mô hình robot trong máy tính', mt: 'Đọc được khối lượng, quán tính và giới hạn khớp trong tệp mô tả robot.', phut: 45, loai: 'Phân tích số liệu', can: 'Hai bài trước', tl: '2.5-gioi-han-khoi-luong-quan-tinh', di: '#/lap-trinh/mo-hinh-robot' }] },
   { ten: 'Vì sao robot sụp', anh: 'thcs-2', bai: [
-   { ten: 'Thí nghiệm thả robot không điều khiển', mt: 'Giải thích được vì sao Kp = Kd = 0 thì khớp không giữ được góc.', phut: 40, loai: 'Mô phỏng 3D', can: 'Moment lực', tl: '3.3-tha-robot-khong-dieu-khien' },
-   { ten: 'Động lực học của một khớp', mt: 'Viết được phương trình chuyển động quay của khớp dưới tác dụng của trọng lực và động cơ.', phut: 45, loai: 'Mô phỏng 3D', can: 'Định luật II Newton, moment lực', tl: 'N.2-dong-luc-hoc-khop' },
-   { ten: 'Thời gian rời rạc trong mô phỏng', mt: 'Phân biệt được bước vật lý với bước chính sách và dự đoán được hậu quả khi bước quá dài.', phut: 45, loai: 'Lập trình Python', can: 'Bài trước', tl: '3.5-thoi-gian-mo-phong' }] },
+   { ten: 'Thí nghiệm thả robot không điều khiển', mt: 'Giải thích được vì sao Kp = Kd = 0 thì khớp không giữ được góc.', phut: 40, loai: 'Mô phỏng 3D', can: 'Moment lực', tl: '3.3-tha-robot-khong-dieu-khien', di: '#/lap-trinh/tha-khop' },
+   { ten: 'Động lực học của một khớp', mt: 'Viết được phương trình chuyển động quay của khớp dưới tác dụng của trọng lực và động cơ.', phut: 45, loai: 'Mô phỏng 3D', can: 'Định luật II Newton, moment lực', tl: 'N.2-dong-luc-hoc-khop', di: '#/lap-trinh/con-lac-khop' },
+   { ten: 'Thời gian rời rạc trong mô phỏng', mt: 'Phân biệt được bước vật lý với bước chính sách và dự đoán được hậu quả khi bước quá dài.', phut: 45, loai: 'Lập trình Python', can: 'Bài trước', tl: '3.5-thoi-gian-mo-phong', di: '#/lap-trinh/thoi-gian-roi-rac' }] },
   { ten: 'Đứng vững bằng bộ điều khiển', anh: 'thpt-2', bai: [
-   { ten: 'Dao động tắt dần tại khớp robot', mt: 'Nhận biết được các chế độ tắt dần từ đồ thị.', phut: 45, loai: 'Mô phỏng 3D', can: 'Dao động điều hòa', tl: 'N.2-dong-luc-hoc-khop' },
+   { ten: 'Dao động tắt dần tại khớp robot', mt: 'Nhận biết được các chế độ tắt dần từ đồ thị.', phut: 45, loai: 'Mô phỏng 3D', can: 'Dao động điều hòa', tl: 'N.2-dong-luc-hoc-khop', di: '#/lap-trinh/dao-dong-tat-dan' },
    { ten: 'Bộ điều khiển tỉ lệ – vi phân (PD)', mt: 'Chỉnh được Kp, Kd để khớp bám nhanh và ít rung.', phut: 45, loai: 'Lập trình Python', can: 'Dao động tắt dần', tl: '4.1-bo-dieu-khien-pd', di: '#/lap-trinh/kp-kd' },
-   { ten: 'Sai số phép đo và chỉ số RMS', mt: 'Tính được RMS và dùng nó để so sánh hai nguyên mẫu.', phut: 45, loai: 'Phân tích số liệu', can: 'Trung bình, phương sai' }] },
+   { ten: 'Sai số phép đo và chỉ số RMS', mt: 'Tính được RMS và dùng nó để so sánh hai nguyên mẫu.', phut: 45, loai: 'Phân tích số liệu', can: 'Trung bình, phương sai', di: '#/lap-trinh/sai-so-rms' }] },
   { ten: 'Dạy robot tập đi', anh: 'thpt-3', bai: [
-   { ten: 'Mô hình trạng thái, hành động, phần thưởng', mt: 'Mô tả được một nhiệm vụ dưới dạng bài toán học tăng cường.', phut: 40, loai: 'Bài đọc', can: 'Vòng điều khiển kín', tl: '5.1-rl-va-ppo' },
+   { ten: 'Mô hình trạng thái, hành động, phần thưởng', mt: 'Mô tả được một nhiệm vụ dưới dạng bài toán học tăng cường.', phut: 40, loai: 'Lập trình Python', can: 'Vòng điều khiển kín', tl: '5.1-rl-va-ppo', di: '#/lap-trinh/trang-thai-thuong' },
    { ma: 'ham-thuong' },
-   { ten: 'Mạng nơ-ron và chính sách điều khiển', mt: 'Giải thích được mạng dùng 42 giá trị quan sát để ra lệnh cho 10 khớp như thế nào.', phut: 45, loai: 'Mô phỏng 3D', can: 'Hàm thưởng, chính sách', tl: '5.4-quan-sat-chinh-sach' },
-   { ten: 'Ngẫu nhiên hóa miền mô phỏng', mt: 'Giải thích được vì sao phải thay đổi điều kiện khi huấn luyện.', phut: 45, loai: 'Mô phỏng 3D', can: 'Bài trước', tl: '5.9-ngau-nhien-hoa' },
-   { ten: 'Huấn luyện và đọc đồ thị', mt: 'Đọc được đồ thị huấn luyện và chỉ ra robot đang ở mốc nào từ ngã đến đi.', phut: 45, loai: 'Phân tích số liệu', can: 'Hàm thưởng', tl: '6.4-doc-log-tensorboard' }] },
+   { ten: 'Mạng nơ-ron và chính sách điều khiển', mt: 'Giải thích được mạng dùng 42 giá trị quan sát để ra lệnh cho 10 khớp như thế nào.', phut: 45, loai: 'Mô phỏng 3D', can: 'Hàm thưởng, chính sách', tl: '5.4-quan-sat-chinh-sach', di: '#/lap-trinh/mang-no-ron' },
+   { ten: 'Ngẫu nhiên hóa miền mô phỏng', mt: 'Giải thích được vì sao phải thay đổi điều kiện khi huấn luyện.', phut: 45, loai: 'Mô phỏng 3D', can: 'Bài trước', tl: '5.9-ngau-nhien-hoa', di: '#/lap-trinh/ngau-nhien-hoa' },
+   { ten: 'Huấn luyện và đọc đồ thị', mt: 'Đọc được đồ thị huấn luyện và chỉ ra robot đang ở mốc nào từ ngã đến đi.', phut: 45, loai: 'Phân tích số liệu', can: 'Hàm thưởng', tl: '6.4-doc-log-tensorboard', di: '#/lap-trinh/doc-do-thi' }] },
   { ten: 'Robot đi được trong mô phỏng', anh: 'thpt-5', bai: [
-   { ten: 'Đánh giá chính sách trong Isaac Lab', mt: 'So sánh được tốc độ robot đạt với tốc độ được giao và nhận xét dáng đi.', phut: 45, loai: 'Phân tích số liệu', can: 'Chỉ số RMS', tl: '7.1-play' },
-   { ten: 'Chuyển sang MuJoCo (Sim2Sim)', mt: 'Nêu được những điểm phải khớp nhau giữa hai phần mềm mô phỏng để robot không ngã.', phut: 45, loai: 'Phân tích số liệu', can: 'Bài trước', tl: '8.6-checklist-sim2sim' },
-   { ten: 'Dự án: Từ ngã đến đi', mt: 'Trình bày được cả quá trình robot học đi, có số liệu ở từng mốc và kết quả bài kiểm tra cuối.', phut: 135, loai: 'Dự án', can: 'Năm chặng của hành trình', tl: '8.7-robot-di-duoc' }] },
+   { ten: 'Đánh giá chính sách: tốc độ giao và tốc độ đạt', mt: 'So sánh được tốc độ robot đạt với tốc độ được giao và nhận xét dáng đi.', phut: 45, loai: 'Phân tích số liệu', can: 'Chỉ số RMS', tl: '7.1-play', di: '#/lap-trinh/danh-gia-bam-lenh' },
+   { ten: 'Chuyển sang MuJoCo (Sim2Sim)', mt: 'Nêu được những điểm phải khớp nhau giữa hai phần mềm mô phỏng để robot không ngã.', phut: 45, loai: 'Phân tích số liệu', can: 'Bài trước', tl: '8.6-checklist-sim2sim', di: '#/lap-trinh/sim2sim' },
+   { ten: 'Dự án: Từ ngã đến đi', mt: 'Trình bày được cả quá trình robot học đi, có số liệu ở từng mốc và kết quả bài kiểm tra cuối.', phut: 135, loai: 'Dự án', can: 'Năm chặng của hành trình', tl: '8.7-robot-di-duoc', di: '#/lap-trinh/tu-nga-den-di' }] },
   { ten: 'Mở rộng: robot thật và tay máy', anh: 'thpt-4', robot: 'Phần học thêm, sau khi robot đã đi được trong mô phỏng.', bai: [
-   { ten: 'Khoảng cách giữa mô phỏng và thực tế', mt: 'Chỉ ra được các nguồn sai khác và đo được mức chênh lệch.', phut: 45, loai: 'Phân tích số liệu', can: 'Chỉ số RMS' },
-   { ten: 'Dự án: Báo cáo khoa học về khoảng cách Sim2Real', mt: 'Viết được báo cáo có giả thuyết, số liệu và kết luận.', phut: 135, loai: 'Dự án', can: 'Bài trước' },
-   { ten: 'Tải trọng và điểm làm việc của tay kẹp', mt: 'Tính được tải trọng còn lại khi biết khối lượng bàn kẹp và xác định được điểm làm việc.', phut: 45, loai: 'Mô phỏng 3D', can: 'Moment lực, vector' },
-   { ten: 'Điều khiển từ xa: tay dẫn và tay theo', mt: 'So sánh được điều khiển một chiều và hai chiều có phản hồi lực.', phut: 45, loai: 'Mô phỏng 3D', can: 'Bộ điều khiển PD' },
-   { ten: 'Học bắt chước từ dữ liệu làm mẫu', mt: 'Phân biệt được học bắt chước với học tăng cường và chọn được cách phù hợp cho một nhiệm vụ.', phut: 45, loai: 'Phân tích số liệu', can: 'Hàm thưởng, chính sách' }] }] }
+   { ten: 'Khoảng cách giữa mô phỏng và thực tế', mt: 'Chỉ ra được các nguồn sai khác và đo được mức chênh lệch.', phut: 45, loai: 'Phân tích số liệu', can: 'Chỉ số RMS', di: '#/lap-trinh/sim2real' },
+   { ten: 'Dự án: Báo cáo khoa học về khoảng cách Sim2Real', mt: 'Viết được báo cáo có giả thuyết, số liệu và kết luận.', phut: 135, loai: 'Dự án', can: 'Bài trước', di: '#/lap-trinh/bao-cao-sim2real' },
+   { ten: 'Tải trọng và điểm làm việc của tay kẹp', mt: 'Tính được tải trọng còn lại khi biết khối lượng bàn kẹp và xác định được điểm làm việc.', phut: 45, loai: 'Mô phỏng 3D', can: 'Moment lực, vector', di: '#/lap-trinh/tay-kep' },
+   { ten: 'Điều khiển từ xa: tay dẫn và tay theo', mt: 'So sánh được điều khiển một chiều và hai chiều có phản hồi lực.', phut: 45, loai: 'Mô phỏng 3D', can: 'Bộ điều khiển PD', di: '#/lap-trinh/tay-dan-tay-theo' },
+   { ten: 'Học bắt chước từ dữ liệu làm mẫu', mt: 'Phân biệt được học bắt chước với học tăng cường và chọn được cách phù hợp cho một nhiệm vụ.', phut: 45, loai: 'Phân tích số liệu', can: 'Hàm thưởng, chính sách', di: '#/lap-trinh/hoc-bat-chuoc' }] }] }
 };
 
 // Đạt bài kiểm tra trong một chặng thì lắp thêm phần robot tương ứng: [nhóm khớp trong js/robot3d.js, tên hiện ra]
 LOTRINH.thcs.lap = LOTRINH.thpt.lap = [[['ankle'], 'bàn chân'], [['knee'], 'cẳng chân và khớp gối'], [['yaw'], 'đùi'], [['root', 'pitch', 'roll'], 'khớp hông'], [['than'], 'thân máy']];
 
 // Bài lập trình học thêm trong từng chặng (chỉ số chặng tính từ 0). Mỗi bài có đủ ba bước Kiến thức, Lập trình, Đúc kết (js/kien-thuc.js)
-window.THUCHANH = { 'tieu-hoc': { 4: ['di-hinh-vuong'] }, thcs: { 2: ['ngoi-xuom'] }, thpt: { 2: ['may-trang-thai'], 3: ['giu-thang-bang', 'bam-huong'], 4: ['sai-so-toc-do'] } };
+window.THUCHANH = { 'tieu-hoc': { 4: ['di-hinh-vuong'] }, thcs: { 0: ['chan-thanh-tay'], 2: ['ngoi-xuom'] }, thpt: { 2: ['may-trang-thai'], 3: ['giu-thang-bang', 'bam-huong'], 4: ['sai-so-toc-do'] } };
 
 window.THANGDO = ['Hoàn toàn không đồng ý', 'Không đồng ý', 'Bình thường', 'Đồng ý', 'Hoàn toàn đồng ý'];
 window.PHANHOI = [['hieu', 'Em hiểu nội dung chính của bài.'], ['tutin', 'Em tự tin làm được bài tập tương tự.'], ['mophong', 'Mô phỏng 3D giúp em hiểu hơn so với chỉ đọc chữ.'], ['hungthu', 'Bài học khiến em muốn tìm hiểu thêm.'], ['dokho', 'Độ khó của bài phù hợp với em.']];

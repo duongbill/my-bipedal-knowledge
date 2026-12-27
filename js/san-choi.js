@@ -9,12 +9,13 @@ const PHIM = [['KeyQ', 'Q', 'Sang trái'], ['KeyW', 'W', 'Tiến'], ['KeyE', 'E'
 const TUONGDUONG = { KeyW: 'ArrowUp', KeyS: 'ArrowDown', KeyA: 'ArrowLeft', KeyD: 'ArrowRight' };
 const viec = (v, ten, phim) => `<button type="button" data-v="${v}" aria-label="${ten}"${phim ? ` title="${ten} (phím ${phim})"` : ` title="${ten}"`}>${H[v]}<span>${ten}</span></button>`;
 let san = null, luot = 0;
-window.dongSanChoi = () => { luot++; san?.huy(); san = null; document.body.classList.remove('sc-mo') };
+window.dongSanChoi = () => { luot++; san?.huy(); san = null; window.dongSanTay?.(); document.body.classList.remove('sc-mo') };
 
-window.trangSanChoi = async (app, canh) => {
+window.trangSanChoi = async (app, canh, them) => {
+ if (canh == 'hai-tay') return trangHaiTay(app); if (canh == 'kham-pha') return trangKhamPha(app, them);
  const l = ++luot;
  app.innerHTML = `<div class="sc"><section class="sc-san" aria-label="Mô phỏng robot"><h1 class="sc-an">Sân chơi mô phỏng</h1><p class="sc-tai" role="status">Đang tải mô phỏng (khoảng 8 MB ở lần đầu)…</p>
-  <div class="sc-dau" hidden><div class="sc-canh" role="group" aria-label="Chọn cảnh"></div><p class="sc-mota"></p></div>
+  <div class="sc-dau">${cheDoSan('')}<div class="sc-canh" role="group" aria-label="Chọn cảnh"></div><p class="sc-mota"></p></div>
   <aside class="sc-so" aria-label="Số đo" hidden>
    <table><thead><tr><th scope="col">Tốc độ</th><th scope="col">Lệnh</th><th scope="col">Thật</th></tr></thead><tbody>${[['Tiến', 'm/s'], ['Ngang', 'm/s'], ['Xoay', 'rad/s']].map(([t, d]) => `<tr><th scope="row">${t} <small>${d}</small></th><td data-lenh></td><td data-that></td></tr>`).join('')}</tbody></table>
    <canvas class="sc-dothi" aria-hidden="true"></canvas><p class="sc-chu"><span>Lệnh tiến</span><span>Tiến thật</span></p>
@@ -51,7 +52,7 @@ window.trangSanChoi = async (app, canh) => {
 
  try { m = await import('./mophong/san.js'); if (l != luot) return;
   const PH = { Digit1: 'idle', Digit2: 'zero', Digit3: 'stand', Digit4: 'walk' };
-  const s = await m.taoSan(host, { canh, moiKhung, phim: c => { if (PH[c]) return doi(PH[c]), true; if (c == 'KeyR') return lam('lai'), true; if (c == 'KeyF') return lam('day'), true } });
+  const s = await m.taoSan(host, { canh, xanh: 1, moiKhung, phim: c => { if (PH[c]) return doi(PH[c]), true; if (c == 'KeyR') return lam('lai'), true; if (c == 'KeyF') return lam('day'), true } });
   if (l != luot) return s?.huy(); if (!s) return; san = s; $('.sc-tai').remove(); $$('.sc-dau,.sc-so,.sc-phim,.sc-dock').forEach(e => e.hidden = false);
   s.V.lech = 26; s.V.q.xa = host.clientHeight < 420 ? 2.3 : 1.85; s.V.co();
   s.S.nghe.add(t => { if (t == 'lai') { bao.hidden = true; daToi = false; if (daDi) noi('') } if (t == 'nga') { noi(''); hien('Robot ngã rồi.', 'Đặt lại') } veTT() }); veTT(); moiDi();

@@ -7,7 +7,7 @@ Tài liệu này được dùng làm nền cho bài giảng, nên mọi chỗ **
 1. Sửa nhãn trong mục gốc thành **[Đã kiểm chứng]**, hoặc sửa lại nội dung nếu sai.
 2. Chuyển dòng tương ứng ở đây sang bảng K.2.
 
-Mốc đối chiếu: `Mybipedal_rl_lab@1dadd48`, `Mybipedal-deploy@6032fdf`.
+Mốc đối chiếu: `Mybipedal_rl_lab@1dadd48`, `Mybipedal-deploy@6032fdf`, `mybimanual_isaac_lab@b0840e6`.
 
 ### K.1 Còn mở
 
@@ -39,6 +39,11 @@ Mốc đối chiếu: `Mybipedal_rl_lab@1dadd48`, `Mybipedal-deploy@6032fdf`.
 | K24 | Bản mẫu RL trên CPU huấn luyện đủ lâu thì robot đi được | 9.2 | Chạy `huan_luyen.py` nhiều triệu bước, xem bằng `xem.py` |
 | K25 | Dáng đi viết bằng if/else giữ được trên robot thật | S.5 | Chưa nên thử. Cần thêm trễ và nhiễu vào mô phỏng trước |
 | K26 | Thứ tự lắp trên mô hình 3D trùng với thứ tự lắp robot thật | P.8 | Hỏi người lắp, hoặc quay lại một lần lắp thật |
+| K27 | Tỉ lệ thành công bốn bài của MyBimanual (99,9 %; 128/128; 100 %; 956/1024) | M.4 | Lấy từ tài liệu phần cứng của nhóm. Cần huấn luyện lại hoặc xin checkpoint rồi chạy `play` |
+| K28 | MyBimanual nặng 9,82 kg, riêng cổ tay và tay kẹp 1,494 kg mỗi bên | M.1, M.3 | Tính từ URDF. Cân robot thật sau khi lắp |
+| K29 | Tham số `CAN_TIMEOUT` của động cơ RobStride cho động cơ tự ngắt khi mất CAN (20000 ứng với 1 giây) | R.5 | Theo tài liệu RS02 của hãng. Thử trên một động cơ để rời: đặt tham số, rút dây CAN, xem động cơ có ngắt lực không |
+| K30 | Điểm 0 đặt bằng khung loại 6 vẫn còn sau khi tắt nguồn, trên cả ba loại động cơ | R.3 | Đặt điểm 0, tắt bật nguồn, gửi khung stop và đọc lại góc |
+| K31 | Các nguyên nhân lỗi khi robot chuyển động (rung, lệch một bên, yếu dần) | R.6 | Lấy từ tài liệu phần cứng của nhóm. Ghi lại từng lần gặp lỗi thật kèm log |
 
 ### K.2 Đã kiểm chứng
 

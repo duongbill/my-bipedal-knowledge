@@ -1,35 +1,53 @@
 // Trang "Dự án", "Chương trình học", "Tiểu học" và thẻ ba cấp học.
-// Số liệu lấy từ báo cáo dự án A2.LC.H,P. Sửa chữ và số ở đây.
+// Số liệu bản hai chân lấy từ báo cáo dự án A2.LC.H,P; bản hai tay từ URDF của mybimanual_isaac_lab và tài liệu MyBiRobot. Sửa chữ và số ở đây.
 (() => {
 const hinh = (f, w, h, alt, t) => `<figure><img src="${f}" alt="${alt}" width="${w}" height="${h}" loading="lazy"><figcaption>${t}</figcaption></figure>`;
 const bang = (h, r) => `<div class="cuon"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x => `<tr>${x.map((y, i) => i ? `<td>${y}</td>` : `<th scope="row">${y}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+// Hai robot lắp từ một bộ kit, dùng chung cho trang chủ và trang Dự án
+window.haiRobot = () => `<div class="kit">${[['mybipedal', 'MyBipedal', 'Hai chân, 10 khớp', 'Tự giữ thăng bằng và đi được trên robot thật.', 'Robot hai chân MyBipedal'], ['mybimanual', 'MyBimanual', 'Hai tay, 14 khớp và 2 tay kẹp', 'Đang tập gắp đồ vật trong mô phỏng.', 'Robot hai tay MyBimanual, mỗi tay có một tay kẹp']].map(([f, t, k, m, a]) => `<figure><img src="anh/kit/${f}.webp" alt="${a}" width="800" height="640" loading="lazy"><figcaption><b>${t}</b><strong>${k}</strong><span>${m}</span></figcaption></figure>`).join('')}</div>`;
 
 const MUC = [
 ['van-de', 'Vì sao làm robot này', `
  <p>Robot hai chân đi được ở nơi con người đi: bậc thang, lối hẹp, ngưỡng cửa. Nhưng học sinh khó có một con để tìm hiểu tận bên trong.</p>
  <ul><li><b>Bộ kit robot giáo dục</b> dễ dùng nhưng che kín phần điều khiển và thuật toán.</li><li><b>Robot nghiên cứu</b> cho sửa sâu nhưng quá đắt. Unitree G1 có giá khởi điểm khoảng 16.000 USD.</li><li><b>Robot tự làm giá rẻ</b> hay có khớp rơ và phản ứng trễ. Robot đi tốt trong máy tính, ra ngoài lại ngã.</li></ul>
- <p>Nhóm đặt câu hỏi: làm sao để một robot in 3D giá rẻ học đi trên máy tính, rồi đi được như vậy ngoài đời thật?</p>`],
-['robot', 'Robot My Bipedal', `
+ <p>Nhóm đặt câu hỏi: làm sao để một bộ kit in 3D giá rẻ vừa thành robot biết đi, vừa thành robot biết cầm nắm? Và làm sao để những gì robot học trên máy tính dùng được ngoài đời thật?</p>`],
+['bo-kit', 'Một bộ kit, hai robot', `
+ <p>Hai robot dùng chung thân, pin, máy tính và phần lớn động cơ. Lắp chân thì thành MyBipedal, lắp tay thì thành MyBimanual.</p>
+ ${haiRobot()}
+ ${bang(['So sánh', 'MyBipedal', 'MyBimanual'], [['Kiểu', 'Hai chân, tự giữ thăng bằng', 'Hai tay, có tay kẹp'], ['Khớp có động cơ', '10, mỗi chân 5', '14, mỗi tay 7, thêm 2 tay kẹp'], ['Động cơ', '4 RobStride 02, 4 RobStride 00, 2 EduLite 05', '4 RobStride 02, 4 RobStride 00, 8 EduLite 05'], ['Khối lượng', '8,4 kg khi cân thật', '9,8 kg theo mô hình, chưa cân'], ['Học được gì', 'Đi, rẽ, giữ thăng bằng', 'Với tới đích, mở ngăn kéo, gắp khối, đặt vào hộp'], ['Đã chạy trên robot thật', 'Rồi', 'Chưa, mới chạy trong mô phỏng']])}`],
+['doi-chan-tay', 'Đổi chân thành tay', `
+ <p>Hông thành vai, gối thành khuỷu. Các khung in 3D từ hông đến cẳng được dùng lại nguyên vẹn, chỉ đổi cách lắp.</p>
+ ${bang(['Trên chân', 'Trên tay', 'Cách lắp'], [['Khung hông', 'Khung vai', 'Giữ nguyên'], ['Đùi', 'Bắp tay', 'Xoay nửa vòng quanh trục dọc'], ['Cẳng chân', 'Cẳng tay', 'Đổi bên: trái sang phải, phải sang trái'], ['Bàn chân', 'Cổ tay và tay kẹp', 'Tháo bàn chân, lắp cụm mới có thêm 3 động cơ']])}
+ <p>Nhờ xoay đùi và đổi bên cẳng chân, khuỷu tay gập về phía trước, ngược với đầu gối.</p>
+ <p>Vai và khuỷu dùng lại các khớp đã chạy trên robot hai chân. Cổ tay và tay kẹp mới có thiết kế 3D và chạy trong mô phỏng.</p>
+ <p>Ở bản đầu, tay chỉ có 5 khớp: tháo bàn chân ra, gắn tay kẹp vào, mất khoảng 15 phút mỗi bên. Bản 7 khớp có nhiều bước hơn nên cần đo lại thời gian.</p>
+ <p class="kit-nut"><a class="nut" href="#/san-choi/kham-pha">Xem đổi chân thành tay bằng hình 3D</a></p>`],
+['robot', 'Thông số bản hai chân', `
  ${hinh('tai-lieu/hinh/dong-co-can-id.webp', 1100, 788, 'Bản vẽ phân rã robot: thân, pin và năm động cơ của một chân, có ghi tên từng khớp', 'Mỗi chân có 5 động cơ: ba ở hông, một ở gối, một ở cổ chân')}
- ${bang(['Hạng mục', 'Thông số'], [['Khối lượng', '8,4 kg'], ['Kích thước', 'Cao 550 mm, hông rộng 195 mm'], ['Khớp có động cơ', '10, mỗi chân 5 khớp'], ['Khung', '38 chi tiết in 3D bằng nhựa pha sợi carbon'], ['Động cơ', 'Loại hộp số tỉ số thấp, gắn thẳng tại từng khớp'], ['Máy tính trên robot', 'Radxa Rock 5B+, ra lệnh 50 lần mỗi giây'], ['Nguồn', 'Pin 36 V, 5000 mAh'], ['Chi phí vật tư', 'Dưới 30 triệu đồng']])}
- <p>Bàn chân tháo ra được để thay bằng tay kẹp, mất khoảng 15 phút mỗi bên. Phần cứng của chế độ hai tay đã xong, phần điều khiển sẽ làm ở giai đoạn sau.</p>`],
+ ${bang(['Hạng mục', 'Thông số'], [['Khối lượng', '8,4 kg'], ['Kích thước', 'Cao 550 mm, hông rộng 195 mm'], ['Khớp có động cơ', '10, mỗi chân 5 khớp'], ['Khung', '38 chi tiết in 3D bằng nhựa pha sợi carbon'], ['Động cơ', 'Loại hộp số tỉ số thấp, gắn thẳng tại từng khớp'], ['Máy tính trên robot', 'Radxa Rock 5B+, ra lệnh 50 lần mỗi giây'], ['Nguồn', 'Pin 36 V, 5000 mAh'], ['Chi phí vật tư', 'Dưới 30 triệu đồng']])}`],
 ['cach-lam', 'Bốn cách kéo mô phỏng lại gần đời thật', `
  <ol class="buoc"><li><h3>Bỏ thanh nối, gắn động cơ vào khớp</h3><p>Bản đầu truyền lực xuống gối bằng thanh nhựa, chốt mòn dần nên khớp bị rơ. Bản thứ hai gắn động cơ ngay tại khớp.</p></li><li><h3>Đo động cơ thật</h3><p>Cho từng khớp lắc từ chậm đến nhanh, ghi lại độ lệch và độ trễ, rồi chỉnh mô phỏng cho khớp với số đo.</p></li><li><h3>Tập trong nhiều điều kiện khác nhau</h3><p>4096 robot ảo cùng tập đi. Khối lượng, ma sát sàn và độ trễ thay đổi quanh giá trị đã đo.</p></li><li><h3>Qua đủ 6 cổng mới chạy thật</h3><p>Chương trình điều khiển phải đạt từng bước kiểm tra trước khi nạp vào robot.</p></li></ol>
  <div class="so-sanh"><p>Độ lệch giữa khớp thật và khớp mô phỏng, trước và sau khi bỏ thanh nối</p><dl><div><dt>Khớp gối</dt><dd>41,7 % <span>còn</span> 8,3 %</dd></div><div><dt>Khớp cổ chân</dt><dd>16,7 % <span>còn</span> 3,8 %</dd></div></dl></div>`],
 ['sau-cong', 'Sáu cổng kiểm tra', bang(['Cổng', 'Yêu cầu', 'Kết quả'], [['1. Quá trình học', 'Điểm thưởng ổn định, ít ngã', 'Đạt sau 3000 vòng huấn luyện'], ['2. Mô phỏng Isaac Sim', 'Đi đúng tốc độ được giao', 'Lệch 0,02 đến 0,06 m/s'], ['3. Bị đẩy trong mô phỏng', 'Đứng vững ít nhất 95 % số lần', '96,2 %'], ['4. Mô phỏng MuJoCo', 'Vẫn đi tốt trong phần mềm khác', 'Thân nghiêng 1,4°'], ['5. Sức của động cơ', 'Dưới 80 % giới hạn', 'Cao nhất 72 %'], ['6. Treo robot thật trên giá', 'Khớp chạy mượt, động cơ dưới 50 °C', '41 °C']])],
-['ket-qua', 'Kết quả trên robot thật', `
+['ket-qua', 'Kết quả đi bộ trên robot thật', `
  <div class="doi-anh">${hinh('anh/mo-phong-isaac.webp', 770, 447, 'Nhiều robot ảo tập đi trên nền lưới', 'Tập đi trong mô phỏng')}${hinh('tai-lieu/hinh/that-di-thang.webp', 480, 316, 'Robot thật đang đi trong hành lang', 'Robot thật đi trong hành lang')}</div>
  <p>Robot đi ổn định ở tốc độ 0,2–0,3 m/s trên sàn phẳng. Sai số tốc độ ngoài đời cao hơn trong mô phỏng trung bình 16,9 %, đạt mục tiêu dưới 20 %.</p>
  ${bang(['Tình huống', 'Số lần thử', 'Số lần ngã', 'Chênh lệch với mô phỏng'], [['Đứng yên', 10, 0, '0 %'], ['Đi thẳng 0,1–0,3 m/s', 20, 0, '13,3 %'], ['Đi thẳng 0,5 m/s', 10, 2, '16,0 %'], ['Rẽ hướng chậm', 15, 1, '15,0 %'], ['Đổi lệnh đột ngột', 10, 4, '20,0 %'], ['Bị đẩy nhẹ', 10, 3, '20,0 %']])}`],
+['thao-tac', 'Tập cầm nắm trong mô phỏng', `
+ <p>MyBimanual cũng học bằng cách thử và nhận điểm thưởng, giống như khi robot hai chân tập đi. Bốn việc dưới đây đã huấn luyện xong. Hình phát chậm, bằng một phần ba tốc độ thật.</p>
+ <div class="doi-anh">${[['tay-voi', 'Hai tay với tới đích', 'Hai tay robot đưa tay kẹp tới các trục màu đánh dấu đích'], ['tay-ngan-keo', 'Mở ngăn kéo', 'Tay robot kéo ngăn kéo của một chiếc tủ'], ['tay-gap-khoi', 'Gắp khối', 'Tay robot gắp một khối nhỏ trên bàn rồi nhấc lên'], ['tay-dat-hop', 'Đặt khối vào hộp', 'Tay robot nhặt khối rồi thả vào hộp']].map(([f, t, a]) => hinh(`anh/kit/${f}.webp`, 560, 315, a, t)).join('')}</div>
+ <p>Việc khó nhất là đặt khối vào hộp: thành công 956 trên 1024 lần thử, khoảng 93 %. Các lần hỏng chủ yếu do tay chạm vào thân hoặc chạm tay kia.</p>
+ <p class="nho">Tất cả kết quả ở mục này là trong mô phỏng. Mã huấn luyện phát triển từ <a href="https://github.com/enactic/openarm_isaac_lab" target="_blank" rel="noopener">OpenArm Isaac Lab</a> của Enactic, giấy phép Apache 2.0. Mã của nhóm: <a href="https://github.com/mybirobot/mybimanual_isaac_lab" target="_blank" rel="noopener">mybimanual_isaac_lab</a>. Đọc kỹ hơn ở <a href="#/tai-lieu/M.1-mybimanual-la-gi">tài liệu MyBimanual</a>.</p>`],
 ['tiep-theo', 'Còn hạn chế gì, làm gì tiếp', `
- <ul><li>Robot mới đi trên mặt phẳng, chưa thử cầu thang hay nền gồ ghề.</li><li>Robot dễ ngã khi đổi lệnh đột ngột hoặc đi nhanh tới 0,5 m/s.</li><li>Khung nhựa vẫn cong nhẹ khi va đập mạnh. Nhóm dự định thay giá đỡ ở hông và gối bằng nhôm.</li><li>Giai đoạn sau, robot sẽ học dùng hai tay để nhặt và phân loại đồ vật.</li></ul>`],
+ <ul><li>Robot mới đi trên mặt phẳng, chưa thử cầu thang hay nền gồ ghề.</li><li>Robot dễ ngã khi đổi lệnh đột ngột hoặc đi nhanh tới 0,5 m/s.</li><li>Khung nhựa vẫn cong nhẹ khi va đập mạnh. Nhóm dự định thay giá đỡ ở hông và gối bằng nhôm.</li><li>Bản hai tay chưa chạy thật. Trong mô phỏng, tay còn chuyển động quá nhanh nên phải giới hạn tốc độ và huấn luyện lại trước khi thử trên robot.</li><li>Tiếp theo, nhóm lắp và chạy thử cổ tay, tay kẹp, rồi mới đưa phần cầm nắm ra robot thật.</li></ul>`],
 ['hoc-lieu', 'Từ dự án đến bài học', `
  <p>Mỗi phần việc của dự án trở thành một bài học: lắp chân robot, tìm hiểu lực ở khớp gối, viết luật thưởng cho robot tập đi. Học sinh thử trên mô hình 3D trước, công thức đến sau.</p>
  <div class="hang"><a class="nut" href="#/lo-trinh">Xem chương trình học</a><a class="nut phu" href="#/tai-lieu">Đọc giáo trình kỹ thuật</a></div>`]];
 
 let mat = null;
 window.trangDuAn = (app, neo) => {
- app.innerHTML = `<header class="bia-da"><div><h1>Dự án My Bipedal</h1><p>Robot hai chân in 3D giá rẻ do học sinh trung học chế tạo. Robot tự tập đi trong mô phỏng, rồi đi bằng đôi chân thật.</p><p class="nho">Dự án dự thi Nghiên cứu khoa học kĩ thuật dành cho học sinh trung học, năm học 2026–2027. Lĩnh vực: Robot và máy thông minh.</p></div><img src="tai-lieu/hinh/that-di-thang.webp" alt="Robot thật đang đi trong hành lang" width="480" height="316"></header>
+ app.innerHTML = `<header class="bia-da"><div><h1>Dự án MyBiRobot</h1><p class="de-tai">Kit robot mô-đun chi phí thấp hoán đổi chân – tay, học đi và thao tác bằng học tăng cường từ mô phỏng ra thực tế phục vụ giáo dục STEM</p><p class="nho">Dự án dự thi Nghiên cứu khoa học kĩ thuật dành cho học sinh trung học, năm học 2026–2027. Lĩnh vực: Robot và máy thông minh.</p></div><img src="tai-lieu/hinh/that-di-thang.webp" alt="Robot thật đang đi trong hành lang" width="480" height="316"></header>
  <div class="trang-da"><nav aria-label="Nội dung trang">${MUC.map(m => `<a href="#/du-an/${m[0]}">${m[1]}</a>`).join('')}</nav><article>${MUC.map(m => `<section id="${m[0]}"><h2>${m[1]}</h2>${m[2]}</section>`).join('')}</article></div>`;
  const a = [...app.querySelectorAll('.trang-da nav a')], s = [...app.querySelectorAll('.trang-da section')];
  mat?.disconnect(); mat = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) a.forEach((l, i) => l.toggleAttribute('data-on', s[i] == x.target)) }), { rootMargin: '-20% 0px -70%' }); s.forEach(x => mat.observe(x));

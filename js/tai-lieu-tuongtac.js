@@ -1,5 +1,5 @@
 // Hình tương tác trong tài liệu. Trong file .md đặt: <div class="tuongtac" data-tt="TÊN"></div>
-// TÊN: khop3d | robot3d | may-trang-thai | pd | tu-the | pha | thuong
+// TÊN: khop3d | robot3d | may-trang-thai | pd | tu-the | pha | thuong | danh-dau | can | imu
 // TLTT.gan(gốc) dựng mọi hình trong gốc, trả về hàm dọn dẹp (dừng hoạt ảnh, giải phóng 3D).
 (() => {
   const vn = (x, n = 2) => (+x).toFixed(n).replace('.', ',').replace('-', '−');
@@ -209,6 +209,72 @@
     };
     const canh = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { canh.disconnect(); mo() } }, { rootMargin: '700px' }); canh.observe(el);
     return () => { song = false; canh.disconnect(); truc?.geometry.dispose(); r?.huy() };
+  };
+
+  /* ---------- danh sách kiểm tra: bật các ô tick trong trang và nhớ trên máy ---------- */
+  T['danh-dau'] = el => {
+    const KEY = 'mybi-checklist', goc = el.closest('.tl-than') || document, o = [...goc.querySelectorAll('li > input[type=checkbox]')];
+    let da = {}; try { da = JSON.parse(localStorage.getItem(KEY) || '{}') } catch (e) {}
+    const ten = i => i.closest('li').textContent.trim();
+    el.classList.add('tt-dd'); el.innerHTML = '<p class="tt-kq" role="status"></p><div class="tt-tien"><i></i></div><button type="button" class="nut phu nhonho">Xóa dấu, làm lại từ đầu</button>';
+    const ve = () => { const n = o.filter(i => i.checked).length; el.querySelector('p').innerHTML = `Đã đạt <b>${n}/${o.length}</b>. Bấm vào ô để đánh dấu. Dấu được lưu trên trình duyệt này.`; el.querySelector('i').style.width = n / (o.length || 1) * 100 + '%' };
+    const luu = () => { da = {}; o.forEach(i => { if (i.checked) da[ten(i)] = 1 }); try { localStorage.setItem(KEY, JSON.stringify(da)) } catch (e) {} ve() };
+    o.forEach(i => { i.disabled = false; i.checked = !!da[ten(i)]; i.setAttribute('aria-label', ten(i)); i.closest('li').classList.add('tt-o'); i.addEventListener('change', luu); i.closest('li').addEventListener('click', e => { if (!e.target.closest('input,a,.tu-tl')) i.click() }) });
+    el.querySelector('button').onclick = () => { if (!o.some(i => i.checked) || !confirm('Xóa mọi dấu đã đánh?')) return; o.forEach(i => i.checked = false); luu() };
+    ve();
+  };
+
+  /* ---------- CAN: soạn khung stop / đặt điểm 0 và giải mã khung phản hồi (theo robstride.cpp) ---------- */
+  T.can = el => {
+    // [khớp, kênh, ID, loại], theo joint_control.yaml
+    const DC = [['Gối phải', 0, 1, '00'], ['Cổ chân phải', 0, 2, '00'], ['Gối trái', 1, 1, '00'], ['Cổ chân trái', 1, 2, '00'], ['Hông pitch trái', 2, 1, '02'], ['Hông roll trái', 2, 2, '02'], ['Hông yaw trái', 2, 3, '05'], ['Hông pitch phải', 3, 1, '02'], ['Hông roll phải', 3, 2, '02'], ['Hông yaw phải', 3, 3, '05']];
+    const TH = { '00': [33, 14], '02': [44, 17], '05': [50, 6] }, LOI = ['thấp áp', 'quá dòng', 'quá nhiệt', 'lỗi encoder từ', 'lỗi encoder Hall', 'chưa hiệu chuẩn'];
+    const LOAI = { 1: 'lệnh MIT', 3: 'bật', 4: 'stop', 6: 'đặt điểm 0' };
+    el.classList.add('tt-can');
+    el.innerHTML = `<p class="tt-de"><b>Soạn khung.</b> Chọn khớp, chép lệnh rồi chạy trên máy của robot.</p>
+      <label class="tt-o1"><span>Khớp</span><select>${DC.map((d, i) => `<option value="${i}">${d[0]} (can${d[1]}, ID ${d[2]})</option>`).join('')}</select></label>
+      <p class="tt-nhan">Nghe phản hồi</p><code class="tt-lenh" data-l="nghe"></code>
+      <p class="tt-nhan">Khung stop, không tạo lực</p><code class="tt-lenh" data-l="stop"></code>
+      <p class="tt-nhan">Đặt điểm 0 tại tư thế hiện tại</p><code class="tt-lenh" data-l="khong"></code>
+      <hr><p class="tt-de"><b>Giải mã.</b> Dán một dòng của <code>candump</code> vào đây.</p>
+      <label class="tt-o1"><span>Dòng candump</span><input type="text" spellcheck="false" autocomplete="off" placeholder="can2  020001FF   [8]  81 04 7F FF 7F FF 01 31"></label>
+      <button type="button" class="nut phu nhonho">Điền ví dụ</button><p class="tt-kq" role="status"></p>`;
+    const ch = el.querySelector('select'), vao = el.querySelector('input'), kq = el.querySelector('.tt-kq'), lenh = k => el.querySelector(`[data-l=${k}]`);
+    const soan = () => { const [, c, id] = DC[ch.value], i2 = '0' + id; lenh('nghe').textContent = `candump can${c}`; lenh('stop').textContent = `cansend can${c} 0400FF${i2}#0000000000000000`; lenh('khong').textContent = `cansend can${c} 0600FF${i2}#0100000000000000`; giai() };
+    const giai = () => {
+      const s = vao.value.trim(); kq.classList.remove('loi'); if (!s) { kq.textContent = ''; return }
+      const loi = t => { kq.classList.add('loi'); kq.textContent = t };
+      const m = s.match(/(?:^|\s)([0-9a-f]{8})(?:\s*\[8\]\s*|\s*#\s*|\s+)((?:[0-9a-f]{2}\s*){8})$/i);
+      if (!m) return loi('Chưa đọc được. Cần ID 8 chữ số và 8 byte dữ liệu.');
+      const id = parseInt(m[1], 16) & 0x1fffffff, loai = id >>> 24, b = m[2].replace(/\s/g, '').match(/../g).map(x => parseInt(x, 16));
+      if (loai != 2) return loi(LOAI[loai] ? `Đây là khung ${LOAI[loai]} do máy tính gửi đi, không phải khung phản hồi.` : `Khung loại ${loai} không phải khung phản hồi.`);
+      const so = (id >> 8) & 255, tt = (id >> 16) & 255, tenKenh = s.match(/\bcan([0-3])\b/), c = tenKenh ? +tenKenh[1] : DC[ch.value][1], d = DC.find(x => x[1] == c && x[2] == so);
+      if (!d) return loi(`Động cơ ID ${so} trên can${c} không có trong bảng của robot. Kiểm tra lại ID.`);
+      const s0 = (x, n = 2) => vn(Math.abs(x) < .5 / 10 ** n ? 0 : x, n), u = i => b[i] << 8 | b[i + 1], doi = (x, g) => -g + x / 65535 * 2 * g, [v, t] = TH[d[3]], goc = doi(u(0), 4 * Math.PI), co = LOI.filter((_, i) => tt >> i & 1);
+      kq.classList.toggle('loi', !!co.length);
+      kq.innerHTML = `<b>${d[0]}</b> (can${c}, ID ${so}), ${tt >> 6 == 2 ? 'đang bật' : 'không bật'}.<br>Góc ${s0(goc, 3)} rad (${s0(goc * 180 / Math.PI, 1)}°), tốc độ ${s0(doi(u(2), v))} rad/s, mô-men ${s0(doi(u(4), t))} N·m, nhiệt độ ${s0(u(6) / 10, 1)} °C.<br>${co.length ? 'Cờ lỗi: ' + co.join(', ') + '.' : 'Không có cờ lỗi.'}${tenKenh ? '' : ` Dòng không ghi tên kênh nên lấy kênh can${c} đang chọn.`}`;
+    };
+    ch.onchange = soan; vao.oninput = giai; el.querySelector('button').onclick = () => { vao.value = 'can2  020001FF   [8]  81 04 7F FF 7F FF 01 31'; giai() }; soan();
+  };
+
+  /* ---------- IMU: quaternion → trọng lực chiếu và hướng nghiêng ---------- */
+  T.imu = el => {
+    const MAU = [['Đứng thẳng', [0, 0, 0, 1]], ['Chúi trước 20°', [0, .1736, 0, .9848]], ['Nghiêng trái 20°', [-.1736, 0, 0, .9848]]];
+    el.innerHTML = `<label class="tt-o1"><span>Phần orientation từ <code>ros2 topic echo</code></span><textarea rows="4" spellcheck="false"></textarea></label>
+      <div class="tt-chon">${MAU.map((m, i) => `<button type="button" data-i="${i}">${m[0]}</button>`).join('')}</div><p class="tt-kq" role="status"></p>`;
+    const o = el.querySelector('textarea'), kq = el.querySelector('.tt-kq');
+    const tinh = () => {
+      const s = o.value, l = k => { const m = s.match(new RegExp('(?:^|[\\s,{])' + k + '\\s*:\\s*(-?[\\d.]+(?:e[-+]?\\d+)?)', 'i')); return m ? +m[1] : NaN };
+      let q = ['x', 'y', 'z', 'w'].map(l); const n = Math.hypot(...q); kq.classList.remove('loi');
+      if (!s.trim()) { kq.textContent = ''; return }
+      if (!(n > .9 && n < 1.1)) { kq.classList.add('loi'); kq.textContent = 'Cần đủ bốn số x, y, z, w của orientation, và độ dài của chúng phải gần 1.'; return }
+      const [x, y, z, w] = q.map(v => v / n), g = [-2 * (x * z - w * y), -2 * (y * z + w * x), -(1 - 2 * (x * x + y * y))], D = 180 / Math.PI;
+      const a = Math.asin(Math.max(-1, Math.min(1, g[0]))) * D, b = Math.atan2(g[1], -g[2]) * D, hu = [];
+      if (Math.abs(a) > 3) hu.push((a > 0 ? 'chúi ra trước ' : 'ngả ra sau ') + vn(Math.abs(a), 0) + '°'); if (Math.abs(b) > 3) hu.push((b > 0 ? 'nghiêng sang trái ' : 'nghiêng sang phải ') + vn(Math.abs(b), 0) + '°');
+      kq.innerHTML = `Trọng lực chiếu: <b>(${g.map(v => vn(Math.abs(v) < .005 ? 0 : v)).join('; ')})</b><br>IMU báo robot đang ${g[2] > 0 ? 'lộn ngược. Nếu robot đang đứng thẳng thì IMU gắn úp hoặc sai hệ trục' : hu.length ? '<b>' + hu.join(', ') + '</b>. Phải giống hướng bạn đang nghiêng thật' : '<b>đứng thẳng</b>'}.`;
+    };
+    o.oninput = tinh; el.querySelector('.tt-chon').onclick = e => { const b = e.target.closest('button'); if (!b) return; const q = MAU[b.dataset.i][1]; o.value = ['x', 'y', 'z', 'w'].map((k, i) => `${k}: ${q[i]}`).join('\n'); tinh() };
+    el.querySelector('.tt-chon button').click();
   };
 
   window.TLTT = {

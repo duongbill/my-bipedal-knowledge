@@ -34,6 +34,9 @@ Với cùng một rô-to, hộp số 100:1 làm khớp nặng nề hơn hộp s�
 | RS00 | Gối, cổ chân | 4 | 14 N·m | 0,325 kg |
 | RS05 | Hông yaw | 2 | 6 N·m | 0,222 kg |
 
+> [!IMPORTANT]
+> Mã nguồn ghi `RS05`, nhưng động cơ thật ở hông yaw là **EduLite 05**. RobStride 05 là một loại khác, đừng mua nhầm khi thay thế.
+
 Theo [trang sản phẩm RS02](https://www.seeedstudio.com/Robostride-02-Actuator-p-6665.html), động cơ này có tỉ số truyền 7,75:1 và mô-men đỉnh 17 N·m.
 
 > [!WARNING]

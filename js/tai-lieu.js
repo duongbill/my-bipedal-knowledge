@@ -57,7 +57,7 @@
   // ---------- Trang tổng quan: dựng riêng cho dễ nhìn ----------
   const tim = p => T.thuTu.find(x => x.startsWith(p));
   const MO_TA = {
-    '0': 'My Bipedal là gì và cách đọc tài liệu', 'Q': 'Lái robot trên web, viết chương trình đầu tiên, vận hành robot thật', 'P': 'Thông số, khớp, động cơ, thiết kế chân, in 3D, điện', 'S': 'Thư viện Python, cảm biến, tay cầm, dáng đi if/else', '9': 'Mẫu môi trường chạy được trên CPU và so sánh các lựa chọn', 'N': 'Toán, vật lý và lý thuyết RL dùng trong cả giáo trình',
+    '0': 'MyBipedal là gì và cách đọc tài liệu', 'Q': 'Lái robot trên web, viết chương trình đầu tiên, vận hành robot thật', 'P': 'Thông số, khớp, động cơ, thiết kế chân, in 3D, điện', 'R': 'Danh sách kiểm tra, ID động cơ, điểm 0, IMU, chạy lần đầu, lỗi thường gặp', 'S': 'Thư viện Python, cảm biến, tay cầm, dáng đi if/else', 'M': 'Robot hai tay: đổi chân thành tay, tay kẹp, các bài tập trong mô phỏng', '9': 'Mẫu môi trường chạy được trên CPU và so sánh các lựa chọn', 'N': 'Toán, vật lý và lý thuyết RL dùng trong cả giáo trình',
     '1': 'Cài Isaac Lab, kho huấn luyện, kho deploy, MuJoCo', '2': 'URDF, MJCF, khối lượng và quán tính',
     '3': 'Thả robot vào mô phỏng: nó đổ sụp', '4': 'Kp, Kd, giới hạn mô-men, máy trạng thái',
     '5': 'Lệnh, hành động, quan sát, phần thưởng', '6': 'Chạy PPO và đọc TensorBoard',
@@ -65,7 +65,7 @@
   };
   const LO_TRINH = [
     { ten: 'Tôi muốn dùng thử', mo: 'Lái robot và viết chương trình ngay trên trình duyệt.', ds: [['Q.1', 'Lái robot trên trình duyệt'], ['Q.2', 'Chương trình đầu tiên'], ['S.2', 'Danh sách hàm']] },
-    { ten: 'Tôi muốn làm robot', mo: 'Thông số, động cơ, thiết kế chân, in 3D, đấu nối và vận hành.', ds: [['P.1', 'Thông số kỹ thuật'], ['P.4', 'Thiết kế chân'], ['P.7', 'Điện và truyền thông'], ['Q.3', 'Vận hành robot thật']] },
+    { ten: 'Tôi muốn làm robot', mo: 'Thông số, động cơ, thiết kế chân, in 3D, đấu nối và vận hành.', ds: [['P.1', 'Thông số kỹ thuật'], ['P.4', 'Thiết kế chân'], ['P.7', 'Điện và truyền thông'], ['M.2', 'Đổi chân thành tay'], ['R.1', 'Danh sách kiểm tra trước khi chạy'], ['Q.3', 'Vận hành robot thật']] },
     { ten: 'Tôi muốn huấn luyện robot', mo: 'Chọn môi trường, cài đặt, huấn luyện rồi chạy Sim2Sim.', ds: [['9.1', 'Chọn môi trường'], ['5.1', 'Học tăng cường và PPO'], ['6.3', 'Chạy huấn luyện'], ['8.5', 'Chạy trên MuJoCo']] }
   ];
   const tongQuan = html => {
@@ -81,8 +81,8 @@
         <ol>${c.bai.map(b => { const m = b.ten.match(/^([A-Z0-9]+(?:\.\d+)?)\.?\s+(.+)$/); return `<li><a href="${link(b.id)}" class="${daDoc[b.id] ? 'roi' : ''}"><span>${m ? m[1] : ''}</span>${esc(m ? m[2] : b.ten)}</a></li>` }).join('')}</ol></section>`;
     };
     return `<header class="tq-dau">
-        <h1>Tài liệu My Bipedal</h1>
-        <p class="tq-mo">Tài liệu kỹ thuật của robot hai chân in 3D My Bipedal: phần cứng, lập trình bằng Python, và quy trình dạy robot đi bằng học tăng cường.</p>
+        <h1>Tài liệu MyBiRobot</h1>
+        <p class="tq-mo">Tài liệu kỹ thuật của robot hai chân MyBipedal và robot hai tay MyBimanual: phần cứng, lập trình bằng Python, và quy trình dạy robot bằng học tăng cường.</p>
         <div class="hang tl-mo"><a class="nut" href="${link(xong ? tiep : T.thuTu[0])}">${xong ? 'Đọc tiếp' : 'Đọc từ đầu'}</a><a class="nut phu" href="${link(tim('S.2'))}">Danh sách hàm</a></div>
         <div class="tq-tiendo" aria-label="Tiến độ đọc"><span class="tq-tien"><i style="width:${pt}%"></i></span><small>${xong ? `Đã đọc ${xong}/${tong} mục (${pt}%)` : 'Tiến độ đọc được lưu trên trình duyệt này'}</small></div>
       </header>
@@ -93,8 +93,8 @@
       <h2 class="tq-h">Hai kho mã nguồn</h2>
       <p class="tq-phu">Mọi con số, tên file và tham số trong tài liệu đều lấy từ hai kho này. Đường dẫn trong tài liệu tính từ gốc của từng kho.</p>
       <div class="tq-kho">
-        <a class="tq-k" href="https://github.com/long-vuhoang/Mybipedal_rl_lab" target="_blank" rel="noopener"><b>Mybipedal_rl_lab</b><span>Huấn luyện chính sách đi bằng PPO trên Isaac Lab</span><small><i>Python</i><code>@1dadd48</code></small></a>
-        <a class="tq-k" href="https://github.com/long-vuhoang/Mybipedal-deploy" target="_blank" rel="noopener"><b>Mybipedal-deploy</b><span>Chạy chính sách trên MuJoCo hoặc robot thật, dùng middleware AimRT</span><small><i>C++20</i><code>@6032fdf</code></small></a>
+        <a class="tq-k" href="https://github.com/mybirobot/mybipedal_rl_lab" target="_blank" rel="noopener"><b>Mybipedal_rl_lab</b><span>Huấn luyện chính sách đi bằng PPO trên Isaac Lab</span><small><i>Python</i><code>@1dadd48</code></small></a>
+        <a class="tq-k" href="https://github.com/mybirobot/Mybipedal-deploy" target="_blank" rel="noopener"><b>Mybipedal-deploy</b><span>Chạy chính sách trên MuJoCo hoặc robot thật, dùng middleware AimRT</span><small><i>C++20</i><code>@6032fdf</code></small></a>
       </div>
       <div class="tl-than">${khuon}</div>`;
   };

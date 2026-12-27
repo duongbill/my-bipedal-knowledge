@@ -1,7 +1,8 @@
 // Phần "Lớp học" trên trang Giáo viên: tạo lớp, chiếu mã, danh sách lớp, duyệt giáo viên. Trang của từng lớp và trang soạn bài ở js/cms.js.
 import { collection, doc, getDoc, setDoc, updateDoc, deleteDoc, getDocs, query, where, onSnapshot, serverTimestamp, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const CAP = { 'tieu-hoc': 'Tiểu học', thcs: 'THCS', thpt: 'THPT' };
-import { db, TK, esc, dangNhapGoogle, dangNhapTen, xinLamGV } from './tai-khoan.js';
+import { db, TK, esc, xinLamGV, formGV, ganFormGV } from './tai-khoan.js';
+import { taoTaiKhoan, xoaTaiKhoan, loiTK, mkHopLe, TOI_DA, inThe } from './tk-lop.js';
 
 let huy = [];   // các lắng nghe onSnapshot đang mở
 const dungHet = () => { huy.forEach(f => f()); huy = [] };
@@ -22,13 +23,15 @@ async function taoMa() {
 
 export function chieuMa(ma, L) {
   const d = document.createElement('div'); d.className = 'lh-chieu'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Mã vào lớp');
-  d.innerHTML = `<div><p>${esc(L.ten)} · ${esc(L.truong)}</p><h2>Vào web, bấm <b>Vào lớp</b> và nhập mã</h2><strong>${maDep(ma)}</strong><p class="lh-url">${esc(linkVao(ma))}</p><button type="button" class="nut">Đóng (Esc)</button></div>`;
+  d.innerHTML = `<div><p>${esc(L.ten)} · ${esc(L.truong)}</p><h2>Vào web, bấm <b>Đăng nhập</b>, chọn <b>Học sinh</b></h2><strong>${maDep(ma)}</strong><p class="lh-url">${esc(linkVao(ma))}</p><button type="button" class="nut">Đóng (Esc)</button></div>`;
   const dong = () => { d.remove(); removeEventListener('keydown', k) }, k = e => { if (e.key == 'Escape') dong() };
   d.querySelector('button').onclick = dong; addEventListener('keydown', k); document.body.append(d); d.querySelector('button').focus();
 }
 
-// Gỡ bài đã giao và bài soạn khỏi lớp trước, rồi mới xóa lớp
+// Xóa tài khoản lớp, gỡ bài đã giao và bài soạn khỏi lớp trước, rồi mới xóa lớp
 async function xoaLop(ma) {
+  const tk = await getDocs(collection(db, 'lop', ma, 'tk')).catch(() => null);
+  for (const d of tk?.docs || []) await xoaTaiKhoan(ma, d.id, d.data().mk, true);
   const uid = TK.nguoi.uid, [g, x] = await Promise.all([getDocs(query(collection(db, 'giao_bai'), where('gv', '==', uid), where('lop', '==', ma))), getDocs(query(collection(db, 'bai_xb'), where('gv', '==', uid)))]);
   await Promise.all([...g.docs.map(d => deleteDoc(d.ref)), ...x.docs.filter(d => d.data().lop.includes(ma)).map(d => updateDoc(d.ref, { lop: arrayRemove(ma), capNhat: serverTimestamp() }))]);
   await deleteDoc(doc(db, 'lop', ma));
@@ -40,18 +43,32 @@ function veGV(khung) {
     <form class="lh-tao"><label>Tên lớp<input name="ten" maxlength="80" placeholder="Ví dụ: 10A1 – Tiết robot" required></label>
       <label>Trường<input name="truong" maxlength="120" placeholder="Ví dụ: THPT Lê Quý Đôn" required></label>
       <label>Cấp học<select name="cap" required><option value="">Chọn cấp</option>${Object.entries(CAP).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
-      <button class="nut">Tạo lớp và lấy mã</button><p class="vl-loi" role="alert"></p></form>
+      <button class="nut">Tạo lớp và lấy mã</button>
+      <details class="lh-tk"><summary>Tạo sẵn tài khoản cho học sinh (hs1, hs2…)</summary>
+        <p class="nho">Hợp với học sinh nhỏ hoặc phòng máy dùng chung: em đăng nhập bằng mã lớp, tên <b>hs</b> kèm số và mật khẩu, lần đầu tự điền tên. Em đổi được mật khẩu sau, thầy cô vẫn xem và đặt lại được.</p>
+        <div class="lh-tk-o"><label>Số tài khoản<input name="so" type="number" inputmode="numeric" min="0" max="${TOI_DA}" value="0"></label>
+        <label>Mật khẩu chung (ít nhất 6 ký tự)<input name="mk" type="text" autocomplete="off" spellcheck="false" maxlength="32" placeholder="Ví dụ: 123456"></label></div>
+        <p class="nho">Mật khẩu chung dễ nhớ nhưng bạn cùng lớp cũng đoán được. Mỗi tài khoản mất khoảng 1 giây để tạo, đừng đóng trang khi đang tạo.</p></details>
+      <p class="lh-tien nho" role="status"></p><p class="vl-loi" role="alert"></p></form>
     <div class="lh-ds"><p class="nho">Đang tải…</p></div>
     ${TK.laQT ? '<div class="lh-qt"></div>' : ''}</div>`;
   const f = khung.querySelector('.lh-tao');
   try { const nho = JSON.parse(localStorage.getItem('my-bipedal-truong') || '""'); if (nho) f.elements.truong.value = nho } catch (e) {}
   f.onsubmit = async e => {
-    e.preventDefault(); const bt = f.querySelector('button'), loi = f.querySelector('.vl-loi'); bt.disabled = true; loi.textContent = '';
+    e.preventDefault(); const bt = f.querySelector('button'), loi = f.querySelector('.vl-loi'), tien = f.querySelector('.lh-tien'); loi.textContent = ''; tien.textContent = '';
+    const n = Math.max(0, Math.min(TOI_DA, parseInt(f.elements.so.value) || 0)), mk = f.elements.mk.value.trim();
+    if (n && !mkHopLe(mk)) { loi.textContent = 'Mật khẩu chung cần từ 6 đến 32 ký tự.'; f.querySelector('.lh-tk').open = true; f.elements.mk.focus(); return }
+    bt.disabled = true; let ma = '', L;
     try {
-      const ma = await taoMa(), L = { ten: f.elements.ten.value.trim(), truong: f.elements.truong.value.trim(), cap: f.elements.cap.value, giaoVien: uid, tenGV: TK.hoSo.ten || '', mo: true, an: [], taoLuc: serverTimestamp() };
+      ma = await taoMa(); L = { ten: f.elements.ten.value.trim(), truong: f.elements.truong.value.trim(), cap: f.elements.cap.value, giaoVien: uid, tenGV: TK.hoSo.ten || '', mo: true, an: [], taoLuc: serverTimestamp() };
       await setDoc(doc(db, 'lop', ma), L); localStorage.setItem('my-bipedal-truong', JSON.stringify(L.truong));
-      f.elements.ten.value = ''; chieuMa(ma, L);
-    } catch (er) { console.error(er); loi.textContent = 'Không tạo được lớp: ' + (er.code || er.message) }
+      f.elements.ten.value = '';
+      if (n) {
+        await taoTaiKhoan(ma, L, 1, n, mk, (x, t) => tien.textContent = `Lớp ${maDep(ma)}: đang tạo tài khoản ${x}/${t}…`);
+        tien.textContent = `Đã tạo ${n} tài khoản cho lớp ${maDep(ma)}.`; f.elements.so.value = 0;
+        inThe(ma, L, Array.from({ length: n }, (_, i) => ({ so: String(i + 1), mk })));
+      } else chieuMa(ma, L);
+    } catch (er) { console.error(er); loi.textContent = ma ? `Đã tạo lớp ${maDep(ma)} nhưng chưa tạo đủ tài khoản: ${loiTK(er)} Vào lớp, mục Học sinh, để tạo tiếp.` : 'Không tạo được lớp: ' + (er.code || er.message) }
     bt.disabled = false;
   };
   const ds = khung.querySelector('.lh-ds');
@@ -70,7 +87,7 @@ function veGV(khung) {
         if (x == 'chieu') chieuMa(L.ma, L);
         if (x == 'mo') updateDoc(doc(db, 'lop', L.ma), { mo: !L.mo }).catch(er => alert(er.code || er.message));
         if (x == 'chep') navigator.clipboard?.writeText(linkVao(L.ma)).then(() => { e.target.textContent = 'Đã chép'; setTimeout(() => e.target.textContent = 'Chép link', 1500) });
-        if (x == 'xoa' && confirm(`Xóa lớp "${L.ten}"? Các bài đã giao cho lớp cũng bị gỡ. Tiến độ của học sinh vẫn còn trong tài khoản của các em.`)) xoaLop(L.ma).catch(er => alert(er.code || er.message));
+        if (x == 'xoa' && confirm(`Xóa lớp "${L.ten}"? Các bài đã giao cho lớp cũng bị gỡ. Tài khoản lớp (hs1, hs2…) bị xóa cùng tiến độ của các em; em vào bằng mã hoặc Google vẫn giữ tiến độ.`)) xoaLop(L.ma).catch(er => alert(er.code || er.message));
       };
     });
   }, e => { console.error(e); ds.innerHTML = `<p class="vl-loi">Không đọc được danh sách lớp: ${esc(e.code || e.message)}</p>` }));
@@ -88,12 +105,11 @@ function veGV(khung) {
 export function congGV(khung) {
     const u = TK.nguoi;
     if (!u || u.isAnonymous) {
-      khung.innerHTML = `<div class="lh lh-moi"><h2>Lớp học trực tuyến</h2><p>Tạo lớp và chiếu mã 6 số cho học sinh nhập. Sau đó thầy cô giao bài, xem bài làm, nhận xét và tự soạn bài cho lớp. Học sinh không cần tài khoản.</p>
-        <button type="button" class="nut lh-gg">Đăng nhập Google để quản lý lớp</button>
-        <form class="cms-form lh-dn"><h3>Hoặc dùng tài khoản được cấp</h3><label>Tên đăng nhập<input type="text" name="ten" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Mật khẩu<input type="password" name="mk" autocomplete="current-password" required></label><button class="nut phu">Đăng nhập</button><p class="vl-loi" role="alert"></p></form></div>`;
-      const f = khung.querySelector('.lh-dn'); f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector('button'), l = f.querySelector('.vl-loi'); b.disabled = true; l.textContent = ''; try { await dangNhapTen(f.elements.ten.value, f.elements.mk.value) } catch (er) { l.textContent = er.message; b.disabled = false } };
-      khung.querySelector('.lh-gg').onclick = () => dangNhapGoogle().catch(e => alert(e.code || e.message));
+      khung.innerHTML = `<div class="lh lh-moi"><h2>Đăng nhập để quản lý lớp</h2><p>Tạo lớp và chiếu mã 6 số cho học sinh nhập. Sau đó thầy cô giao bài, xem bài làm, nhận xét và tự soạn bài. Học sinh không cần tài khoản.</p>
+        ${formGV()}</div>`;
+      ganFormGV(khung);
     } else if (!TK.hoSo) khung.innerHTML = '<div class="lh"><p class="nho">Đang tải hồ sơ…</p></div>';
+    else if (TK.laTKLop) khung.innerHTML = '<div class="lh lh-moi"><h2>Lớp học trực tuyến</h2><p>Em đang dùng tài khoản học sinh của lớp. Trang này dành cho thầy cô.</p></div>';
     else if (!TK.laGV) {
       khung.innerHTML = `<div class="lh lh-moi"><h2>Lớp học trực tuyến</h2>${TK.hoSo.xinGV
         ? '<p>Yêu cầu làm giáo viên của bạn <b>đang chờ duyệt</b>. Trang này sẽ tự mở khi được duyệt.</p>'

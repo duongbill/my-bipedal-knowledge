@@ -51,8 +51,10 @@ const nho = () => st[BC.khoa] = st[BC.khoa] || { man: 0 }, mo = i => st.gv || i 
 const cho = ms => new Promise(r => setTimeout(r, ms));
 
 /* đọc lời nói bằng giọng tiếng Việt của máy, nếu máy có */
-const giong = () => window.speechSynthesis?.getVoices().find(v => /^vi/i.test(v.lang));
-function doc(t) { try { speechSynthesis.cancel(); const g = giong(); if (!g || st.tat) return; const u = new SpeechSynthesisUtterance(t); u.voice = g; u.lang = 'vi-VN'; u.rate = .92; speechSynthesis.speak(u) } catch (e) {} }
+// Giọng nam: NamMinh có sẵn trong Edge, An có sẵn trong Windows. Máy chỉ có giọng nữ hoặc không rõ (điện thoại) thì hạ cao độ cho trầm hơn
+const NAM = [/nam\s*minh/i, /\ban\b/i, /\b(male|nam)\b/i], laNam = g => NAM.some(r => r.test(g.name));
+const giong = () => { const ds = (window.speechSynthesis?.getVoices() || []).filter(v => /^vi/i.test(v.lang)); for (const r of NAM) { const g = ds.find(v => r.test(v.name)); if (g) return g } return ds[0] };
+function doc(t) { try { speechSynthesis.cancel(); const g = giong(); if (!g || st.tat) return; const u = new SpeechSynthesisUtterance(t); u.voice = g; u.lang = 'vi-VN'; u.rate = .92; u.pitch = laNam(g) ? 1 : .6; speechSynthesis.speak(u) } catch (e) {} }
 
 /* em ngồi yên quá lâu: chỗ cần bấm nhấp nháy, bàn tay chỉ vào hoặc kéo mẫu một khối. Mỗi màn đặt hàm chi() cho biết cần chỉ vào đâu:
    {e: [phần tử nhấp nháy], tay: phần tử bàn tay chỉ vào, keo: [khối, phần tử đích], noi: lời gợi ý} */

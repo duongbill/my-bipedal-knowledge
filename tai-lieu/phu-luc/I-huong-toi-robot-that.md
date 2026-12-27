@@ -1,6 +1,6 @@
 # Phụ lục I. Hướng tới robot thật
 
-`[Ngoài phạm vi chính]` Phụ lục này chỉ giới thiệu những gì khác đi khi chạy trên robot thật, dựa trên mã và tài liệu của kho deploy. Không dùng phụ lục này làm hướng dẫn vận hành an toàn.
+`[Ngoài phạm vi chính]` Phụ lục này chỉ giới thiệu những gì khác đi khi chạy trên robot thật, dựa trên mã và tài liệu của kho deploy. Không dùng phụ lục này làm hướng dẫn vận hành an toàn; các bước cụ thể nằm ở chương R, bắt đầu từ [R.1](../chay-that/R.1-checklist.md).
 
 ![Robot thật đi thẳng](../hinh/that-di-thang.webp) ![Robot thật xoay](../hinh/that-xoay.webp) ![Robot thật đi ngang](../hinh/that-di-ngang.webp)
 

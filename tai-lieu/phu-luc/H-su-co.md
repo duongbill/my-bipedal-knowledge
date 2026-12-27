@@ -49,3 +49,7 @@ Tổng hợp từ phần "Sự cố thường gặp" của các mục.
 | Robot ngã ngay khi vào walk | Checklist 8.6 | 8.6 |
 | Robot bước tại chỗ khi không có lệnh | Pha dáng đi luôn chạy ở deploy | 5.2.5 |
 | Actor và encoder không khớp nhau | Luôn chép cả cặp từ cùng một checkpoint | 7.3 |
+
+## H.6 Robot thật
+
+Lỗi CAN, điểm 0, IMU và cờ lỗi động cơ nằm ở [R.6](../chay-that/R.6-loi-thuong-gap.md).

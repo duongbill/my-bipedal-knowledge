@@ -4,9 +4,10 @@
 
 | Kho | Giấy phép | Kế thừa từ |
 |---|---|---|
-| [Mybipedal_rl_lab](https://github.com/long-vuhoang/Mybipedal_rl_lab) | Apache-2.0 | `tron2_rl_lab` của LimX Dynamics |
+| [Mybipedal_rl_lab](https://github.com/mybirobot/mybipedal_rl_lab) | Apache-2.0 | `tron2_rl_lab` của LimX Dynamics |
 | `Mybipedal_rl_lab/rsl_rl/` | BSD-3-Clause | [leggedrobotics/rsl_rl](https://github.com/leggedrobotics/rsl_rl) v2.0.1 (ETH Zurich, NVIDIA) |
-| [Mybipedal-deploy](https://github.com/long-vuhoang/Mybipedal-deploy) | MulanPSL-2.0 | [agibot_x1_infer](https://github.com/AgibotTech/agibot_x1_infer) của AgiBot |
+| [Mybipedal-deploy](https://github.com/mybirobot/Mybipedal-deploy) | MulanPSL-2.0 | [agibot_x1_infer](https://github.com/AgibotTech/agibot_x1_infer) của AgiBot |
+| [mybimanual_isaac_lab](https://github.com/mybirobot/mybimanual_isaac_lab) | Apache-2.0 | [OpenArm Isaac Lab](https://github.com/enactic/openarm_isaac_lab) 0.2.0 của Enactic, Inc. |
 
 README của rl_lab đề nghị trích dẫn như sau:
 

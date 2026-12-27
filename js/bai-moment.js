@@ -8,7 +8,7 @@ const vn = (x, n = 1) => (+x.toFixed(n)).toString().replace('.', ',');
 BAI['moment'] = { 
  // trang truyện tranh mở bài; khung cuối là câu dự đoán (dudoan) bên dưới. a, b: nhân vật tác giả
  truyen: { ten: 'Vụ án chiếc gối nóng ran', mo: ['a', 'Robot chỉ đứng yên thôi mà. Sao động cơ gối lại nóng thế nhỉ?'],
-  canh: { ke: 'Một lát sau, động cơ đuối sức…', am: 'Rầm!', anh: 'robot-that.webp', alt: 'Robot My Bipedal đổ nghiêng', kieu: 'do' }, sau: ['b', 'Khoan! Em thử đứng chùng gối như robot trong một phút xem. Đùi mỏi nhừ!'] },
+  canh: { ke: 'Một lát sau, động cơ đuối sức…', am: 'Rầm!', anh: 'robot-that.webp', alt: 'Robot MyBipedal đổ nghiêng', kieu: 'do' }, sau: ['b', 'Khoan! Em thử đứng chùng gối như robot trong một phút xem. Đùi mỏi nhừ!'] },
  ten: 'Moment lực tại khớp gối', mt: 'Giải thích và tính được lực làm khớp gối của robot phải gắng sức.', phut: 45, loai: 'Mô phỏng 3D', can: 'Khái niệm lực, trọng lượng, trọng tâm', mon: 'Khoa học tự nhiên 8: tác dụng làm quay của lực, đòn bẩy',
  // [mức, mục tiêu, tên ngắn, phần cần xem lại khi chưa vững]
  muctieu: [['Nhận biết', 'Nêu được moment lực phụ thuộc vào độ lớn của lực và khoảng cách từ trục quay đến giá của lực.', 'Hai yếu tố của moment lực', 1],

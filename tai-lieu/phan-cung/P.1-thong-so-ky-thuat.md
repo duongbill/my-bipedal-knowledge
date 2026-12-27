@@ -33,7 +33,7 @@ Các số dưới đây tính từ vị trí khớp trong `mjmodel.xml`.
 |---|---|---|---|---|
 | Hông pitch | Ngang (y) | RS02 | 17 N·m | −180° … 150° |
 | Hông roll (chân trái) | Dọc hướng đi (x) | RS02 | 17 N·m | −178° … 17° |
-| Hông yaw | Thẳng đứng (z) | RS05 | 6 N·m | −172° … 172° |
+| Hông yaw | Thẳng đứng (z) | RS05 (EduLite 05) | 6 N·m | −172° … 172° |
 | Gối | Ngang (y) | RS00 | 14 N·m | −90° … 14° |
 | Cổ chân pitch | Ngang (y) | RS00 | 14 N·m | −92° … 84° |
 

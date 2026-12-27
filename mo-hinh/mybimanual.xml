@@ -1,0 +1,175 @@
+<!-- Tạo bởi tools/build-hai-tay.mjs từ mybimanual_isaac_lab (Apache-2.0). Không sửa tay. -->
+<mujoco model="mybimanual">
+ <compiler angle="radian" autolimits="true" inertiafromgeom="auto" balanceinertia="true"/>
+ <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+ <worldbody>
+  <body name="base_link" pos="0 0 0.42">
+   <inertial pos="-0.02275437121396667 -9.025083530824648e-06 0.04971225962949986" mass="1.2858940015134626" fullinertia="0.007531 0.006963 0.00529 0.0 -2.9e-05 0.0"/>
+   <body name="battery_1" pos="-0.005466 0 0.06425">
+    <inertial pos="-0.05705566840534222 2.0476273479655224e-05 0.03686591019235297" mass="0.679747192559733" fullinertia="0.000603 0.001082 0.001111 -0.0 -2.3e-05 -0.0"/>
+   </body>
+   <body name="RS02_1_1" pos="-0.0371 0.0554 0.0225">
+    <inertial pos="0.0006864044860574528 -0.019012611026764895 -0.0011083899701432726" mass="0.3837939166660288" fullinertia="0.000265 0.000355 0.000252 1e-06 3e-06 1e-06"/>
+   </body>
+   <body name="RS02_2_1" pos="-0.0371 -0.0554 0.0225">
+    <inertial pos="0.0006864044860574736 0.01901261177182486 0.0011083919072942365" mass="0.3837939166660288" fullinertia="0.000265 0.000355 0.000252 -1e-06 -3e-06 1e-06"/>
+   </body>
+   <body name="left_hip_pitch_link_1" pos="-0.0371 0.059 0.0225">
+    <inertial pos="-0.004170624161724194 0.04226412919587097 -3.156534883719253e-05" mass="0.09433207022684563" fullinertia="0.000121 8.4e-05 9.8e-05 5e-06 -0.0 -0.0"/>
+    <joint name="left_hip_pitch_joint" type="hinge" axis="0 1 0" range="-3.14 2.61" armature="0.01" damping="0.01"/>
+    <body name="RS02_4_1" pos="0.02 0.0525 0">
+     <inertial pos="-0.019012611673478102 0.0006864032611613308 0.001108391528262826" mass="0.3837939166660288" fullinertia="0.000355 0.000265 0.000252 1e-06 -1e-06 -3e-06"/>
+    </body>
+    <body name="left_hip_roll_link_1" pos="0.025 0.0525 0">
+     <inertial pos="-0.02092841368109441 -4.581363432633323e-05 -0.029514092903320216" mass="0.21401372121569404" fullinertia="0.0002 0.000269 0.000199 -0.0 -2.1e-05 -0.0"/>
+     <joint name="left_hip_roll_joint" type="hinge" axis="-1 0 0" range="-3.1 0.3" armature="0.01" damping="0.01"/>
+     <body name="left_hip_yaw_link_1" pos="-0.02415 0 -0.055">
+      <inertial pos="-0.004535408636119266 0.00012515160736330244 -0.08271735715636891" mass="0.2340114413286665" fullinertia="0.000718 0.000645 0.000267 0.0 1.1e-05 3e-06"/>
+      <joint name="left_hip_yaw_joint" type="hinge" axis="0 0 1" range="-3 3" armature="0.01" damping="0.01"/>
+      <geom type="capsule" fromto="0 0 -0.02 0 0 -0.125" size="0.042" contype="1" conaffinity="6"/>
+      <body name="RS05_1_1" pos="0 0 -0.015">
+       <inertial pos="0.00013158173296249492 -4.9558989196327174e-05 -0.018805511256524438" mass="0.22227131336739803" fullinertia="8.8e-05 8.8e-05 7.5e-05 0.0 0.0 -0.0"/>
+      </body>
+      <body name="left_knee_link_1" pos="0 -0.0267 -0.133">
+       <inertial pos="-1.578248192891929e-06 0.027598404952343572 -0.07467069820942046" mass="0.2483344382590146" fullinertia="0.001081 0.001112 0.000184 0.0 0.0 0.0"/>
+       <joint name="left_knee_joint" type="hinge" axis="0 1 0" range="-2.3 0.25" armature="0.01" damping="0.01"/>
+       <geom type="capsule" fromto="0 0.0276 -0.01 0 0.0276 -0.115" size="0.034" contype="1" conaffinity="6"/>
+       <body name="RS00_1_1" pos="0 0.001 0">
+        <inertial pos="-0.00035356350993073077 0.022280450579147765 -1.3151747176504136e-05" mass="0.32539120686027406" fullinertia="0.000189 0.000176 0.000192 -0.0 0.0 0.0"/>
+       </body>
+       <body name="RS00_2_1" pos="0 0.001 -0.154">
+        <inertial pos="-0.0003535635099532197 0.0222804532644868 -1.3151747176587403e-05" mass="0.32539120686027406" fullinertia="0.000189 0.000176 0.000192 -0.0 0.0 0.0"/>
+       </body>
+       <body name="left_wrist_pitch_1" pos="0 -0.003 -0.154">
+        <inertial pos="0.004845917618961089 0.011731959331461247 -0.0283157730168217" mass="0.5291971415415259" fullinertia="0.00051 0.000526 0.000358 -2.8e-05 8.5e-05 0.00015"/>
+        <joint name="left_wrist_pitch_joint" type="hinge" axis="0 1 0" range="-1.77 1.46" armature="0.01" damping="0.01"/>
+        <body name="RS05_4_1" pos="0.033 0.023484 -0.07295">
+         <inertial pos="0.018805512020085374 -4.943489437633786e-05 0.0001315820424981906" mass="0.22227131336739803" fullinertia="7.5e-05 8.8e-05 8.8e-05 0.0 -0.0 0.0"/>
+        </body>
+        <body name="left_wrist_roll_link_1" pos="0.033 0.023484 -0.07295">
+         <inertial pos="-0.01974974893744816 2.0479200719958346e-07 0.005078501519033163" mass="0.019588978175246265" fullinertia="3e-06 6e-06 6e-06 0.0 1e-06 0.0"/>
+         <joint name="left_wrist_roll" type="hinge" axis="1 0 0" range="-1.66 1.66" armature="0.01" damping="0.01"/>
+         <body name="RS05_5_1" pos="-0.039 0 0.00755">
+          <inertial pos="-0.00013158138733525976 4.9683333748731795e-05 -0.018805511363183758" mass="0.22227131336739803" fullinertia="8.8e-05 8.8e-05 7.5e-05 0.0 -0.0 0.0"/>
+          <joint name="left_wrist_yaw" type="hinge" axis="0 0 -1" range="-1.66 1.66" armature="0.01" damping="0.01"/>
+          <body name="left_gripper_base_1" pos="0 0 -0.044">
+           <inertial pos="0.016370525706612776 -8.961625714994093e-05 -0.047573397759477276" mass="0.3806759816599188" fullinertia="0.000524 0.000542 0.000705 1e-06 6.2e-05 -0.0"/>
+           <geom type="box" pos="0 0 -.06" size="0.03 0.0955 0.034" contype="1" conaffinity="6"/>
+           <body name="left_crank_1" pos="0 0 -0.062">
+            <inertial pos="2.3610185753697444e-07 1.2764979787083242e-07 -0.00601455925123856" mass="0.07846436783665062" fullinertia="1.5e-05 1e-05 2.3e-05 7e-06 -0.0 -0.0"/>
+            <joint name="left_gripper" type="hinge" axis="0 0 1" range="0 1.82" armature="0.01" damping="0.01"/>
+           </body>
+           <body name="left_l_gripper_1" pos="0 0.085 -0.0818">
+            <inertial pos="0.0007838429976996727 -0.019581945887268748 -0.023280705644301625" mass="0.02091263669495128" fullinertia="1.1e-05 1.3e-05 5e-06 0.0 1e-06 -3e-06"/>
+            <joint name="left_slider_l" type="slide" axis="0 -1 0" range="0 0.05" armature="0.001" damping="0.01"/>
+            <geom type="box" pos="0.00345 -0.02924 -0.06631" size="0.01432 0.00588 0.01739" contype="1" conaffinity="6" friction="1.5 .02 .001" condim="6" solref=".005 1"/>
+           </body>
+           <body name="left_r_gripper_1" pos="0 -0.085 -0.0818">
+            <inertial pos="0.0015289118489995243 0.01958219906805714 -0.023280707925993793" mass="0.020912636695133893" fullinertia="1.1e-05 1.3e-05 5e-06 -0.0 1e-06 3e-06"/>
+            <joint name="left_slider_r" type="slide" axis="0 -1 0" range="-0.05 0" armature="0.001" damping="0.01"/>
+            <geom type="box" pos="0.00345 0.02924 -0.06631" size="0.01432 0.00588 0.01739" contype="1" conaffinity="6" friction="1.5 .02 .001" condim="6" solref=".005 1"/>
+           </body>
+           <body name="left_tcp" pos="0 0 -0.16">
+            <site name="left_tcp"/>
+           </body>
+          </body>
+         </body>
+        </body>
+       </body>
+      </body>
+     </body>
+    </body>
+   </body>
+   <body name="right_hip_pitch_link_1" pos="-0.0371 -0.059 0.0225">
+    <inertial pos="-0.004170624161724264 -0.042264128450811456 3.156728598810443e-05" mass="0.09433207022684563" fullinertia="0.000121 8.4e-05 9.8e-05 -5e-06 0.0 -0.0"/>
+    <joint name="right_hip_pitch_joint" type="hinge" axis="0 1 0" range="-3.14 2.61" armature="0.01" damping="0.01"/>
+    <body name="RS02_3_1" pos="0.02 -0.0525 0">
+     <inertial pos="-0.019012611673477963 0.0006864070111426562 0.0011083922821361128" mass="0.3837939166660288" fullinertia="0.000355 0.000265 0.000252 1e-06 -1e-06 -3e-06"/>
+    </body>
+    <body name="right_hip_roll_link_1" pos="0.025 -0.0525 0">
+     <inertial pos="-0.02092841368109425 -4.580988434528532e-05 -0.029514092149446884" mass="0.21401372121569404" fullinertia="0.0002 0.000269 0.000199 -0.0 -2.1e-05 -0.0"/>
+     <joint name="right_hip_roll_joint" type="hinge" axis="-1 0 0" range="-0.3 3.1" armature="0.01" damping="0.01"/>
+     <body name="right_hip_yaw_link_1" pos="-0.02415 0 -0.055">
+      <inertial pos="-0.00453590988232707 -0.00012519927780638151 -0.08271740943584424" mass="0.23401268305807305" fullinertia="0.000718 0.000645 0.000267 -0.0 1.1e-05 -3e-06"/>
+      <joint name="right_hip_yaw_joint" type="hinge" axis="0 0 1" range="-3 3" armature="0.01" damping="0.01"/>
+      <geom type="capsule" fromto="0 0 -0.02 0 0 -0.125" size="0.042" contype="2" conaffinity="5"/>
+      <body name="RS05_2_1" pos="0 0 -0.015">
+       <inertial pos="0.00013158173296332065 -4.955523921890137e-05 -0.01880551050265121" mass="0.22227131336739803" fullinertia="8.8e-05 8.8e-05 7.5e-05 0.0 0.0 -0.0"/>
+      </body>
+      <body name="right_knee_link_1" pos="0 0.0267 -0.133">
+       <inertial pos="1.5785938205364891e-06 -0.027598395087728475 -0.07467069748687946" mass="0.2483344382590146" fullinertia="0.001081 0.001112 0.000184 0.0 -0.0 -0.0"/>
+       <joint name="right_knee_joint" type="hinge" axis="0 1 0" range="-2.3 0.25" armature="0.01" damping="0.01"/>
+       <geom type="capsule" fromto="0 -0.0276 -0.01 0 -0.0276 -0.115" size="0.034" contype="2" conaffinity="5"/>
+       <body name="RS00_3_1" pos="0 -0.001 0">
+        <inertial pos="0.0003535638555834941 -0.022280443318179244 -1.3150874048434291e-05" mass="0.32539120686027406" fullinertia="0.000189 0.000176 0.000192 -0.0 -0.0 -0.0"/>
+       </body>
+       <body name="RS00_4_1" pos="0 -0.001 -0.154">
+        <inertial pos="0.0003535638555611509 -0.022280440632840973 -1.3150874049683292e-05" mass="0.32539120686027406" fullinertia="0.000189 0.000176 0.000192 -0.0 -0.0 -0.0"/>
+       </body>
+       <body name="right_wrist_pitch_1" pos="0 0.003 -0.154">
+        <inertial pos="0.004845914623944202 -0.011731956612294661 -0.02831577247910605" mass="0.5291967549071468" fullinertia="0.00051 0.000526 0.000358 2.8e-05 8.5e-05 -0.00015"/>
+        <joint name="right_wrist_pitch_joint" type="hinge" axis="0 1 0" range="-1.77 1.46" armature="0.01" damping="0.01"/>
+        <body name="RS05_3_1" pos="0.033 -0.023484 -0.07295">
+         <inertial pos="0.018805512020087435 -4.966796449504263e-05 0.00013158301314591947" mass="0.22227131336739803" fullinertia="7.5e-05 8.8e-05 8.8e-05 0.0 -0.0 0.0"/>
+        </body>
+        <body name="right_wrist_roll_link_1" pos="0.033 -0.023484 -0.07295">
+         <inertial pos="-0.01974974893744608 -2.828203901628079e-08 0.005303502489681089" mass="0.019588978175246265" fullinertia="3e-06 6e-06 6e-06 0.0 1e-06 0.0"/>
+         <joint name="right_wrist_roll" type="hinge" axis="1 0 0" range="-1.66 1.66" armature="0.01" damping="0.01"/>
+         <body name="RS05_6_1" pos="-0.039 0 0.007775">
+          <inertial pos="-0.00013158138733318503 4.94502597057217e-05 -0.018805510392535862" mass="0.22227131336739803" fullinertia="8.8e-05 8.8e-05 7.5e-05 0.0 -0.0 0.0"/>
+          <joint name="right_wrist_yaw" type="hinge" axis="0 0 -1" range="-1.66 1.66" armature="0.01" damping="0.01"/>
+          <body name="right_gripper_base_1" pos="0 0 -0.044">
+           <inertial pos="0.016370525706614923 -8.984933119454697e-05 -0.047573396788828826" mass="0.3806759816599188" fullinertia="0.000524 0.000542 0.000705 1e-06 6.2e-05 -0.0"/>
+           <geom type="box" pos="0 0 -.06" size="0.03 0.0955 0.034" contype="2" conaffinity="5"/>
+           <body name="right_crank_1" pos="0 0 -0.062">
+            <inertial pos="2.3610186139499945e-07 -1.0542424579151888e-07 -0.006014558280590998" mass="0.07846436783665062" fullinertia="1.5e-05 1e-05 2.3e-05 7e-06 -0.0 -0.0"/>
+            <joint name="right_gripper" type="hinge" axis="0 0 1" range="0 1.82" armature="0.01" damping="0.01"/>
+           </body>
+           <body name="right_r_gripper_1" pos="0 -0.085 -0.0818">
+            <inertial pos="0.0015289118489979214 0.01958196599401507 -0.023280706955346786" mass="0.020912636695133893" fullinertia="1.1e-05 1.3e-05 5e-06 -0.0 1e-06 3e-06"/>
+            <joint name="right_slider_r" type="slide" axis="0 -1 0" range="-0.05 0" armature="0.001" damping="0.01"/>
+            <geom type="box" pos="0.00345 0.02924 -0.06631" size="0.01432 0.00588 0.01739" contype="2" conaffinity="5" friction="1.5 .02 .001" condim="6" solref=".005 1"/>
+           </body>
+           <body name="right_l_gripper_1" pos="0 0.085 -0.0818">
+            <inertial pos="0.0007838429977089292 -0.01958217896131508 -0.023280704673655284" mass="0.02091263669495128" fullinertia="1.1e-05 1.3e-05 5e-06 0.0 1e-06 -3e-06"/>
+            <joint name="right_slider_l" type="slide" axis="0 -1 0" range="0 0.05" armature="0.001" damping="0.01"/>
+            <geom type="box" pos="0.00345 -0.02924 -0.06631" size="0.01432 0.00588 0.01739" contype="2" conaffinity="5" friction="1.5 .02 .001" condim="6" solref=".005 1"/>
+           </body>
+           <body name="right_tcp" pos="0 0 -0.16">
+            <site name="right_tcp"/>
+           </body>
+          </body>
+         </body>
+        </body>
+       </body>
+      </body>
+     </body>
+    </body>
+   </body>
+  </body>
+ </worldbody>
+ <equality>
+  <joint joint1="left_slider_l" joint2="left_gripper" polycoef="0 0.027473 0 0 0" solref="0.004 1" solimp=".95 .99 .001"/>
+  <joint joint1="left_slider_r" joint2="left_gripper" polycoef="0 -0.027473 0 0 0" solref="0.004 1" solimp=".95 .99 .001"/>
+  <joint joint1="right_slider_r" joint2="right_gripper" polycoef="0 -0.027473 0 0 0" solref="0.004 1" solimp=".95 .99 .001"/>
+  <joint joint1="right_slider_l" joint2="right_gripper" polycoef="0 0.027473 0 0 0" solref="0.004 1" solimp=".95 .99 .001"/>
+ </equality>
+ <actuator>
+  <motor name="left_hip_pitch_joint" joint="left_hip_pitch_joint" ctrlrange="-17 17"/>
+  <motor name="right_hip_pitch_joint" joint="right_hip_pitch_joint" ctrlrange="-17 17"/>
+  <motor name="left_hip_roll_joint" joint="left_hip_roll_joint" ctrlrange="-17 17"/>
+  <motor name="right_hip_roll_joint" joint="right_hip_roll_joint" ctrlrange="-17 17"/>
+  <motor name="left_hip_yaw_joint" joint="left_hip_yaw_joint" ctrlrange="-5.5 5.5"/>
+  <motor name="right_hip_yaw_joint" joint="right_hip_yaw_joint" ctrlrange="-5.5 5.5"/>
+  <motor name="left_knee_joint" joint="left_knee_joint" ctrlrange="-14 14"/>
+  <motor name="right_knee_joint" joint="right_knee_joint" ctrlrange="-14 14"/>
+  <motor name="left_wrist_pitch_joint" joint="left_wrist_pitch_joint" ctrlrange="-14 14"/>
+  <motor name="right_wrist_pitch_joint" joint="right_wrist_pitch_joint" ctrlrange="-14 14"/>
+  <motor name="left_wrist_roll" joint="left_wrist_roll" ctrlrange="-5.5 5.5"/>
+  <motor name="right_wrist_roll" joint="right_wrist_roll" ctrlrange="-5.5 5.5"/>
+  <motor name="left_wrist_yaw" joint="left_wrist_yaw" ctrlrange="-5.5 5.5"/>
+  <motor name="right_wrist_yaw" joint="right_wrist_yaw" ctrlrange="-5.5 5.5"/>
+  <motor name="left_gripper" joint="left_gripper" ctrlrange="-1 1"/>
+  <motor name="right_gripper" joint="right_gripper" ctrlrange="-1 1"/>
+ </actuator>
+</mujoco>

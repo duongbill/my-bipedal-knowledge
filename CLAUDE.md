@@ -73,3 +73,16 @@ Quy tắc CSS rút ra từ lỗi đã gặp:
 
 - Không dùng heredoc phức tạp chứa `$` hay dấu backtick; viết script ra file bằng công cụ ghi file rồi chạy.
 - Chỉ dừng tiến trình do chính mình mở.
+
+## 8. Skill của dự án (`.claude/skills/`)
+
+Cách làm chi tiết và công cụ kiểm nằm trong skill, đi cùng repo nên máy nào cũng dùng được. Nạp skill tương ứng trước khi làm:
+
+| Skill | Khi nào | Công cụ kèm |
+|---|---|---|
+| `quy-uoc-code` | Sửa bất kỳ file `.js`, `.css`, `index.html` | |
+| `kiem-giao-dien` | Sau mỗi thay đổi giao diện, trước khi báo xong | `chup.py` (chụp route bất kỳ), `khung-mau.html` (trang mẫu cho phần cần đăng nhập) |
+| `firebase-lop-hoc` | Đụng tài khoản, lớp, tiến độ, CMS, luật Firestore | `thu-tai-khoan.py` (thử Email/Password, tự xóa; hỏi trước khi chạy) |
+| `viet-tai-lieu` | Sửa `tai-lieu/`, ảnh tài liệu, `tools/tu-dien.json` | `kiem-link.mjs` (link gãy, neo, "xem 5.5", mục lục) |
+
+Rút ra bài học mới khi làm việc (lỗi đã gặp, cách kiểm mới) thì ghi vào skill liên quan, không để trong bộ nhớ riêng của máy. Skill được commit lên kho công khai: không ghi email, mật khẩu, khóa bí mật.

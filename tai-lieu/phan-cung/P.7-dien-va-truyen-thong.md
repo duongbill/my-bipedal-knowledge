@@ -27,7 +27,20 @@ Mỗi đường mang tối đa ba động cơ. Chia nhỏ như vậy để mỗi
 ![Vị trí động cơ và ID trên chân](../hinh/dong-co-can-id.webp)
 
 > [!WARNING]
-> Hai động cơ trùng ID trên cùng một đường sẽ tranh nhau trả lời. Gán ID từng cái một, khi chỉ có một động cơ trên đường truyền.
+> Hai động cơ trùng ID trên cùng một đường sẽ tranh nhau trả lời. Gán ID từng cái một, khi chỉ có một động cơ trên đường truyền. Cách làm ở [R.2](../chay-that/R.2-can-va-id.md).
+
+## Đo trước khi cấp điện
+
+Đo khi **đã tháo pin**:
+
+- `CAN_H` và `CAN_L` của từng kênh thông mạch từ đầu tới cuối, không chạm nhau, không chạm dây nguồn.
+- Điện trở giữa `CAN_H` và `CAN_L`: khoảng 60 Ω là đủ điện trở cuối 120 Ω ở cả hai đầu dây, khoảng 120 Ω là mới có một đầu.
+- Đúng cực dương, cực âm ở cả 10 đầu cắm động cơ.
+
+Sau đó cắm pin khi chưa nối Radxa và động cơ, đo đầu ra mạch hạ áp. Đúng 12 V mới tháo pin và nối tiếp.
+
+> [!CAUTION]
+> Pin 36 V có thể gây cháy khi chập. Luôn tháo pin trước khi cắm hoặc rút đầu động cơ.
 
 ## Đường đi của một lệnh
 
@@ -42,6 +55,6 @@ Kiến trúc phần mềm tương ứng: [8.1](../08-sim2sim-mujoco/8.1-kien-tru
 ## Kiểm tra đường truyền
 
 ```bash
-ip -details link show can0     # phải thấy bitrate 1000000 và trạng thái UP
+ip -details link show can0     # phải thấy bitrate 1000000 và ERROR-ACTIVE
 candump can0                   # xem gói tin (thuộc bộ can-utils)
 ```
