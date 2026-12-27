@@ -1,0 +1,554 @@
+/* Tài liệu ba cột, lắp robot 3D. Các file css nạp theo số thứ tự, file sau ghi đè file trước. */
+/* ---------- Tài liệu: ba cột, nền trắng, một màu nhấn ---------- */
+[data-trang='tai-lieu'] #app {
+  background: var(--mat);
+}
+html:not([data-nen='toi']) [data-trang='tai-lieu'] #app,
+html:not([data-nen='toi']) [data-trang='tai-lieu'] .tu-o {
+  --nen: #f4f6f9;
+  --mat: #fff;
+  --ke: #dfe4ea;
+  --cam: #1b5a94;
+  --camn: #e8f1fa;
+  --xanhn: #f1f4f8;
+  --vang: #1b5a94;
+  --mo: #566273;
+}
+html:not([data-nen='toi']) body[data-trang='tai-lieu'] {
+  background: #fff;
+}
+.tl.lop {
+  max-width: var(--rong);
+  margin: 0 auto;
+}
+@media (min-width: 1001px) {
+  .tl .noi {
+    margin-left: 0;
+    padding: 1.6rem 2rem 3rem 2.4rem;
+  }
+  .tl .noi.tq {
+    max-width: none;
+  }
+  .tl ~ .day {
+    display: none;
+  }
+}
+.tl-than .ct {
+  margin: 0 0 1.2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  overflow-x: auto;
+}
+.tl-luu {
+  margin: 0 0 1.3rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ke);
+  border-left: 4px solid var(--mau);
+  border-radius: 6px;
+  background: var(--mat);
+  --mau: var(--xanh);
+}
+.tl-luu > b {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--mau);
+}
+.tl-luu p {
+  margin: 0 0 0.4rem;
+}
+.tl-luu p:last-child {
+  margin: 0;
+}
+.tl-luu.canh-bao {
+  --mau: #a35b00;
+}
+.tl-luu.nguy {
+  --mau: var(--do);
+}
+.tl-luu.quan-trong {
+  --mau: var(--luc);
+}
+[data-nen='toi'] .tl-luu.canh-bao {
+  --mau: #ffb547;
+}
+[data-nen='toi'] .tl-luu {
+  --mau: #8cc3ff;
+}
+.tl-phai {
+  display: none;
+}
+.hinh-doi .hinh img {
+  border-radius: 6px;
+}
+.tuongtac[data-tt='khop3d'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 0 1.6rem;
+  background: var(--mat);
+}
+.k3-san {
+  position: relative;
+  min-height: 380px;
+  background: var(--nen);
+  overflow: hidden;
+}
+.k3-san canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.k3-san .sc-tai {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 1.2rem;
+  text-align: center;
+  margin: 0;
+}
+.k3-ben {
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.k3-ben:empty {
+  display: none;
+}
+.tuongtac[data-tt='khop3d']:has(.k3-ben:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.k3-ben p {
+  margin: 0;
+}
+.k3-ben .tt-keo {
+  grid-template-columns: 1fr auto;
+  gap: 0 0.5rem;
+}
+.k3-ben .tt-keo input {
+  grid-row: 2;
+  grid-column: 1/-1;
+  width: 100%;
+}
+.k3-ben .nut {
+  align-self: flex-start;
+  margin-top: 0.3rem;
+}
+@media (max-width: 720px) {
+  .tuongtac[data-tt='khop3d'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .k3-san {
+    min-height: 300px;
+  }
+}
+@media (min-width: 1001px) {
+  .tl.lop {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+  .tl .ben {
+    order: -1;
+    grid-column: 1;
+    grid-row: 1;
+    border: 0;
+    border-right: 1px solid var(--ke);
+  }
+  .tl .noi {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (min-width: 1200px) {
+  .tl-ba.lop {
+    grid-template-columns: 290px minmax(0, 1fr) 220px;
+  }
+  .tl-ba .tl-phai {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    position: sticky;
+    top: var(--dau);
+    max-height: calc(100dvh - var(--dau));
+    overflow: auto;
+    padding: 1.8rem 1rem 5rem 0.6rem;
+    font-size: 0.88rem;
+  }
+  .tl-ba .tl-tren {
+    display: none;
+  }
+  .tl-phai ol {
+    list-style: none;
+    margin: 0.5rem 0 1rem;
+    padding: 0;
+    border-left: 1px solid var(--ke);
+  }
+  .tl-phai a {
+    display: block;
+    padding: 0.28rem 0.8rem;
+    color: var(--mo);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .tl-phai .c3 a {
+    padding-left: 1.5rem;
+  }
+  .tl-phai a:hover {
+    color: var(--chu);
+  }
+  .tl-phai a.dang-xem {
+    color: var(--cam);
+    font-weight: 600;
+    box-shadow: inset 2px 0 0 var(--cam);
+  }
+  .tl-in {
+    border: 1px solid var(--ke);
+    border-radius: 6px;
+    background: none;
+    color: var(--chu);
+    font: inherit;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+  }
+}
+@media (min-width: 1800px) {
+  .tl.lop {
+    grid-template-columns: 350px minmax(0, 1fr);
+  }
+  .tl-ba.lop {
+    grid-template-columns: 350px minmax(0, 1fr) 270px;
+  }
+}
+@media print {
+  [data-trang='tai-lieu'] :is(.top, .chan, .ben, .day, .tl-phai, .tl-tren, .tl-danh, .tl-chuyen, .tl-chep, .tuongtac) {
+    display: none !important;
+  }
+  [data-trang='tai-lieu'] .lop {
+    display: block !important;
+  }
+  [data-trang='tai-lieu'] .noi {
+    max-width: none;
+    padding: 0;
+  }
+  [data-trang='tai-lieu'] .tl-than :is(table, pre, figure, .tl-luu) {
+    break-inside: avoid;
+  }
+}
+
+/* Lắp robot trên mô hình 3D (js/lap-rap.js) */
+.lr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25rem;
+  height: calc(100dvh - var(--dau));
+}
+.lr-ben {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 0;
+  padding: 1.1rem 1.2rem;
+  border-left: 1px solid var(--ke);
+  background: var(--mat);
+}
+.lr-ben header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+}
+.lr-ben h1 {
+  font-size: 1.35rem;
+}
+.lr-dem {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--mo);
+  font-variant-numeric: tabular-nums;
+}
+.lr-tien {
+  grid-column: 1/-1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ke);
+  overflow: hidden;
+}
+.lr-tien i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--luc);
+  transition: width 0.3s;
+}
+.lr-khay {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 0.5rem;
+  padding: 3px;
+}
+.lr-khay button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.35rem 0.3rem 0.5rem;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--nen);
+  text-align: center;
+  line-height: 1.3;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.lr-khay img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 7rem;
+  pointer-events: none;
+}
+.lr-khay span {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.lr-khay small {
+  margin-top: auto;
+  font-size: 0.82rem;
+}
+.lr-khay [aria-pressed='true'] {
+  border-color: var(--cam);
+  box-shadow: 0 0 0 2px var(--cam);
+}
+.lr-khay .chua img {
+  opacity: 0.45;
+}
+.lr-khay .chua span {
+  color: var(--mo);
+}
+.lr-khay :disabled {
+  cursor: default;
+  background: none;
+  border-style: dashed;
+  color: var(--mo);
+}
+.lr-khay :disabled img {
+  opacity: 0.25;
+}
+@media (hover: hover) {
+  .lr-khay button:not(:disabled):hover {
+    border-color: var(--mo);
+  }
+}
+.lr-tin {
+  flex: none;
+  min-height: 9.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ke);
+  line-height: 1.5;
+  font-size: 1rem;
+}
+.lr-tin p {
+  margin: 0.2rem 0 0;
+}
+.lr-tin .lr-sl {
+  font-size: 0.92rem;
+  color: var(--mo);
+}
+.lr-tin .nut {
+  margin-top: 0.5rem;
+  min-height: 44px;
+}
+.lr-nut {
+  display: flex;
+  gap: 0.5rem;
+}
+.lr-nut .nut:disabled:hover {
+  background: none;
+}
+.lr-nut .nut {
+  flex: 1 1 auto;
+  padding: 0.45rem 0.5rem;
+  white-space: nowrap;
+}
+.lr-dock {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: calc(100% - 1.4rem);
+  padding: 0.3rem 0.3rem 0.3rem 1rem;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--mat);
+  box-shadow: 0 2px 10px rgba(18, 36, 58, 0.1);
+  white-space: nowrap;
+}
+.lr-dock label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.lr-dock input {
+  width: 13rem;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--cam);
+}
+.lr-dock button {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lr-dock [aria-pressed='true'] {
+  background: var(--dam);
+  color: #fff;
+}
+[data-nen='toi'] .lr-dock [aria-pressed='true'] {
+  background: var(--vang);
+  color: #12243a;
+}
+.lr-keo,
+.lr-keo * {
+  cursor: grabbing !important;
+}
+@media (max-width: 1100px) {
+  .lr {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+  .lr-ben {
+    padding: 0.8rem;
+  }
+  .lr-khay {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lr-dock input {
+    width: 8rem;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .lr {
+    display: flex;
+    flex-direction: column;
+  }
+  .lr-san {
+    flex: 1;
+  }
+  .lr-ben {
+    flex: none;
+    border: 0;
+    border-top: 1px solid var(--ke);
+    gap: 0.55rem;
+    padding: 0.7rem 0.8rem max(0.7rem, env(safe-area-inset-bottom));
+  }
+  .lr-khay {
+    flex: none;
+    display: flex;
+    overflow: auto hidden;
+    margin: 0 -0.8rem;
+    padding: 3px 0.8rem;
+  }
+  .lr-khay button {
+    flex: none;
+    width: 6.9rem;
+    touch-action: pan-x;
+  }
+  .lr-khay img {
+    max-width: 5rem;
+  }
+  .lr-tin {
+    min-height: 7.6rem;
+    padding-top: 0.5rem;
+  }
+  .lr-tin .lr-sl {
+    font-size: 0.88rem;
+  }
+  .lr-dock {
+    left: 0.7rem;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    max-width: none;
+    transform: none;
+    gap: 0.3rem;
+    padding-left: 0.8rem;
+  }
+  .lr-dock label {
+    flex: 1;
+    min-width: 0;
+  }
+  .lr-dock input {
+    flex: 1;
+    width: 0;
+  }
+  .lr-dock button {
+    padding: 0 0.7rem;
+  }
+}
+@media (max-width: 900px) and (orientation: landscape) {
+  .lr-ben {
+    gap: 0.45rem;
+    padding: 0.5rem 0.7rem;
+    overflow-y: auto;
+  }
+  .lr-khay {
+    flex: none;
+    display: flex;
+    overflow: auto hidden;
+  }
+  .lr-khay button {
+    flex: none;
+    width: 6.4rem;
+    touch-action: pan-x;
+  }
+  .lr-khay img {
+    max-width: 4rem;
+  }
+  .lr-tin {
+    min-height: 0;
+  }
+  .lr-dock {
+    bottom: 0.5rem;
+  }
+  .lr-nut {
+    order: 1;
+  }
+  .lr-tin {
+    order: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lr-tien i {
+    transition: none;
+  }
+}

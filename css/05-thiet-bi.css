@@ -1,0 +1,438 @@
+/* Chỉnh theo cỡ màn hình cho các file phía trên. Các file css nạp theo số thứ tự, file sau ghi đè file trước. */
+/* máy tính bảng dọc và điện thoại dọc: mô hình nằm dưới tiêu đề, nút đẩy ngay dưới mô hình */
+@media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 1rem;
+    min-height: 0;
+    padding-top: 2rem;
+    padding-bottom: 1.6rem;
+    background: radial-gradient(circle at 50% 45%, var(--san1), var(--san2) 74%);
+  }
+  .hero .san {
+    position: relative;
+    height: min(42vh, 460px);
+    margin: 0 -1.4rem;
+    background: none;
+    order: 1;
+  }
+  .thu-tay {
+    grid-column: 1;
+    order: 2;
+  }
+  .trang-da {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .trang-da > nav {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .gt,
+  .bia-da {
+    gap: 1.8rem;
+  }
+}
+@media (max-width: 720px) {
+  .hero h1 {
+    font-size: 2.05rem;
+    margin-bottom: 0.7rem;
+  }
+  .loi p {
+    font-size: 1.02rem;
+  }
+  .loi .hang {
+    margin-top: 1.2rem;
+  }
+  .hero .loi .nut {
+    flex: 1 1 auto;
+    padding: 0.4rem 0.9rem;
+  }
+  .hero .san {
+    height: min(36vh, 320px);
+  }
+  .khoi,
+  .khoi + .tacgia,
+  .tacgia + .khoi {
+    margin-top: 3rem;
+  }
+  .gt,
+  .bia-da,
+  .bac3,
+  .kho > div,
+  .doi-anh {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bia-da {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  .chan > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .chan section {
+    grid-column: 1/-1;
+  }
+  .ct3 .tacgia {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    margin: 0;
+  }
+  .ct3 .tacgia > div {
+    grid-column: auto;
+    order: 0;
+    padding: 1.2rem 0;
+  }
+  .ct3 .tacgia img {
+    height: auto;
+  }
+  .bando {
+    aspect-ratio: auto;
+    height: 860px;
+  }
+  .tram {
+    width: 108px;
+  }
+  .tram b {
+    max-width: 10rem;
+  }
+  .bot {
+    height: 84px;
+  }
+  .xuong {
+    flex-direction: column;
+  }
+  .xuong .san {
+    flex: none;
+    height: 260px;
+  }
+  .xuong > div:last-child {
+    align-self: stretch;
+  }
+}
+
+/* ---------- theo thiết bị ---------- */
+.day {
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+  padding-left: max(1.4rem, env(safe-area-inset-left));
+  padding-right: max(1.4rem, env(safe-area-inset-right));
+}
+/* màn hình cảm ứng: nút và thanh trượt to hơn cho dễ chạm */
+@media (pointer: coarse) {
+  .keo input,
+  .thu-tay input {
+    height: 44px;
+  }
+  .nut.nhonho,
+  .loc button {
+    min-height: 44px;
+  }
+  .loc button {
+    padding: 0.25rem 0.8rem;
+  }
+  .so nav a,
+  .phan a,
+  .phan span {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+  .sau summary {
+    min-height: 48px;
+  }
+  .lq a,
+  .duong a,
+  .ve {
+    display: inline-block;
+    padding: 0.45rem 0;
+  }
+}
+/* điện thoại hẹp (≤400px, vd 360px): chỉ giữ logo hình để đủ chỗ cho Vào lớp, nền, Vào học, menu; chữ vẫn còn cho trình đọc màn hình */
+@media (max-width: 400px) {
+  .top > .ten {
+    font-size: 0;
+    gap: 0;
+  }
+}
+/* điện thoại dọc */
+@media (max-width: 560px) {
+  :root {
+    --dau: 58px;
+  }
+  .top {
+    gap: 0.2rem;
+    padding: 0 0.7rem 0 1.1rem;
+  }
+  .ten {
+    font-size: 1.08rem;
+    gap: 0.45rem;
+  }
+  #hoc {
+    padding: 0.3rem 0.8rem;
+    min-height: 40px;
+    font-size: 0.92rem;
+  }
+  .noi,
+  .hep,
+  .khoa2 {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+}
+/* điện thoại dọc đủ cao: giữ mô hình trên màn hình trong lúc kéo thanh trượt và làm nhiệm vụ */
+@media (max-width: 720px) and (min-height: 700px) {
+  .thinghiem .san {
+    position: sticky;
+    top: calc(var(--dau) + 6px);
+    z-index: 4;
+    height: 270px;
+  }
+}
+@media (max-width: 720px) and (min-height: 540px) and (max-height: 699px) {
+  .thinghiem .san {
+    position: sticky;
+    top: calc(var(--dau) + 6px);
+    z-index: 4;
+    height: 210px;
+  }
+}
+/* máy tính bảng dọc: xếp hai cột rộng rãi hơn */
+@media (min-width: 721px) and (max-width: 1000px) {
+  .noi {
+    max-width: none;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .so {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+  .so article {
+    padding: 1.8rem 1.8rem 4rem;
+  }
+}
+/* điện thoại xoay ngang */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --dau: 46px;
+  }
+  .ten,
+  #nen,
+  #mo-menu {
+    min-height: 0;
+    height: var(--dau);
+  }
+  #hoc {
+    min-height: 38px;
+    padding: 0.2rem 0.9rem;
+  }
+  .so-lieu {
+    grid-template-columns: repeat(4, auto);
+  }
+
+  .thinghiem {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .thinghiem .san {
+    height: calc(100dvh - var(--dau) - 78px);
+    position: sticky;
+    top: calc(var(--dau) + 6px);
+    z-index: 4;
+  }
+  .thinghiem > div:nth-child(n + 3) {
+    position: relative;
+    z-index: 5;
+    background: var(--nen);
+  }
+  .keo input,
+  .thu-tay input {
+    height: 36px;
+  }
+  .bang {
+    gap: 0.4rem;
+  }
+  .say {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+  }
+  .day {
+    flex-wrap: nowrap;
+    padding-top: 0.3rem;
+    padding-bottom: max(0.3rem, env(safe-area-inset-bottom));
+  }
+  .day .nut {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0.3rem 0.9rem;
+  }
+  .nhac {
+    order: 0;
+    flex: 1;
+    text-align: right;
+    font-size: 0.82rem;
+  }
+  .bia img {
+    max-height: 46vh;
+  }
+  .day .moben {
+    margin-right: auto;
+  }
+  .noi {
+    padding-top: 0.8rem;
+  }
+  .noi .duong {
+    margin-bottom: 0.1rem;
+  }
+  .noi h1 {
+    font-size: 1.35rem;
+  }
+  .noi .phu1 {
+    margin: 0.1rem 0 0.5rem;
+    font-size: 0.9rem;
+  }
+  .tien {
+    margin-bottom: 0.8rem;
+  }
+}
+/* điện thoại xoay ngang: sân thử hai cột, bản đồ vừa chiều ngang */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr) 13.4rem;
+    min-height: calc(100dvh - var(--dau));
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+  .hero h1 {
+    font-size: 1.45rem;
+    margin-bottom: 0.4rem;
+  }
+  .hero .san {
+    height: auto;
+  }
+  .hero .loi p {
+    font-size: 0.88rem;
+  }
+  .loi .hang {
+    margin-top: 0.7rem;
+    gap: 0.4rem;
+  }
+  .hero .loi .nut {
+    min-height: 40px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.88rem;
+  }
+  .cu-day {
+    gap: 0.3rem;
+  }
+  .cu-day .nut {
+    font-size: 0.74rem;
+    min-height: 40px;
+    padding: 0.2rem 0;
+  }
+  .thu-tay {
+    gap: 0.25rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.88rem;
+  }
+  .thu-tay h2 {
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .thu-tay > p,
+  .thu-tay label,
+  .binh {
+    font-size: 0.84rem;
+  }
+  .bando {
+    aspect-ratio: 1200/690;
+    height: auto;
+  }
+  .tram {
+    width: 15.5%;
+  }
+  .tram b {
+    font-size: 0.74rem;
+    max-width: 8.4rem;
+    padding: 0.2rem 0.45rem;
+  }
+  .tram > span {
+    border-width: 4px;
+  }
+  .bot {
+    height: 17%;
+  }
+  .xuong {
+    flex-direction: row;
+  }
+  .xuong .san {
+    height: auto;
+    min-height: 230px;
+    flex: 1;
+  }
+  .xuong > div:last-child {
+    align-self: center;
+  }
+}
+/* màn hình lớn, máy chiếu, tivi */
+@media (min-width: 1800px) {
+  :root {
+    --rong: 1500px;
+    --dau: 66px;
+  }
+  html {
+    font-size: 112.5%;
+  }
+  body {
+    font-size: 19px;
+  }
+  .noi {
+    max-width: 1000px;
+  }
+  .lop {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+  .thinghiem .san {
+    height: 480px;
+  }
+  .so {
+    grid-template-columns: 400px minmax(0, 1fr);
+  }
+  .so article {
+    max-width: 920px;
+  }
+  .hep {
+    max-width: 1050px;
+  }
+}
+@media (min-width: 2400px) {
+  :root {
+    --rong: 1840px;
+    --dau: 76px;
+  }
+  html {
+    font-size: 137.5%;
+  }
+  body {
+    font-size: 23px;
+  }
+  .noi {
+    max-width: 1280px;
+  }
+  .lop {
+    grid-template-columns: minmax(0, 1fr) 500px;
+  }
+  .thinghiem .san {
+    height: 620px;
+  }
+  .so {
+    grid-template-columns: 500px minmax(0, 1fr);
+  }
+  .so article {
+    max-width: 1180px;
+  }
+  .hep {
+    max-width: 1300px;
+  }
+  .say,
+  .tag3 {
+    font-size: 1rem;
+  }
+}

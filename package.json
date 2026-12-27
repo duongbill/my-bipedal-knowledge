@@ -1,9 +1,12 @@
 {
   "name": "my-bipedal-knowledge",
   "version": "1.0.0",
-  "description": "Web học liệu My Bipedal",
+  "description": "Web học liệu MyBiRobot",
   "scripts": {
-    "build": "node tools/build-tai-lieu.mjs"
+    "start": "python -m http.server 8123",
+    "build": "node tools/build-tai-lieu.mjs",
+    "dinh-dang": "npx --yes prettier@3 --write \"js/**/*.js\" \"css/*.css\" \"tools/*.mjs\"",
+    "kiem-tra": "node tools/kiem-mo-phong.mjs && node tools/kiem-hai-tay.mjs"
   },
   "repository": {
     "type": "git",

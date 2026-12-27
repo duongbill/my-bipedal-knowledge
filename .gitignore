@@ -7,3 +7,9 @@ firestore.rules
 
 # Bộ nhớ đệm khi deploy Firebase Hosting
 .firebase/
+
+# Python tự sinh
+__pycache__/
+
+# Nhật ký của Firebase
+*-debug.log

@@ -1,0 +1,1664 @@
+/* Nút tài khoản, khối lệnh kéo thả, vào lớp, lớp học. Các file css nạp theo số thứ tự, file sau ghi đè file trước. */
+/* ---------- Tài khoản ---------- */
+.tk {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ke);
+  border-radius: 99px;
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tk:hover {
+  border-color: var(--cam);
+}
+.tk:has(img),
+.tk:has(b) {
+  padding: 0;
+  width: 44px;
+  border-color: transparent;
+  background: none;
+}
+.tk img,
+.tk > b {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.tk > b {
+  display: grid;
+  place-items: center;
+  background: var(--camn);
+  color: var(--cam);
+}
+.tk-dau {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--mat);
+  background: var(--mo);
+}
+.tk-dau.tk-xong {
+  background: var(--luc);
+}
+.tk-dau.tk-dong {
+  background: var(--vang);
+}
+.tk-dau.tk-loi {
+  background: var(--do);
+}
+.tk-bang {
+  position: fixed;
+  z-index: 60;
+  box-sizing: border-box;
+  overflow-y: auto;
+  width: min(340px, calc(100vw - 16px));
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--mat);
+  box-shadow: 0 12px 32px rgba(18, 36, 58, 0.16);
+}
+.tk-bang p {
+  margin: 0 0 0.7rem;
+}
+.tk-ten b {
+  display: block;
+}
+.tk-ten small {
+  color: var(--mo);
+  overflow-wrap: anywhere;
+}
+.tk-so {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  background: var(--nen);
+  font-size: 0.92rem;
+}
+.tk-tt {
+  font-size: 0.88rem;
+  color: var(--mo);
+}
+.tk-tt.tk-xong {
+  color: var(--luc);
+}
+.tk-tt.tk-loi {
+  color: var(--do);
+}
+.tk-nho {
+  margin: 0.5rem 0 0 !important;
+  font-size: 0.8rem;
+  color: var(--mo);
+}
+@media (max-width: 1240px) {
+  .tk {
+    order: 1;
+    margin-left: auto;
+  }
+  #hoc {
+    margin-left: 0;
+  }
+}
+@media (max-width: 420px) {
+  .tk:not(:has(img)):not(:has(b)) {
+    padding: 0 0.6rem;
+    font-size: 0.85rem;
+  }
+}
+.tk-ic {
+  width: 20px;
+  height: 20px;
+  margin-right: 0.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+@media (max-width: 560px) {
+  .tk .tk-chu {
+    display: none;
+  }
+  .tk .tk-ic {
+    margin: 0;
+  }
+  .tk:not(:has(img)):not(:has(> b)) {
+    width: 44px;
+    padding: 0;
+  }
+  #hoc {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+}
+
+/* khối lệnh kéo thả (js/khoi.js): màu theo nhóm như Scratch, xanh = chuyển động, cam = điều khiển, vàng = sự kiện */
+.kb {
+  --m: #2f5bd8;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: max-content;
+  min-height: 44px;
+  margin-bottom: 2px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 7px;
+  background: var(--m);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+.kb::after,
+.kb-dau::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  bottom: -7px;
+  width: 24px;
+  height: 7px;
+  background: var(--m);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+.kb svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kb.kH {
+  --m: #fcc038;
+  color: #1c1205;
+  cursor: default;
+  border-radius: 20px 20px 7px 7px;
+  touch-action: auto;
+}
+.kb svg.kb-co,
+.kb-chay svg.kb-co {
+  width: 24px;
+  height: 24px;
+  fill: #1f9d57;
+  stroke: #0f6b39;
+  stroke-width: 1.8;
+}
+.kb.kL {
+  --m: #d9620b;
+  display: block;
+  padding: 0;
+  border-radius: 7px;
+  background: linear-gradient(var(--m), var(--m)) 0 0/14px 100% no-repeat;
+}
+.kb-dau {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 7px 7px 7px 0;
+  background: var(--m);
+}
+.kb-dau::after {
+  left: 32px;
+}
+.kb.kL > .kb-ds {
+  min-height: 26px;
+  margin: 2px 0 0 14px;
+  padding-bottom: 1px;
+}
+.kb-cuoi {
+  min-width: 9rem;
+  height: 20px;
+  border-radius: 0 7px 7px 7px;
+  background: var(--m);
+}
+.kb-so {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 34px;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 17px;
+  background: #fff;
+  color: #1c1205;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.kb:focus-visible {
+  outline: 3px solid var(--chu);
+  outline-offset: 2px;
+}
+.kb.chon1 {
+  outline: 3px solid var(--chu);
+  outline-offset: 1px;
+  z-index: 3;
+}
+.kb.dang {
+  box-shadow: 0 0 0 4px #ffd34d;
+  z-index: 3;
+}
+.kb.loi {
+  outline: 4px solid #d92d20;
+  outline-offset: 1px;
+  z-index: 3;
+}
+.kb-keo {
+  position: fixed;
+  z-index: 60;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px rgba(10, 24, 70, 0.4));
+}
+.kb-vach {
+  width: 9rem;
+  height: 40px;
+  margin-bottom: 2px;
+  border-radius: 7px;
+  background: var(--mo);
+  opacity: 0.35;
+}
+.choi-lt .choi-ban {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto/auto minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: stretch;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) 1rem;
+  min-height: 0;
+}
+.kb-kho {
+  position: relative;
+  grid-row: 1/3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.8rem;
+  border-radius: 16px;
+  background: var(--xanhn);
+}
+.kb-kho .kb {
+  min-width: 9rem;
+}
+.kb-kho .kL .kb-ds {
+  min-height: 14px;
+}
+.kb-kho.khoa .kb {
+  opacity: 0.45;
+  cursor: default;
+}
+.kb-kho.moi .kb {
+  animation: kbmoi 1.3s ease-in-out 3;
+}
+@keyframes kbmoi {
+  50% {
+    transform: translateX(16px);
+  }
+}
+.kb-bo {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 0.6rem;
+  border: 3px dashed var(--do);
+  border-radius: 16px;
+  background: var(--don);
+  color: var(--do);
+  font-weight: 700;
+  text-align: center;
+}
+.kb-kho.bo .kb-bo {
+  display: grid;
+  z-index: 5;
+}
+.kb-viec {
+  position: relative;
+  overflow: auto;
+  padding: 0.8rem 0.9rem 2.4rem;
+  border: 2px solid var(--ke);
+  border-radius: 16px;
+  background: radial-gradient(var(--ke) 1.4px, transparent 1.6px) 0 0/20px 20px var(--nen);
+}
+.kb-goc {
+  min-height: 44px;
+}
+.kb-trong {
+  position: absolute;
+  left: 0.9rem;
+  top: 4rem;
+  padding: 0.6rem 1rem;
+  border: 2px dashed var(--mo);
+  border-radius: 8px;
+  color: var(--mo);
+  pointer-events: none;
+}
+.dang-keo .kb-trong {
+  visibility: hidden;
+}
+.kb-dem {
+  margin-top: 0.9rem;
+  color: var(--mo);
+  font-weight: 600;
+}
+.kb-nut {
+  display: flex;
+  gap: 0.6rem;
+}
+.choi-ban .kb-nut .nut {
+  min-height: 58px;
+  padding: 0.4rem 1rem;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+.choi-ban .kb-chay {
+  flex: 1;
+  background: #157347;
+  color: #fff;
+}
+.choi-ban .kb-chay.dang {
+  background: #b42318;
+}
+.choi-ban .kb-chay:disabled {
+  opacity: 0.4;
+}
+.kb-chay svg.kb-co {
+  fill: #fff;
+  stroke: #fff;
+}
+.kb-tinh {
+  align-self: start;
+  pointer-events: none;
+}
+.kb-tinh .kb {
+  min-height: 38px;
+  font-size: 1rem;
+}
+.choi-the {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem 1.6rem;
+}
+.choi-tu {
+  max-width: 30rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 18px;
+  background: var(--xanhn);
+}
+.choi-tu small {
+  font-size: 0.95rem;
+}
+.choi-tu b {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+.choi-tu p {
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+.choi-lt .choi-ban:is(.choi-xong, .choi-hoi) {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: auto;
+  gap: 1rem;
+  padding: 1.4rem;
+}
+.choi-lt .choi-ban > * {
+  flex: none;
+}
+.choi-lt .choi-the {
+  flex-direction: column;
+  align-items: stretch;
+}
+.choi-lt .choi-xong .choi-hang > .nut {
+  flex: 1;
+}
+.choi-hoi h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.45rem;
+}
+.choi-dap {
+  display: grid;
+  gap: 0.7rem;
+}
+.choi-hoi .choi-dap .nut {
+  min-height: 60px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 1.12rem;
+  font-weight: 600;
+  border-radius: 16px;
+}
+.choi-hoi .choi-dap .nut:disabled {
+  opacity: 1;
+  color: var(--chu);
+}
+.choi-dap .nut.dung {
+  border-color: var(--luc);
+  background: var(--lucn);
+}
+.choi-dap .nut.sai {
+  border-color: var(--do);
+  background: var(--don);
+}
+.choi-kq {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.choi-kq:empty {
+  display: none;
+}
+.choi-kq.dung {
+  color: var(--luc);
+}
+.choi-kq.sai {
+  color: var(--do);
+}
+.choi-ket {
+  text-align: center;
+}
+.choi-ket h2 {
+  margin-top: 0.8rem;
+}
+.choi-ket p {
+  margin: 0.4rem 0 0;
+  font-size: 1.1rem;
+}
+.choi-hh {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #fcc038;
+  color: #12243a;
+  box-shadow:
+    0 0 0 7px var(--mat),
+    0 0 0 11px #f7a41f;
+}
+.choi-hh b {
+  font-size: 2rem;
+}
+.choi-hh.chua {
+  background: var(--ke);
+  box-shadow: none;
+  color: var(--chu);
+}
+.choi-ket .choi-mat {
+  justify-content: center;
+}
+@media (min-width: 901px), (orientation: landscape) {
+  .choi-lt {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(24rem, 31rem);
+  }
+  .choi-lt > header {
+    grid-column: 1/-1;
+  }
+  .choi-lt .choi-ban {
+    border-left: 1px solid var(--ke);
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .choi-lt {
+    grid-template: auto minmax(0, 40fr) minmax(0, 60fr) / minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .choi > header nav {
+    gap: 0.2rem;
+    justify-content: space-between;
+  }
+  .choi > header nav > * {
+    flex: 0 1 32px;
+    width: auto;
+    height: 30px;
+    border-radius: 15px;
+  }
+  .choi-lt .choi-ban {
+    gap: 0.55rem;
+    padding: 0.6rem 0.6rem max(0.6rem, env(safe-area-inset-bottom));
+  }
+  .kb {
+    font-size: 0.95rem;
+    min-height: 40px;
+    gap: 0.3rem;
+    padding: 0.25rem 0.6rem;
+  }
+  .kb-dau {
+    min-height: 40px;
+    padding: 0.25rem 0.6rem;
+    gap: 0.3rem;
+  }
+  .kb svg {
+    width: 20px;
+    height: 20px;
+  }
+  .kb-kho {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .kb-kho .kb {
+    min-width: 7.6rem;
+  }
+  .kb-so {
+    min-width: 32px;
+    height: 32px;
+  }
+  .kb-cuoi {
+    min-width: 7.6rem;
+    height: 16px;
+  }
+  .kb-viec {
+    padding: 0.6rem 0.5rem 1.6rem;
+  }
+  .kb-trong {
+    left: 0.5rem;
+    top: 3.6rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.92rem;
+  }
+  .choi-ban .kb-nut .nut {
+    min-height: 48px;
+    padding: 0.3rem 0.6rem;
+    font-size: 1rem;
+  }
+  .choi-ban .kb-xoa {
+    font-size: 0.92rem;
+  }
+  .choi-tu {
+    padding: 0.6rem 0.9rem;
+  }
+  .choi-tu b {
+    font-size: 1.2rem;
+  }
+  .choi-tu p {
+    font-size: 1rem;
+  }
+  .choi-lt .choi-ban:is(.choi-xong, .choi-hoi) {
+    padding: 0.9rem;
+    gap: 0.7rem;
+  }
+  .choi-hoi h2 {
+    font-size: 1.2rem;
+  }
+  .choi-hoi .choi-dap .nut {
+    min-height: 50px;
+    font-size: 1rem;
+  }
+  .choi-dap {
+    gap: 0.5rem;
+  }
+  .choi-hh {
+    width: 80px;
+    height: 80px;
+  }
+  .choi-hh b {
+    font-size: 1.5rem;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .choi-lt {
+    grid-template: 46px minmax(0, 1fr) / minmax(0, 1fr) 24rem;
+  }
+  .choi-lt .choi-ban {
+    gap: 0.5rem;
+    padding: 0.5rem max(0.5rem, env(safe-area-inset-right)) 0.5rem 0.5rem;
+  }
+  .kb {
+    font-size: 0.95rem;
+    min-height: 38px;
+    padding: 0.2rem 0.6rem;
+  }
+  .kb-dau {
+    min-height: 38px;
+    padding: 0.2rem 0.6rem;
+  }
+  .kb svg {
+    width: 20px;
+    height: 20px;
+  }
+  .kb-kho {
+    gap: 0.45rem;
+    padding: 0.5rem;
+  }
+  .kb-kho .kb {
+    min-width: 7.8rem;
+  }
+  .kb-so {
+    min-width: 32px;
+    height: 30px;
+  }
+  .kb-viec {
+    padding: 0.5rem 0.6rem 1.4rem;
+  }
+  .kb-trong {
+    top: 3.4rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.92rem;
+  }
+  .choi-ban .kb-nut .nut {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .choi-lt .choi-ban:is(.choi-xong, .choi-hoi) {
+    padding: 0.7rem;
+    gap: 0.6rem;
+  }
+  .choi-hoi h2 {
+    font-size: 1.15rem;
+  }
+  .choi-hoi .choi-dap .nut {
+    min-height: 44px;
+    font-size: 0.98rem;
+  }
+  .choi-dap {
+    gap: 0.4rem;
+  }
+  .choi-tu b {
+    font-size: 1.15rem;
+  }
+  .choi-tu p {
+    font-size: 0.98rem;
+  }
+  .choi-hh {
+    width: 70px;
+    height: 70px;
+  }
+  .choi-hh b {
+    font-size: 1.3rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb-kho.moi .kb {
+    animation: none;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .choi-ban .kb-nut .nut {
+    padding: 0.2rem 0.7rem;
+    font-size: 0.95rem;
+  }
+  .kb-nut {
+    gap: 0.4rem;
+    min-width: 0;
+  }
+}
+@media (max-width: 380px) {
+  .kb-nut {
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .choi-ban .kb-nut .nut {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.92rem;
+  }
+  .kb-chay svg.kb-co {
+    display: none;
+  }
+}
+/* ---------- Vào lớp ---------- */
+.tk-rong {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+.tk-vt {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 99px;
+  background: var(--lucn);
+  color: var(--luc);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.tk-lop {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+}
+.tk-lop span {
+  font-size: 0.78rem;
+  color: var(--mo);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tk-lop small {
+  color: var(--mo);
+}
+.tk-xoa {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.85rem;
+  color: var(--mo);
+}
+.vl {
+  max-width: 520px;
+  margin: 2rem auto;
+}
+.vl-the {
+  padding: 1.8rem 1.6rem;
+  border: 1px solid var(--ke);
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--camn), var(--mat) 60%);
+}
+.vl-xong {
+  background: linear-gradient(160deg, var(--lucn), var(--mat) 60%);
+}
+.vl-nhan {
+  margin: 0 0 0.3rem;
+  color: var(--cam);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.vl-xong .vl-nhan {
+  color: var(--luc);
+}
+.vl h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+}
+.vl-truong {
+  margin: -0.3rem 0 1rem;
+  color: var(--mo);
+  font-weight: 600;
+}
+.vl-mo {
+  color: var(--mo);
+  margin: 0 0 1.2rem;
+}
+.vl-form {
+  display: grid;
+  gap: 0.8rem;
+}
+.vl-form > *,
+.vl-form label {
+  min-width: 0;
+}
+.vl-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+.vl-form input:not([type='checkbox']) {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.vl-form input:not([type='checkbox']) {
+  min-height: 48px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--mo);
+  border-radius: 10px;
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+  font-size: 1.05rem;
+}
+.vl-form input:focus {
+  outline: 2px solid var(--cam);
+  outline-offset: 1px;
+}
+.vl-ma {
+  font-size: clamp(1.5rem, 7vw, 1.9rem) !important;
+  letter-spacing: 0.2em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.vl-chon {
+  display: flex !important;
+  grid-template-columns: none;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-weight: 400 !important;
+  font-size: 0.92rem;
+  color: var(--mo);
+}
+.vl-vao {
+  min-height: 50px;
+  font-size: 1.05rem;
+}
+.vl-loi {
+  margin: 0;
+  color: var(--do);
+  font-weight: 600;
+  min-height: 1.2em;
+}
+.vl-hoac {
+  text-align: center;
+  color: var(--mo);
+  margin: 1rem 0 0.6rem;
+  font-size: 0.9rem;
+}
+.vl-doi {
+  margin-top: 1.4rem;
+}
+.vl-doi summary {
+  cursor: pointer;
+  color: var(--mo);
+}
+.vl-doi form {
+  margin-top: 0.7rem;
+}
+/* ---------- Lớp học (giáo viên) ---------- */
+.gv-lop {
+  margin: 1rem 0 2.4rem;
+}
+.lh {
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--ke);
+  border-radius: 14px;
+  background: var(--mat);
+}
+.lh-moi {
+  background: linear-gradient(160deg, var(--camn), var(--mat) 65%);
+}
+.lh h2 {
+  margin: 0 0 0.5rem;
+}
+.lh-dau {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.lh-dau h2 {
+  margin: 0;
+}
+.lh-tao {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 0.8rem;
+  align-items: end;
+  margin-bottom: 1.2rem;
+}
+.lh-tao label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.lh-tao input,
+.lh-tao select {
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+}
+.lh-tao .vl-loi {
+  grid-column: 1/-1;
+}
+.lh-ds {
+  display: grid;
+  gap: 0.9rem;
+}
+.lh-lop {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4rem 1.2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ke);
+  border-left: 5px solid var(--luc);
+  border-radius: 12px;
+  background: var(--mat);
+}
+.lh-lop.lh-dong {
+  border-left-color: var(--mo);
+  opacity: 0.85;
+}
+.lh-ma {
+  display: grid;
+  place-items: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 10px;
+  background: var(--nen);
+  text-align: center;
+}
+.lh-ma small {
+  font-size: 0.72rem;
+  color: var(--mo);
+}
+.lh-ma b {
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.lh-tt h3 {
+  margin: 0.1rem 0 0.1rem;
+}
+.lh-tt p {
+  margin: 0 0 0.3rem;
+  color: var(--mo);
+  font-size: 0.9rem;
+}
+.lh-nhan {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--luc);
+}
+.lh-dong .lh-nhan {
+  color: var(--mo);
+}
+.lh-nut {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.lh-xoa {
+  margin-left: auto;
+  color: var(--do) !important;
+  border-color: var(--don) !important;
+}
+.lh-ct {
+  grid-column: 1/-1;
+}
+.lh-ct:empty {
+  display: none;
+}
+.lh-dem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+}
+.lh-dem button {
+  margin-left: auto;
+}
+.lh-giau td {
+  opacity: 0.5;
+}
+.lh-qt {
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--ke);
+}
+.lh-qt h3 {
+  margin: 0 0 0.6rem;
+}
+.lh-xin {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.lh-xin li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+}
+.lh-xin span {
+  flex: 1;
+  display: grid;
+}
+.lh-xin small {
+  color: var(--mo);
+}
+.lh-chieu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(10, 20, 40, 0.88);
+  color: #fff;
+  text-align: center;
+}
+.lh-chieu > div {
+  max-width: 900px;
+}
+.lh-chieu p {
+  margin: 0.4rem 0;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  opacity: 0.85;
+}
+.lh-chieu h2 {
+  margin: 0.6rem 0;
+  font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+  color: #fff;
+}
+.lh-chieu strong {
+  display: block;
+  margin: 1rem 0;
+  font-size: clamp(4rem, 16vw, 10rem);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--vang);
+  font-variant-numeric: tabular-nums;
+}
+.lh-chieu .lh-url {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  word-break: break-all;
+}
+.lh-chieu .nut {
+  margin-top: 1.4rem;
+}
+@media (max-width: 1000px) {
+  .lh-tao {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lh-tao > .nut {
+    order: 1;
+    grid-column: 1/-1;
+  }
+  .lh-tien,
+  .lh-tao > .vl-loi {
+    order: 2;
+  }
+}
+@media (max-width: 720px) {
+  .lh-tao {
+    grid-template-columns: 1fr;
+  }
+  .lh-lop {
+    grid-template-columns: 1fr;
+  }
+  .lh-ma {
+    justify-self: start;
+  }
+  .lh {
+    padding: 1.1rem;
+  }
+}
+/* ---------- Tài khoản lớp (hs1, hs2…): js/tk-lop.js ---------- */
+.lh-tk,
+.lh-tien {
+  grid-column: 1/-1;
+}
+.lh-tien:empty {
+  display: none;
+}
+.lh-tien {
+  margin: 0;
+  font-weight: 600;
+  color: var(--chu);
+}
+.lh-tk {
+  padding: 0.7rem 0.9rem;
+  border: 1px dashed var(--ke);
+  border-radius: 10px;
+}
+.lh-tk summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 28px;
+}
+.lh-tk p {
+  margin: 0.6rem 0;
+}
+.lh-tk-o {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: 0.8rem;
+}
+.lh-tk-o label {
+  min-width: 0;
+}
+.lh-tk-o input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.vl-cach {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 0 1.1rem;
+  padding: 4px;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--nen);
+}
+.vl-cach button {
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--mo);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vl-cach button[aria-selected='true'] {
+  background: var(--mat);
+  color: var(--chu);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.vl-cach button:focus-visible {
+  outline: 2px solid var(--cam);
+  outline-offset: 1px;
+}
+.vl-ok {
+  color: var(--luc);
+}
+/* Các lựa chọn đăng nhập, nút Google, ô mật khẩu có nút Hiện */
+.tk-bang .tk-ten b {
+  font-size: 1.1rem;
+}
+.tk-lua {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 60px;
+  box-sizing: border-box;
+  margin-bottom: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--mo);
+  border-radius: 10px;
+  color: var(--chu);
+  text-decoration: none;
+}
+.tk-lua:hover {
+  border-color: var(--cam);
+  background: var(--camn);
+}
+.tk-lua .tk-ic {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  color: var(--cam);
+}
+.tk-lua b,
+.tk-lua small {
+  display: block;
+  line-height: 1.35;
+}
+.tk-lua small {
+  color: var(--mo);
+  font-size: 0.88rem;
+}
+:is(.tk-lua, .nut-gg, .vl-hien):focus-visible {
+  outline: 2px solid var(--cam);
+  outline-offset: 2px;
+}
+.tk-ke {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--mo);
+  font-size: 0.88rem;
+}
+.tk-ke::before,
+.tk-ke::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ke);
+}
+.tk-bang .tk-ke {
+  margin: 0.8rem 0;
+}
+.vl .tk-ke {
+  margin: 1.4rem 0 1rem;
+}
+.nut-gg {
+  width: 100%;
+  gap: 0.6rem;
+  text-align: center;
+  background: var(--mat) !important;
+}
+.nut-gg:not(:disabled):hover {
+  background: var(--xanhn) !important;
+}
+.gg-ic {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.nut-gg + .vl-loi {
+  margin: 0.5rem 0 0;
+}
+.vl-loi:empty {
+  display: none;
+}
+.tk-bang .nut-gg {
+  margin-bottom: 0.5rem;
+}
+.tk-bang .nut-gg + .vl-loi {
+  margin: 0 0 0.6rem;
+}
+.tk-gv {
+  margin: 0.8rem 0 0 !important;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--ke);
+  font-size: 0.92rem;
+}
+.tk-gv a {
+  display: inline-block;
+  padding: 0.35rem 0;
+}
+.vl-o {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+  min-width: 0;
+}
+.vl-mk-o {
+  position: relative;
+  display: block;
+}
+.vl-form .vl-mk-o input {
+  padding-right: 4.6rem !important;
+}
+.vl-hien {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 60px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--cam);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vl-form input[aria-invalid='true'] {
+  border-color: var(--do) !important;
+  box-shadow: 0 0 0 1px var(--do);
+}
+.vl-form input::placeholder {
+  color: var(--mo);
+  opacity: 0.7;
+  font-weight: 400;
+}
+.vl-form .nho {
+  margin: 0;
+}
+.vl-luu {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--vang);
+  border-radius: 0 8px 8px 0;
+  background: var(--nen);
+  font-size: 0.92rem;
+}
+.vl-chon input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--cam);
+}
+.vl-the > h1 {
+  margin-bottom: 0.9rem;
+}
+.vl-vai button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  font-size: 1.05rem;
+}
+.vl-vai .tk-ic {
+  margin: 0;
+  width: 24px;
+  height: 24px;
+}
+.vl-vai button {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .vl-vai button {
+    gap: 0.35rem;
+    padding: 0.4rem 0.3rem;
+    font-size: 1rem;
+  }
+  .vl-vai .tk-ic {
+    width: 20px;
+    height: 20px;
+  }
+}
+.lh-moi p {
+  overflow-wrap: anywhere;
+}
+.vl-vai button[aria-pressed='true'] {
+  background: var(--cam);
+  color: var(--trennut);
+}
+.vl-kieu {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ke);
+  border-radius: 0;
+  background: none;
+}
+.vl-kieu button {
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.vl-kieu button[aria-selected='true'] {
+  background: none;
+  box-shadow: none;
+  border-bottom-color: var(--cam);
+}
+.vl .lh-cua {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0;
+}
+.vl-gg-mo {
+  margin: 0.6rem 0 0;
+  text-align: center;
+}
+.vl-khac {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.2rem;
+  margin: 0.6rem 0.2rem 0;
+}
+.vl-khac a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.vl-cho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 180px;
+}
+.vl-cho p {
+  margin: 0;
+}
+.vl-quay {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--ke);
+  border-top-color: var(--cam);
+  border-radius: 50%;
+  animation: vl-quay 0.9s linear infinite;
+}
+@keyframes vl-quay {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-quay {
+    animation: none;
+  }
+}
+.lh-cua {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 860px;
+  margin-top: 1.2rem;
+}
+.lh-cua > * {
+  padding: 1.2rem;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--mat);
+}
+.lh-cua h3 {
+  margin: 0 0 0.8rem;
+}
+.lh-cua .lh-dn {
+  max-width: none;
+  margin: 0;
+  align-content: start;
+}
+.lh-cua form h3 {
+  margin: 0;
+}
+.lh-cua .nho {
+  margin: 0.7rem 0 0;
+}
+@media (max-width: 760px) {
+  .lh-cua {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.cms-tk {
+  margin-bottom: 1.6rem;
+}
+.cms-tk > summary {
+  cursor: pointer;
+  list-style-position: outside;
+}
+.cms-tk > summary h2 {
+  display: inline;
+  margin: 0;
+  font-size: 1.15rem;
+}
+.cms-tk > summary small {
+  font-weight: 400;
+  color: var(--mo);
+  font-size: 0.85rem;
+  margin-left: 0.4rem;
+}
+.cms-tk > p {
+  margin: 0.8rem 0;
+}
+.cms-tk-tt {
+  min-height: 1.2em;
+  font-weight: 600;
+  color: var(--chu);
+}
+.cms-tk-tao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem;
+}
+.cms-tk-tao label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  min-width: 0;
+}
+.cms-tk-tao input {
+  height: 44px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+  box-sizing: border-box;
+}
+.cms-tk-tao input[type='number'] {
+  width: 6.5rem;
+}
+.cms-tk-tao input[type='text'] {
+  width: 13rem;
+  max-width: 100%;
+}
+.cms-tk-ds .cuon {
+  border: 1px solid var(--ke);
+  border-radius: 10px;
+}
+.cms-tk-ds code {
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+.cms-tk-nut {
+  white-space: nowrap;
+}
+.cms-tk-nut .nut + .nut {
+  margin-left: 0.35rem;
+}
+.cms-ban button {
+  opacity: 0.55;
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .lh-tk-o {
+    grid-template-columns: 1fr;
+  }
+  .cms-tk-tao label {
+    flex: 1 1 9rem;
+  }
+  .cms-tk-tao input[type='number'],
+  .cms-tk-tao input[type='text'] {
+    width: 100%;
+  }
+}
+/* thẻ đăng nhập để in */
+.in-the {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: auto;
+  padding: 1rem max(1rem, calc((100vw - var(--rong, 1200px)) / 2));
+  background: var(--nen);
+  color: var(--chu);
+}
+.in-dau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1rem;
+}
+.in-dau > div {
+  flex: 1 1 18rem;
+}
+.in-dau h2 {
+  margin: 0 0 0.3rem;
+}
+.in-dau p {
+  margin: 0;
+  color: var(--mo);
+}
+.in-luoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 0.8rem;
+}
+.in-o {
+  padding: 0.8rem 1rem;
+  border: 2px dashed var(--ke);
+  border-radius: 10px;
+  background: var(--mat);
+  break-inside: avoid;
+}
+.in-o p {
+  margin: 0;
+}
+.in-web {
+  font-size: 0.78rem;
+  color: var(--mo);
+  overflow-wrap: anywhere;
+}
+.in-o dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.8rem;
+  margin: 0.5rem 0;
+}
+.in-o dl div {
+  display: contents;
+}
+.in-o dt {
+  color: var(--mo);
+  font-size: 0.9rem;
+}
+.in-o dd {
+  margin: 0;
+  font:
+    700 1.15rem ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.05em;
+}
+.in-trong {
+  display: inline-block;
+  width: 7em;
+  border-bottom: 1px solid currentColor;
+}
+.in-ten {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+@media print {
+  body:has(.in-the) > :not(.in-the) {
+    display: none !important;
+  }
+  html:has(.in-the),
+  body:has(.in-the) {
+    background: #fff !important;
+  }
+  .in-the {
+    position: static;
+    overflow: visible;
+    padding: 0;
+    background: #fff;
+    color: #000;
+  }
+  .in-dau {
+    display: none;
+  }
+  .in-luoi {
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+  }
+  .in-o {
+    border: 1.5px dashed #555;
+    background: #fff;
+    color: #000;
+    border-radius: 0;
+  }
+  .in-o * {
+    color: #000 !important;
+  }
+}

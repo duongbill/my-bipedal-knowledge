@@ -1,13 +1,13 @@
 ---
 name: viet-tai-lieu
-description: Quy trình viết và sửa tài liệu kỹ thuật trong tai-lieu/ của web My Bipedal (markdown → npm run build → js/tai-lieu-data.js), chú thích từ khó, kiểm chứng số liệu và kiểm link gãy. Dùng khi thêm, sửa hay đổi tên trang .md, ảnh tài liệu, hoặc tools/tu-dien.json.
+description: Quy trình viết và sửa tài liệu kỹ thuật trong tai-lieu/ của web My Bipedal (markdown → npm run build → js/tai-lieu/data.js), chú thích từ khó, kiểm chứng số liệu và kiểm link gãy. Dùng khi thêm, sửa hay đổi tên trang .md, ảnh tài liệu, hoặc tools/tu-dien.json.
 ---
 
 # Viết tài liệu
 
 ## Quy trình
 
-1. Sửa file `.md` trong `tai-lieu/`. **Không sửa tay `js/tai-lieu-data.js`** (file sinh ra).
+1. Sửa file `.md` trong `tai-lieu/`. **Không sửa tay `js/tai-lieu/data.js`** (file sinh ra).
 2. Trang mới:
    - Tên file `<số mục>-<ten-khong-dau>.md`, ví dụ `4.2-he-so-kp-kd.md`, `S.3-doc-cam-bien.md`. Đặt trong thư mục chương tương ứng.
    - Dòng đầu là `# <số mục> <Tên>`.
@@ -34,7 +34,7 @@ description: Quy trình viết và sửa tài liệu kỹ thuật trong tai-lieu
 
 - Nguồn chính là bảng trong `tai-lieu/phu-luc/G-thuat-ngu.md`. Bổ sung hoặc loại bớt trong `tools/tu-dien.json`:
   - `bo`: không chú thích.
-  - `st`: nối với id trong Sổ tay `js/so-tay.js`.
+  - `st`: nối với id trong Sổ tay `js/noi-dung/so-tay.js`.
   - `them`: thêm cách viết cần nhận ra.
   - `moi`: thuật ngữ ngoài G.
 - Tránh mẫu mơ hồ dễ bắt nhầm. Đã bỏ: roll, pitch, yaw, ratio, phản hồi.

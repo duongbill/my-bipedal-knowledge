@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Bổ sung cho chú thích từ khó trong tài liệu. Nguồn chính là bảng ở tai-lieu/phu-luc/G-thuat-ngu.md. bo: các dòng G không chú thích (quá thông dụng). st: nối dòng G với id trong Sổ tay (js/so-tay.js). them: thêm cách viết cần nhận diện cho dòng G. moi: thuật ngữ không có trong G.",
+  "_ghi_chu": "Bổ sung cho chú thích từ khó trong tài liệu. Nguồn chính là bảng ở tai-lieu/phu-luc/G-thuat-ngu.md. bo: các dòng G không chú thích (quá thông dụng). st: nối dòng G với id trong Sổ tay (js/noi-dung/so-tay.js). them: thêm cách viết cần nhận diện cho dòng G. moi: thuật ngữ không có trong G.",
   "bo": ["Joint", "Link", "Command", "Heading"],
   "st": {
     "PD controller": "pd", "PPO": "ppo", "Policy": "chinh-sach", "IMU": "imu",

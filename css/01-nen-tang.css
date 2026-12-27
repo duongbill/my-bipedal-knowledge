@@ -1,0 +1,467 @@
+/* Biến màu, nút, thanh đầu trang, khung 3D. Các file css nạp theo số thứ tự, file sau ghi đè file trước. */
+/* Màu lấy từ poster My Bipedal: vàng, cam, kem, xanh đậm. --vang dùng cho mảng nền, --cam cho nút bấm và điểm nhấn. Khung mô phỏng 3D giữ nền xanh (--san1, --san2), robot trắng */
+:root {
+  --nen: #fdf6e6;
+  --mat: #fffdf8;
+  --chu: #12243a;
+  --mo: #5b6170;
+  --ke: #ecdcb9;
+  --cam: #c4470d;
+  --camn: #ffe7c2;
+  --xanh: #1b4f7d;
+  --xanhn: #fff0cc;
+  --luc: #157347;
+  --lucn: #e2f4e4;
+  --do: #b42318;
+  --don: #fde6df;
+  --san1: #3f6be0;
+  --san2: #1d3a9e;
+  --trennut: #fff;
+  --vang: #fcc038;
+  --vangd: #f7a41f;
+  --dam: #12304b;
+  color-scheme: light;
+}
+[data-nen='toi'] {
+  --nen: #101a27;
+  --mat: #182535;
+  --chu: #f8f0de;
+  --mo: #b3b6bb;
+  --ke: #33445a;
+  --cam: #ffae3d;
+  --camn: #3d2f1a;
+  --xanh: #ffc75a;
+  --xanhn: #2a3546;
+  --luc: #6bd49c;
+  --lucn: #17342a;
+  --do: #ff9a8d;
+  --don: #432621;
+  --san1: #3155b8;
+  --san2: #182b6b;
+  --trennut: #1c1205;
+  --vang: #fcc038;
+  --vangd: #f7a41f;
+  --dam: #0b1521;
+  color-scheme: dark;
+}
+:root {
+  --rong: 1240px;
+  --dau: 66px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--nen);
+  color: var(--chu);
+  font:
+    400 17px/1.65 'Be Vietnam Pro',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+}
+h2 {
+  font-size: 1.3rem;
+  margin: 2.2rem 0 0.8rem;
+}
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+p {
+  margin: 0 0 0.8rem;
+}
+a {
+  color: var(--xanh);
+}
+small,
+.nho {
+  font-size: 0.88rem;
+  color: var(--mo);
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--xanh);
+  outline-offset: 2px;
+}
+.nut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--cam);
+  border-radius: 8px;
+  background: var(--cam);
+  color: var(--trennut);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.nut:hover {
+  filter: brightness(1.08);
+}
+.nut:disabled {
+  background: var(--ke);
+  border-color: var(--ke);
+  color: var(--mo);
+  cursor: not-allowed;
+  filter: none;
+}
+.nut.phu {
+  background: transparent;
+  color: var(--chu);
+  border-color: var(--mo);
+}
+.nut.phu:hover {
+  background: var(--xanhn);
+}
+.nut.phu:disabled {
+  color: var(--mo);
+  border-color: var(--ke);
+}
+.nut.nhonho {
+  min-height: 36px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.9rem;
+}
+.hang {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+[hidden] {
+  display: none !important;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: var(--dau);
+  padding: 0 max(1.4rem, env(safe-area-inset-right), calc((100vw - var(--rong)) / 2 + 1.4rem)) 0
+    max(1.4rem, env(safe-area-inset-left), calc((100vw - var(--rong)) / 2 + 1.4rem));
+  background: var(--mat);
+  border-bottom: 1px solid var(--ke);
+}
+.ten {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--chu);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ten svg {
+  flex: none;
+}
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex: 1;
+  margin-left: 1.6rem;
+}
+.top nav > a,
+.nhom > button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--chu);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.top nav > a:hover,
+.nhom > button:hover,
+.nhom.mo > button,
+#nen:hover {
+  background: var(--xanhn);
+}
+.top nav > a[data-on],
+.nhom[data-on] > button {
+  color: var(--cam);
+}
+.nhom {
+  position: relative;
+}
+.nhom svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.15s;
+}
+.nhom.mo svg {
+  transform: rotate(180deg);
+}
+.nh {
+  display: none;
+}
+.tha {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  width: 23rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ke);
+  border-radius: 14px;
+  background: var(--mat);
+  box-shadow: 0 14px 36px rgba(18, 36, 58, 0.18);
+}
+.nhom.mo .tha {
+  display: grid;
+}
+.tha a {
+  padding: 0.65rem 0.8rem;
+  border-radius: 9px;
+  color: var(--chu);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.tha a:hover {
+  background: var(--xanhn);
+}
+.tha b,
+.tha small {
+  display: block;
+}
+.tha a[data-on] b {
+  color: var(--cam);
+}
+#nen,
+#mo-menu {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+#nen svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#hoc {
+  white-space: nowrap;
+}
+#mo-menu {
+  display: none;
+}
+#mo-menu i,
+#mo-menu i::before,
+#mo-menu i::after {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+#mo-menu i {
+  position: relative;
+}
+#mo-menu i::before,
+#mo-menu i::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+}
+#mo-menu i::after {
+  top: 7px;
+}
+.top.mo #mo-menu i {
+  background: none;
+}
+.top.mo #mo-menu i::before {
+  transform: translateY(7px) rotate(45deg);
+}
+.top.mo #mo-menu i::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+body.gv .top nav::after {
+  content: 'Chế độ giáo viên';
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--vang);
+  color: #12243a;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+@media (min-width: 1241px) and (max-width: 1420px) {
+  body.gv .top nav::after {
+    display: none;
+  }
+}
+@media (max-width: 1240px) {
+  #mo-menu {
+    display: grid;
+  }
+  #hoc {
+    margin-left: auto;
+    order: 1;
+  }
+  #nen {
+    order: 2;
+  }
+  #mo-menu {
+    order: 3;
+  }
+  .top nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin: 0;
+    padding: 0.6rem 1.1rem 1.4rem;
+    max-height: calc(100dvh - var(--dau));
+    overflow: auto;
+    background: var(--mat);
+    border-bottom: 1px solid var(--ke);
+    box-shadow: 0 16px 30px rgba(18, 36, 58, 0.2);
+  }
+  .top.mo nav {
+    display: block;
+  }
+  .top nav > a {
+    padding: 0 0.6rem;
+    min-height: 50px;
+    font-size: 1.08rem;
+  }
+  .nhom > button {
+    display: none;
+  }
+  .nh {
+    display: block;
+    margin: 0.7rem 0 0.1rem;
+    padding: 0 0.6rem;
+    font-size: 0.9rem;
+    color: var(--mo);
+  }
+  .tha {
+    display: block;
+    position: static;
+    width: auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+  .tha a {
+    display: block;
+    padding: 0.55rem 0.6rem;
+  }
+  body.gv .top nav::after {
+    display: block;
+    width: max-content;
+    margin: 0.8rem 0.6rem 0;
+  }
+}
+
+/* khung 3D */
+.san {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, var(--san1), var(--san2));
+  border-radius: 12px;
+}
+.san canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.san canvas:active {
+  cursor: grabbing;
+}
+.say {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  font-size: 0.9rem;
+  background: rgba(12, 24, 74, 0.62);
+  pointer-events: none;
+}
+.say:empty {
+  display: none;
+}
+.tag3 {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: #fff;
+  background: rgba(12, 24, 74, 0.72);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.tag3.big {
+  font-size: 1.1rem;
+}
+.tag3.hot {
+  background: #b42318;
+}
+.nogl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  margin: 0;
+  color: #fff;
+  text-align: center;
+}

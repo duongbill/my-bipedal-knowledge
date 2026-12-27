@@ -8,7 +8,7 @@ Không chạy với số lớn liên tục: Firebase giới hạn số tài kho�
 """
 import json, sys, time, urllib.request, urllib.error
 
-KEY = 'AIzaSyD3bTLFJcRrJ08CZEx5jLbDhvaCrGYcFpI'  # khóa web công khai theo thiết kế, giống js/tai-khoan.js
+KEY = 'AIzaSyD3bTLFJcRrJ08CZEx5jLbDhvaCrGYcFpI'  # khóa web công khai theo thiết kế, giống js/tai-khoan/firebase.js
 GOC = 'https://identitytoolkit.googleapis.com/v1/accounts:'
 SO = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 LOP = 'zzthu' + time.strftime('%H%M%S')

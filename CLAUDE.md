@@ -4,7 +4,7 @@
 
 ## 1. Bối cảnh
 
-- Web tĩnh, JavaScript thuần (không framework, không bundler), định tuyến bằng hash: `di()` trong `js/app.js`.
+- Web tĩnh, JavaScript thuần (không framework, không bundler), định tuyến bằng hash: `di()` trong `js/khung/dieu-huong.js`.
 - Kho `duongbill/my-bipedal-knowledge` là **công khai** và chạy trên GitHub Pages: mọi thứ commit lên là ai cũng đọc được.
 - Người dùng nói tiếng Việt. Trả lời, ghi chú code, nội dung web: tiếng Việt có dấu. Tên biến/hàm theo kiểu sẵn có (tiếng Việt không dấu, ngắn: `trangSo`, `veDsSo`, `luu`).
 - Đối tượng đọc web: học sinh THCS/THPT, giáo viên. Câu ngắn, rõ, không thuật ngữ thừa.
@@ -15,14 +15,14 @@
 - KHÔNG đưa email, tên thật, khóa bí mật vào code chạy phía trình duyệt hay file được commit.
 - `firestore.rules` chứa email quản trị nên nằm trong `.gitignore`: chỉ sửa ở máy, người dùng tự dán vào Firebase console. Không bỏ nó khỏi `.gitignore`, không chép email đó sang file khác.
 - Cấu hình Firebase web (`apiKey`…) là công khai theo thiết kế; bảo mật nằm ở luật Firestore. Mọi thay đổi cấu trúc dữ liệu `lop/`, `users/`, `tien_do/` PHẢI sửa luật tương ứng và báo người dùng cần Publish lại.
-- Không xóa, không ghi đè file người dùng tự sửa mà mình không viết. Nếu file đổi ngoài ý (ví dụ `js/tai-lieu.js` có tính năng tự đánh dấu đã đọc), giữ nguyên và làm việc quanh nó.
+- Không xóa, không ghi đè file người dùng tự sửa mà mình không viết. Nếu file đổi ngoài ý (ví dụ `js/tai-lieu/tai-lieu.js` có tính năng tự đánh dấu đã đọc), giữ nguyên và làm việc quanh nó.
 
 ## 3. Cấu trúc và build
 
-- Giao diện: `js/app.js` (trang chủ, lộ trình, bài, sổ tay, giáo viên), `css/style.css` (một file duy nhất).
-- Tài liệu: sửa file `.md` trong `tai-lieu/`, rồi PHẢI chạy `npm run build` để tạo lại `js/tai-lieu-data.js` (không sửa tay file này). Mục mới PHẢI có link trong `tai-lieu/README.md`.
+- Sơ đồ thư mục và cách các file nối với nhau: `CONTRIBUTING.md`. Khung web `js/khung/`, trang `js/trang/`, bài học `js/bai-hoc/`, nội dung `js/noi-dung/`, CSS `css/01…12-*.css` (thứ tự nạp là thứ tự ghi đè).
+- Tài liệu: sửa file `.md` trong `tai-lieu/`, rồi PHẢI chạy `npm run build` để tạo lại `js/tai-lieu/data.js` (không sửa tay file này). Mục mới PHẢI có link trong `tai-lieu/README.md`.
 - Chú thích từ khó: thêm/bớt trong `tools/tu-dien.json` rồi build. Tránh mẫu mơ hồ dễ bắt nhầm (đã bỏ: roll, pitch, yaw, ratio, phản hồi).
-- Tài khoản/lớp: `js/tai-khoan.js`, `js/lop-hoc.js` (ES module, Firebase SDK qua CDN gstatic).
+- Tài khoản: `js/tai-khoan/`; lớp học và soạn bài: `js/giao-vien/` (ES module, Firebase SDK qua CDN gstatic).
 - Không thêm thư viện, framework hay bước build mới nếu người dùng chưa đồng ý.
 
 ## 4. Nội dung kỹ thuật

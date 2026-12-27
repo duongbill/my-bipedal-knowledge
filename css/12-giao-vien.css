@@ -1,0 +1,821 @@
+/* Trang giáo viên. Các file css nạp theo số thứ tự, file sau ghi đè file trước. */
+/* ---------- trang giáo viên: lớp, bài làm, soạn bài ---------- */
+.cms {
+  max-width: var(--rong);
+  margin: 0 auto;
+  padding: 1.2rem 1.4rem 4rem;
+}
+.cms h1 {
+  margin-bottom: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.cms h2 {
+  margin-top: 0;
+}
+.cms h2 small {
+  font-weight: 600;
+}
+.cms-nav {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0 0 1.4rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--ke);
+  overflow-x: auto;
+}
+.cms-nav a {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 8px;
+  color: var(--chu);
+  font-weight: 600;
+  text-decoration: none;
+}
+.cms-nav a:hover {
+  background: var(--xanhn);
+}
+.cms-nav [aria-current] {
+  background: var(--dam);
+  color: #fff;
+}
+[data-nen='toi'] .cms-nav [aria-current] {
+  background: var(--vang);
+  color: #12243a;
+}
+.cms-tab {
+  display: flex;
+  gap: 1.4rem;
+  margin: 0.9rem 0 1.5rem;
+  border-bottom: 1px solid var(--ke);
+  overflow-x: auto;
+}
+.cms-tab > * {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--mo);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cms-tab > :hover {
+  color: var(--chu);
+}
+.cms-tab [aria-current] {
+  border-color: var(--cam);
+  color: var(--chu);
+}
+.cms-dau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+}
+.cms-dau > div:first-child {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+.cms-dau p {
+  margin-bottom: 0.2rem;
+}
+.cms-dau .hang {
+  align-items: center;
+}
+.cms-luu {
+  color: var(--mo);
+  font-size: 0.92rem;
+}
+.cms-hai {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+.cms-tao {
+  margin: 1.2rem 0 2.4rem;
+  gap: 1.2rem;
+  align-items: stretch;
+}
+.cms-giao {
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+}
+.cms-hop {
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--mat);
+}
+.cms-cho .cms-hop {
+  margin-bottom: 1.6rem;
+}
+.cms-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.cms-form h2,
+.cms-form p {
+  margin: 0;
+}
+.cms-form > * {
+  min-width: 0;
+}
+.cms-form label:not(.cms-kq label) {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+.cms-form > .nut {
+  justify-self: start;
+}
+.cms :is(input[type='text'], input[type='password'], input[type='datetime-local'], select, textarea):not(.py textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--mo);
+  border-radius: 8px;
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.cms textarea:not(.py textarea) {
+  line-height: 1.55;
+  resize: vertical;
+}
+.cms ::placeholder {
+  color: var(--mo);
+  opacity: 0.8;
+}
+.lh-dn {
+  max-width: 22rem;
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--ke);
+}
+.lh-dn h3 {
+  margin: 0;
+}
+.cms-dong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  margin-bottom: 0.8rem;
+}
+.cms-dong > p {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+.cms-chon {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.cms-chon input,
+.cms-da input[type='radio'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cam);
+}
+.cms-hang {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cms-hang a {
+  display: grid;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  color: var(--chu);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.cms-hang a:hover {
+  border-color: var(--cam);
+}
+.cms-hang span {
+  font-size: 0.92rem;
+  color: var(--mo);
+}
+.cms-bang .cuon {
+  border: 1px solid var(--ke);
+  border-radius: 10px;
+  background: var(--mat);
+}
+.cms-luoi th {
+  vertical-align: bottom;
+}
+.cms-luoi thead th {
+  min-width: 9.5rem;
+  white-space: normal;
+  color: var(--chu);
+  line-height: 1.35;
+}
+.cms-luoi thead small {
+  display: block;
+  margin-top: 0.2rem;
+  font-weight: 400;
+}
+.cms-luoi tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 9rem;
+  max-width: 14rem;
+  background: var(--mat);
+  border-right: 1px solid var(--ke);
+  white-space: normal;
+}
+.cms-luoi tbody th a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--chu);
+  overflow-wrap: anywhere;
+}
+.cms-luoi td a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  text-decoration: none;
+}
+.cms-luoi tr:last-child > * {
+  border-bottom: 0;
+}
+.tt {
+  display: inline-block;
+  padding: 0.12rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: var(--nen);
+  color: var(--mo);
+}
+.tt-qua,
+.tt-duyet {
+  background: var(--lucn);
+  color: var(--luc);
+}
+.tt-tre,
+.tt-nop,
+.tt-dang {
+  background: var(--camn);
+  color: var(--chu);
+}
+.tt-lai,
+.tt-han {
+  background: var(--don);
+  color: var(--do);
+}
+.cms-the {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cms-the > li {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--mat);
+}
+.cms-the h3 {
+  margin-bottom: 0.2rem;
+}
+.cms-the p {
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.cms-the summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--mo);
+}
+.cms-the .vach {
+  display: block;
+  height: 8px;
+  margin: 0.2rem 0 0.7rem;
+  border-radius: 99px;
+  background: var(--ke);
+  overflow: hidden;
+}
+.cms-the .vach em {
+  display: block;
+  height: 100%;
+  background: var(--luc);
+}
+.cms-the .lh-xoa {
+  margin-left: 0;
+}
+.cms-bai {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 1rem;
+}
+.cms-bai p {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.cms-dan {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--ke);
+}
+.cms-ten {
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.cms-lam {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 23rem;
+  gap: 2.2rem;
+  align-items: start;
+}
+.cms-nx {
+  position: sticky;
+  top: calc(var(--dau) + 1rem);
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--mat);
+}
+.cms-kq {
+  display: grid;
+  gap: 0.1rem;
+}
+.cms-kq label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.cms-kq input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cam);
+}
+.cms-ke {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ke);
+}
+.cms-ke a {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.cms-ke a:last-child {
+  text-align: right;
+}
+.cms-ke small {
+  display: block;
+}
+.cms-tt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.9rem 1.4rem;
+  margin: 0 0 1.6rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--mat);
+}
+.cms-tt dt {
+  font-size: 0.9rem;
+  color: var(--mo);
+}
+.cms-tt dd {
+  margin: 0;
+  font-weight: 600;
+}
+.cms-khoi,
+.cms-soan-khoi {
+  position: relative;
+  height: 24rem;
+  border: 1px solid var(--ke);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--mat);
+}
+.cms-soan-khoi {
+  height: 30rem;
+  margin-bottom: 1.4rem;
+}
+.cms-ma summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.cms .py-xem {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--ke);
+  border-radius: 10px;
+  background: var(--mat);
+}
+.cms-py {
+  height: 22rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--ke);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--mat);
+}
+.cms-py .py {
+  height: 100%;
+}
+.cms-phieu li {
+  padding: 0.3rem 0 0.6rem;
+}
+.cms-phieu p {
+  margin-bottom: 0.3rem;
+}
+.cms-phieu blockquote {
+  margin: 0.3rem 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.cms .dung {
+  color: var(--luc);
+}
+.cms-soan {
+  max-width: 52rem;
+}
+.cms-soan h3 {
+  margin: 2rem 0 0.8rem;
+}
+.cms-o {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 1.1rem;
+  min-width: 0;
+}
+.cms-o > span {
+  font-weight: 600;
+}
+.cms-o > .nut {
+  justify-self: start;
+}
+.cms-van {
+  margin-bottom: 1.4rem;
+}
+.cms-van .cms-o {
+  margin-bottom: 0.4rem;
+}
+.cms-kh {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+.cms-kh button,
+.cms-thieu button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--ke);
+  border-radius: 8px;
+  background: var(--mat);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.cms-kh button:hover,
+.cms-thieu button:hover {
+  background: var(--xanhn);
+}
+.cms-kh [data-xt] {
+  margin-left: auto;
+  font-weight: 600;
+}
+.cms-kh [aria-pressed='true'] {
+  border-color: var(--cam);
+}
+.cms-xt.kt,
+.cms-hinh.kt {
+  max-width: none;
+  margin: 0.6rem 0 1.2rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--ke);
+  border-radius: 10px;
+  background: var(--mat);
+}
+.cms-hinh:empty {
+  display: none;
+}
+.cms-cau {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+.cms-cau > li,
+.cms-thieu {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--mat);
+}
+.cms-cau .cms-o {
+  margin-bottom: 0.8rem;
+}
+.cms-cau .cms-dong {
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.cms-cau .cms-dong .cms-o {
+  flex: 0 1 16rem;
+  margin: 0;
+}
+.cms fieldset {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  background: none;
+}
+.cms legend {
+  padding: 0;
+  color: var(--chu);
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.cms-da div {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.4rem;
+}
+.cms-ba {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 1rem;
+  align-items: end;
+}
+.cms-ba2 {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+}
+.cms-mot {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.cms-dk {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.cms-dk li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ke);
+}
+.cms-dk b {
+  order: -1;
+  flex: 1 1 100%;
+}
+.cms-dk label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.cms .cms-dk li label input.ngan {
+  width: 6rem;
+}
+.cms-dk li label {
+  white-space: nowrap;
+}
+.cms-dk li:not(:has(label)) b {
+  order: 0;
+  flex: 1 1 0;
+}
+.cms-dk .nut {
+  margin-left: auto;
+}
+.cms-thieu {
+  margin-bottom: 1.4rem;
+}
+.cms-thieu ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.cms-thieu li {
+  padding: 0.2rem 0;
+}
+.cms-lop small {
+  margin-left: 0.3rem;
+}
+.cms-xbtt {
+  margin-top: 1rem;
+}
+.cms-cuoi {
+  display: flex;
+  gap: 0.8rem;
+  max-width: 52rem;
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--ke);
+}
+.cms-cuoi [data-tiep] {
+  margin-left: auto;
+}
+.kt-hai.mot {
+  grid-template-columns: minmax(0, 48rem);
+}
+.kt-anh {
+  margin: 0;
+}
+.kt-anh img,
+.kt-anh iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 8px;
+}
+.kt-anh iframe {
+  aspect-ratio: 16/9;
+}
+.kt-anh figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--mo);
+}
+.em-hop {
+  margin: 0 0 2rem;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--ke);
+  border-radius: 12px;
+  background: var(--mat);
+}
+.em-hop h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.2rem;
+}
+.em-hop > p {
+  margin: 0;
+}
+.em-ds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.em-ds li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--ke);
+}
+.em-ds li > div {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.em-ds a {
+  font-weight: 600;
+}
+.em-ds small {
+  display: block;
+}
+.em-ds p {
+  flex: 1 1 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.em-hop summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--mo);
+}
+.em-nx,
+.em-trong {
+  padding: 0.5rem 0.9rem;
+  border-left: 4px solid var(--luc);
+  background: var(--lucn);
+  overflow-wrap: anywhere;
+}
+.em-trong {
+  margin: 0 0 1rem;
+  border-color: var(--cam);
+  background: var(--xanhn);
+}
+.em-trong p {
+  margin: 0;
+}
+.em-trong .em-nx {
+  padding: 0.2rem 0 0;
+  border: 0;
+  background: none;
+}
+.lt-the:not(:has(img)) {
+  padding-top: 1rem;
+}
+.vl .em-giao {
+  margin-top: 1.4rem;
+}
+.vl .em-hop {
+  margin-bottom: 0;
+}
+.em-nha {
+  max-width: var(--rong);
+  margin: 2rem auto 0;
+  padding: 0 1.4rem;
+}
+.em-nha:empty,
+.lt-ds .em-giao:empty {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .cms-lam {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+  .cms-nx {
+    position: static;
+  }
+  .cms-giao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .cms {
+    padding: 1rem 1.1rem 3rem;
+  }
+  .cms-hai {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+  .cms-tab {
+    gap: 1.1rem;
+  }
+  .cms-luoi tr > :first-child {
+    min-width: 7rem;
+    max-width: 8.5rem;
+  }
+  .cms-ba {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cms-ba2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-bai {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cms-bai .tt {
+    justify-self: start;
+    margin: 0.2rem 0;
+  }
+  .cms .nut.nhonho {
+    min-height: 44px;
+  }
+  .cms-soan-khoi {
+    height: 70vh;
+  }
+  .cms-nav {
+    gap: 0.1rem;
+  }
+  .cms-nav a {
+    padding: 0 0.7rem;
+  }
+  .cms-kh {
+    flex-wrap: wrap;
+  }
+}

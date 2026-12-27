@@ -47,7 +47,7 @@ Edge headless không cho cửa sổ hẹp hơn khoảng 492px: cỡ 360/390 luô
 
 CMS giáo viên, trang lớp, màn sau khi đăng nhập không chụp được bằng headless vì phải đăng nhập Firebase. Cách làm:
 
-1. Trong scratchpad, tạo `mau/mau.html`: nạp `http://localhost:8123/css/style.css`, chép **đúng markup** mà JS sinh ra, điền dữ liệu giả. Đọc `?nen=toi` để đặt `document.documentElement.dataset.nen = 'toi'`.
+1. Trong scratchpad, tạo `mau/mau.html`: nạp các file `http://localhost:8123/css/*.css` theo số thứ tự như trong `index.html`, chép **đúng markup** mà JS sinh ra, điền dữ liệu giả. Đọc `?nen=toi` để đặt `document.documentElement.dataset.nen = 'toi'`.
 2. Chép `khung-mau.html` của skill này vào cùng thư mục, đổi tên thành `khung.html`.
 3. Chạy server thứ hai trong thư mục đó: `python -m http.server 8124`.
 4. `python .claude/skills/kiem-giao-dien/chup.py <anh> "" "?nen=toi" --khung http://localhost:8124/khung.html`

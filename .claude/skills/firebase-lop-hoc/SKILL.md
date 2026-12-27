@@ -1,6 +1,6 @@
 ---
 name: firebase-lop-hoc
-description: Mô hình dữ liệu Firestore, luật bảo mật và cách làm việc với tài khoản/lớp học của web My Bipedal (đăng nhập, tiến độ, CMS giáo viên, tài khoản lớp hs1, hs2…). Dùng khi sửa js/tai-khoan.js, js/lop-hoc.js, js/lop-cua-em.js, js/cms.js, js/tk-lop.js hoặc khi thêm/đổi trường dữ liệu Firestore.
+description: Mô hình dữ liệu Firestore, luật bảo mật và cách làm việc với tài khoản/lớp học của web My Bipedal (đăng nhập, tiến độ, CMS giáo viên, tài khoản lớp hs1, hs2…). Dùng khi sửa js/tai-khoan/, js/giao-vien/lop-hoc.js, js/tai-khoan/lop-cua-em.js, js/giao-vien/, js/tai-khoan/tk-lop.js hoặc khi thêm/đổi trường dữ liệu Firestore.
 ---
 
 # Firebase: tài khoản, lớp học, tiến độ
@@ -13,7 +13,7 @@ description: Mô hình dữ liệu Firestore, luật bảo mật và cách làm 
 
 ## Mô hình dữ liệu
 
-Nguồn chính là ghi chú đầu `js/tai-khoan.js`, `js/cms.js`, `js/tk-lop.js`. Tóm tắt:
+Nguồn chính là ghi chú đầu `js/tai-khoan/firebase.js`, `js/giao-vien/chung.js`, `js/tai-khoan/tk-lop.js`. Tóm tắt:
 
 | Đường dẫn | Trường | Ai đọc / ghi |
 |---|---|---|
@@ -25,22 +25,22 @@ Nguồn chính là ghi chú đầu `js/tai-khoan.js`, `js/cms.js`, `js/tk-lop.js
 | `nhan_xet/{mã}_{uid}_{bài}` | lop, gv, tenGV, hs, bai, kq, loi, luc | giáo viên ghi; đúng em đó đọc |
 | `bai_soan/{id}`, `bai_xb/{id}` | gv, ten, cap, nd, (tenGV, lop[]), capNhat | bản nháp riêng / bản xuất bản cho các lớp |
 
-Ba cách học sinh vào lớp: **mã lớp + tên** (tài khoản ẩn danh), **Google**, **tài khoản lớp** `<mã>.hs<số>@my-bipedal.firebaseapp.com` do giáo viên tạo sẵn (`js/tk-lop.js`). Giáo viên đăng nhập Google hoặc tên/mật khẩu do quản trị tạo.
+Ba cách học sinh vào lớp: **mã lớp + tên** (tài khoản ẩn danh), **Google**, **tài khoản lớp** `<mã>.hs<số>@my-bipedal.firebaseapp.com` do giáo viên tạo sẵn (`js/tai-khoan/tk-lop.js`). Giáo viên đăng nhập Google hoặc tên/mật khẩu do quản trị tạo.
 
 ## Khi đổi cấu trúc dữ liệu (bắt buộc)
 
 1. Sửa mã **và** `firestore.rules` cùng lúc: danh sách `keys().hasOnly([...])`, kiểu dữ liệu, ai được đọc/ghi.
 2. Cập nhật bảng ở ghi chú đầu file JS liên quan.
 3. Báo người dùng: **cần dán luật mới và Publish**; trước khi Publish, tính năng mới sẽ báo lỗi `permission-denied`.
-4. Mã đọc dữ liệu mới phải chịu được lỗi quyền mà không làm hỏng cả trang (mẫu: `d.tk`, `d.loiTk` trong `moLop` của `js/cms.js`), vì có khoảng thời gian luật cũ vẫn đang chạy.
+4. Mã đọc dữ liệu mới phải chịu được lỗi quyền mà không làm hỏng cả trang (mẫu: `d.tk`, `d.loiTk` trong `moLop` của `js/giao-vien/du-lieu-lop.js`), vì có khoảng thời gian luật cũ vẫn đang chạy.
 
 ## Những điểm dễ sai đã gặp
 
-- **`tien_do.ten` phải khớp `users.ten`** (luật kiểm). Đổi tên ở chỗ khác mà máy học sinh còn giữ hồ sơ cũ thì lần đồng bộ sau bị từ chối. `dayLen` trong `js/tai-khoan.js` đã tự đọc lại hồ sơ rồi thử lại một lần; giữ cơ chế này khi sửa.
-- **Không có máy chủ.** Việc cần quyền quản trị (giáo viên đổi mật khẩu hay xóa tài khoản học sinh) làm bằng **phiên Firebase phụ** (`initializeApp(app.options, tênRiêng)` + `initializeAuth(..., { persistence: inMemoryPersistence })`), đăng nhập bằng mật khẩu đã lưu, xong thì `deleteApp`. Phiên chính của giáo viên không bị đổi. Mẫu ở `phienPhu` trong `js/tk-lop.js`.
+- **`tien_do.ten` phải khớp `users.ten`** (luật kiểm). Đổi tên ở chỗ khác mà máy học sinh còn giữ hồ sơ cũ thì lần đồng bộ sau bị từ chối. `dayLen` trong `js/tai-khoan/` đã tự đọc lại hồ sơ rồi thử lại một lần; giữ cơ chế này khi sửa.
+- **Không có máy chủ.** Việc cần quyền quản trị (giáo viên đổi mật khẩu hay xóa tài khoản học sinh) làm bằng **phiên Firebase phụ** (`initializeApp(app.options, tênRiêng)` + `initializeAuth(..., { persistence: inMemoryPersistence })`), đăng nhập bằng mật khẩu đã lưu, xong thì `deleteApp`. Phiên chính của giáo viên không bị đổi. Mẫu ở `phienPhu` trong `js/tai-khoan/tk-lop.js`.
 - **Máy phòng tin dùng chung**: trước khi vào một tài khoản lớp hay ẩn danh, xóa tiến độ trên máy (`xoaMay`) để không gộp nhầm tiến độ của bạn dùng trước. `napTienDo` gộp mây với máy theo kiểu "không mất bên nào".
 - Firestore `onSnapshot` gọi lại liên tục khi học sinh học: đừng vẽ lại khối có ô nhập.
-- Thông báo lỗi cho học sinh phải là câu tiếng Việt (bảng `LOI_LOP` trong `js/tai-khoan.js`, `loiTK` trong `js/tk-lop.js`).
+- Thông báo lỗi cho học sinh phải là câu tiếng Việt (bảng `LOI_LOP` trong `js/tai-khoan/dang-nhap.js`, `loiTK` trong `js/tai-khoan/tk-lop.js`).
 - Dữ liệu học sinh tự nhập: chỉ thu tên gọi. Không thu ngày sinh, số điện thoại, ảnh.
 
 ## Thử trên Firebase thật
