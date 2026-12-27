@@ -4,7 +4,7 @@
 
 Web học tương tác về bộ kit MyBiRobot, hiện dạy trên bản hai chân MyBipedal, có mô hình 3D dựng bằng three.js. Ba bậc Tiểu học, THCS, THPT cùng đi một hành trình năm chặng, từ lúc robot còn ngã đến khi đi được trong mô phỏng. Có sổ tay thuật ngữ và bài kiểm tra cuối bài.
 
-**Mở web:** https://duongbill.github.io/my-bipedal-knowledge/
+**Mở web:** https://my-birobot.web.app/
 
 Học được ngay trên web:
 - **Sân chơi mô phỏng** (`#/san-choi`): robot thật trong MuJoCo, đi bằng chính sách đã huấn luyện, lái bằng bàn phím, tay cầm hoặc cần ảo. Trang con `#/san-choi/hai-tay`: robot hai tay gắp khối (điều khiển lập trình sẵn, không phải policy). `#/san-choi/kham-pha`: quay khớp, tháo rời, đổi chân thành tay.

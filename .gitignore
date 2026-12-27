@@ -4,3 +4,6 @@ node_modules/
 
 # Luật Firestore có email quản trị: chỉ dán vào Firebase console
 firestore.rules
+
+# Bộ nhớ đệm khi deploy Firebase Hosting
+.firebase/
