@@ -3,43 +3,6 @@
   const { $, app, DAT, tron, el, st, luu, DS, tim1, mau, tt, TT, icon, lau, hoiNhanh, KHOI, kiemTra, phanHoi } = KHUNG;
 
   const tenPhan = l => [...l.phan.map(p => p.ten), 'Kiểm tra', 'Phản hồi'];
-  const dsBai = (b, cur) =>
-    LOTRINH[b].chang
-      .map((c, ci) => {
-        const x = DS[b].filter(l => l.ci == ci);
-        return `<section><h2>${cur ? '' : `<img src="anh/chang/${c.anh}.webp" alt="" width="960" height="540" loading="lazy">`}<span>${ci + 1}. ${c.ten}</span><small>${x.filter(l => st.qua[l.id]).length}/${x.length} bài đạt</small></h2>${cur ? '' : `<p class="ht-tt">${c.robot || '<b>Robot lúc này:</b> ' + HANHTRINH[ci].robot}</p>`}${x
-          .map(l => {
-            const t = tt(l),
-              noi = `${icon(t)}<span>${l.so} ${l.ten}<small>${l.loai}, ${lau(l)}${t == 'hoc' ? '' : '. ' + TT[t]}</small>${l.di && !cur ? `<small class="kt-nho">Kiến thức: ${KIENTHUC.KT[l.di.split('/')[2]].ten}</small>` : ''}</span>`,
-              me = cur && cur.id == l.id;
-            return (
-              (t == 'khoa'
-                ? `<div class="bai khoa">${noi}</div>`
-                : `<a class="bai ${me ? 'dang' : ''}" ${me ? 'aria-current="page"' : ''} href="#/bai/${l.id}">${noi}</a>`) +
-              (me && l.ma
-                ? `<ol class="phan">${tenPhan(l)
-                    .map((p, i) => {
-                      const mo = moPhan(l, i),
-                        cls = `${i == cur.p ? 'dang' : ''} ${(st.xong[l.id] || []).includes(i) ? 'roi' : ''}`;
-                      return `<li class="${cls}">${mo ? `<a href="#/bai/${l.id}/${i + 1}" ${i == cur.p ? 'aria-current="step"' : ''}>${p}</a>` : `<span>${p}</span>`}</li>`;
-                    })
-                    .join('')}</ol>`
-                : '')
-            );
-          })
-          .join('')}${
-          cur
-            ? ''
-            : (THUCHANH[b][ci] || [])
-                .map(id => {
-                  const x = BAILT.find(y => y.id == id),
-                    r = st.lt?.[id]?.qua;
-                  return `<a class="bai" href="#/lap-trinh/${id}">${icon(r ? 'qua' : 'hoc')}<span>Bài thêm: ${x.ten}<small>Lập trình${r ? '. Đã đạt' : ''}</small><small class="kt-nho">Kiến thức: ${KIENTHUC.KT[id].ten}</small></span></a>`;
-                })
-                .join('')
-        }</section>`;
-      })
-      .join('');
   const moPhan = (l, i) => st.gv || !!st.qua[l.id] || i == 0 || (st.xong[l.id] || []).includes(i - 1);
   const anhChang = l => LOTRINH[l.b].chang[l.ci].anh,
     anhBai = l => el(`<img src="anh/chang/${anhChang(l)}.webp" alt="" width="960" height="540">`, 'bia');
@@ -66,11 +29,6 @@
     w.append(d);
     return w;
   }
-  let dangO = 0;
-  const veBen = l => {
-    const a = $('.ben nav');
-    if (a) a.innerHTML = dsBai(l.b, { ...l, p: dangO });
-  };
   function trangBai(id, p) {
     const l = tim1(id);
     if (!l) return KHUNG.trangChu();
@@ -88,24 +46,17 @@
       p = (st.xong[l.id] || []).length ? Math.max(...st.xong[l.id]) + 1 : 0;
       history.replaceState(null, '', `#/bai/${id}/${p + 1}`);
     }
-    dangO = p;
     if (co) {
       st.mo = `#/bai/${id}/${p + 1}`;
       luu();
     }
-    app.innerHTML = `<div class="lop"><article class="noi"><p class="duong"><a href="#/lo-trinh/${l.b}">${lt.bac}: ${lt.ten}</a> / Bài ${l.so}${l.buoc ? ` / <a href="#/hoc/${l.id}">Học từng bước</a>` : ''}</p><h1>${co ? P[p] : l.ten}</h1>${co ? `<p class="phu1">${l.ten}. Phần ${p + 1} trên ${P.length}</p><div class="tien" aria-hidden="true">${P.map((_, i) => `<i class="${i < p ? 'a' : i == p ? 'b' : ''}"></i>`).join('')}</div>` : ''}<div class="than"></div></article><aside class="ben" id="ben"><header><b>Nội dung lộ trình</b><button type="button" class="nut phu nhonho dong">Đóng</button></header><nav aria-label="Các bài trong lộ trình">${dsBai(l.b, { ...l, p })}</nav></aside></div>
- <footer class="day"><button type="button" class="nut phu moben">Mục lục</button><p class="nhac" role="status"></p><a class="nut phu lui">Phần trước</a><button type="button" class="nut tiep">Phần tiếp</button></footer>`;
+    app.innerHTML = `<div class="lop mot"><article class="noi"><p class="duong"><a href="#/lo-trinh/${l.b}">${lt.bac}: ${lt.ten}</a> / Bài ${l.so}${l.buoc ? ` / <a href="#/hoc/${l.id}">Học từng bước</a>` : ''}</p><h1>${co ? P[p] : l.ten}</h1>${co ? `<p class="phu1">${l.ten}. Phần ${p + 1} trên ${P.length}</p><div class="tien" aria-hidden="true">${P.map((_, i) => `<i class="${i < p ? 'a' : i == p ? 'b' : ''}"></i>`).join('')}</div>` : ''}<div class="than"></div></article></div>
+ <footer class="day"><p class="nhac" role="status"></p><a class="nut phu lui">Phần trước</a><button type="button" class="nut tiep">Phần tiếp</button></footer>`;
     const than = $('.than'),
       tiep = $('.tiep'),
       nhac = $('.nhac'),
-      lui = $('.lui'),
-      ben = $('.ben');
-    $('.moben').onclick = () => ben.classList.toggle('mo');
-    $('.dong').onclick = () => {
-      ben.classList.remove('mo');
-      $('.moben').focus();
-    };
-    $('.bai.dang', ben)?.scrollIntoView({ block: 'nearest' });
+      lui = $('.lui');
+    KHUNG.mucLuc.ve();
     scrollTo(0, 0);
     if (!co) {
       // bài chưa soạn: chỉ có trang giới thiệu, kèm 2 câu ôn bài trước nếu có
@@ -159,7 +110,6 @@
       if (!x.includes(p)) {
         x.push(p);
         luu();
-        veBen(l);
       }
     };
     const cap = () => {
@@ -193,5 +143,5 @@
     }
   }
 
-  Object.assign(KHUNG, { dsBai, anhTG, veBen, trangBai });
+  Object.assign(KHUNG, { tenPhan, moPhan, anhTG, trangBai });
 })();

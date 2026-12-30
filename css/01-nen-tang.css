@@ -1,15 +1,15 @@
 /* Biến màu, nút, thanh đầu trang, khung 3D. Các file css nạp theo số thứ tự, file sau ghi đè file trước. */
-/* Màu lấy từ poster My Bipedal: vàng, cam, kem, xanh đậm. --vang dùng cho mảng nền, --cam cho nút bấm và điểm nhấn. Khung mô phỏng 3D giữ nền xanh (--san1, --san2), robot trắng */
+/* Nền trắng, chữ và nút đen theo màu robot thật; vàng là màu nhận diện, chỉ dùng cho mảng lớn và chỗ đang chọn. --cam là màu nút bấm và điểm nhấn (tên cũ, giờ là đen ở nền sáng, vàng ở nền tối). Khung mô phỏng 3D giữ nền xanh (--san1, --san2), robot trắng */
 :root {
-  --nen: #fdf6e6;
-  --mat: #fffdf8;
-  --chu: #12243a;
-  --mo: #5b6170;
-  --ke: #ecdcb9;
-  --cam: #c4470d;
-  --camn: #ffe7c2;
-  --xanh: #1b4f7d;
-  --xanhn: #fff0cc;
+  --nen: #fff;
+  --mat: #fff;
+  --chu: #17191c;
+  --mo: #595f67;
+  --ke: #dadde1;
+  --cam: #17191c;
+  --camn: #fff0bd;
+  --xanh: #0b57a4;
+  --xanhn: #f1f2f4;
   --luc: #157347;
   --lucn: #e2f4e4;
   --do: #b42318;
@@ -19,30 +19,37 @@
   --trennut: #fff;
   --vang: #fcc038;
   --vangd: #f7a41f;
-  --dam: #12304b;
+  --dam: #17191c;
   color-scheme: light;
 }
+/* Hình vẽ minh họa giữ màu cam, vì lời bài hay nhắc "chân màu cam", "đường màu cam" */
+:is(.kt-hinh, .dothi) svg {
+  --cam: #d9560b;
+}
 [data-nen='toi'] {
-  --nen: #101a27;
-  --mat: #182535;
-  --chu: #f8f0de;
-  --mo: #b3b6bb;
-  --ke: #33445a;
-  --cam: #ffae3d;
-  --camn: #3d2f1a;
-  --xanh: #ffc75a;
-  --xanhn: #2a3546;
+  --nen: #131416;
+  --mat: #1c1e21;
+  --chu: #f2f2f0;
+  --mo: #adb1b7;
+  --ke: #3a3d42;
+  --cam: #fcc038;
+  --camn: #3b3217;
+  --xanh: #8cc3ff;
+  --xanhn: #292c30;
   --luc: #6bd49c;
   --lucn: #17342a;
   --do: #ff9a8d;
   --don: #432621;
   --san1: #3155b8;
   --san2: #182b6b;
-  --trennut: #1c1205;
+  --trennut: #17191c;
   --vang: #fcc038;
   --vangd: #f7a41f;
-  --dam: #0b1521;
+  --dam: #0a0b0c;
   color-scheme: dark;
+}
+[data-nen='toi'] :is(.kt-hinh, .dothi) svg {
+  --cam: #ff9d4d;
 }
 :root {
   --rong: 1240px;
@@ -112,7 +119,7 @@ textarea {
   min-height: 44px;
   padding: 0.45rem 1.1rem;
   border: 1px solid var(--cam);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--cam);
   color: var(--trennut);
   font-weight: 600;
@@ -198,7 +205,7 @@ textarea {
   min-height: 44px;
   padding: 0 0.9rem;
   border: 0;
-  border-radius: 8px;
+  border-radius: 5px;
   background: none;
   color: var(--chu);
   font-weight: 600;
@@ -240,7 +247,7 @@ textarea {
   width: 23rem;
   padding: 0.5rem;
   border: 1px solid var(--ke);
-  border-radius: 14px;
+  border-radius: 6px;
   background: var(--mat);
   box-shadow: 0 14px 36px rgba(18, 36, 58, 0.18);
 }
@@ -249,7 +256,7 @@ textarea {
 }
 .tha a {
   padding: 0.65rem 0.8rem;
-  border-radius: 9px;
+  border-radius: 5px;
   color: var(--chu);
   text-decoration: none;
   line-height: 1.4;
@@ -273,7 +280,7 @@ textarea {
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 5px;
   background: none;
   cursor: pointer;
 }
@@ -283,6 +290,9 @@ textarea {
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+#hoc[hidden] {
+  display: none;
 }
 #hoc {
   white-space: nowrap;
@@ -326,7 +336,7 @@ body.gv .top nav::after {
   font-size: 0.82rem;
   font-weight: 600;
   background: var(--vang);
-  color: #12243a;
+  color: #17191c;
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
   white-space: nowrap;
@@ -407,7 +417,7 @@ body.gv .top nav::after {
   position: relative;
   overflow: hidden;
   background: radial-gradient(circle at 50% 38%, var(--san1), var(--san2));
-  border-radius: 12px;
+  border-radius: 6px;
 }
 .san canvas {
   position: absolute;

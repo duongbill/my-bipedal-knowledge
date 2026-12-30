@@ -19,6 +19,7 @@ npm start            # rồi mở http://localhost:8123
 |---|---|
 | Thêm trang, đổi địa chỉ `#/…` | `di()` trong `js/khung/dieu-huong.js` |
 | Menu, chân trang | `index.html`, `js/khung/menu.js` |
+| Mục lục bên trái khi học, thứ tự bài, "Bài tiếp theo" | `js/khung/muc-luc.js`, `css/13-muc-luc.css` |
 | Trang chủ, Dự án, sổ tay | `js/trang/` |
 | Màn hình học, câu hỏi, bài kiểm tra | `js/bai-hoc/` |
 | Khung bài lập trình, khối kéo thả, ô Python | `js/lap-trinh/` |
@@ -41,6 +42,8 @@ Có hai kiểu script, thứ tự nạp nằm ở cuối `index.html`:
 
    Đầu file lấy thứ cần dùng (`const { $, el } = KHUNG`), cuối file góp thứ mình có (`Object.assign(KHUNG, { … })`). File nạp trước cần gọi hàm của file nạp sau thì viết `KHUNG.di()` bên trong một hàm.
 2. **ES module** cho phần cần Firebase (`tai-khoan/`, `giao-vien/`), dùng `import`/`export` bình thường.
+
+Phần `js/tai-lieu/` và `js/giao-vien/` không nằm trong `index.html`: `js/khung/dieu-huong.js` tải chúng khi người dùng mở trang (`taiTaiLieu`, `taiGiaoVien`).
 
 Thêm file script thường mới thì nhớ thêm thẻ `<script>` vào `index.html`, đúng chỗ.
 

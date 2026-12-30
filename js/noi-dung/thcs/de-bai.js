@@ -6,17 +6,11 @@
   const {
       KT,
       HINH,
-      ve: { vn, RAD, dg, tr, cn, ch, duong, truc, chan },
+      ve: { vn, RAD, dg, tr, cn, ch, duong, chan },
     } = KIENTHUC,
     DAU = 'import math\nimport myrobot_sdk as robot\n\n',
     VUNG = { t: 'Không để robot ngã', f: S => !S.nga, giu: 1 };
   const soIn = n => (n.in.match(/-?\d+(?:\.\d+)?/g) || []).map(Number),
-    dongSo = n =>
-      n.in
-        .trim()
-        .split('\n')
-        .map(l => (l.match(/-?\d+(?:\.\d+)?/g) || []).map(Number))
-        .filter(a => a.length),
     giua = (a, x, b) => x > a && x < b;
   const lan = n => {
     const a = (n.in.toUpperCase().match(/TR[AÁ]I|PH[AẢ]I/g) || []).map(x => x[0]);

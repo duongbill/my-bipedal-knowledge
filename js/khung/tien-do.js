@@ -19,7 +19,10 @@
       for (const k in st) delete st[k];
       Object.assign(st, RONG(), m);
     } catch (e) {}
+    // Vẽ lại chứ không phải em mở bài: không ghi "bài đang học", kẻo máy chung vừa dọn lại nhớ bài của em trước
+    KHUNG.dangNap = true;
     KHUNG.di();
+    KHUNG.dangNap = false;
   });
 
   Object.assign(KHUNG, { KEY, RONG, st, luu });

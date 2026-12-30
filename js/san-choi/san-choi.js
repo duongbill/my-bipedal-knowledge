@@ -62,7 +62,7 @@
   };
 
   window.trangSanChoi = async (app, canh, them) => {
-    if (canh == 'hai-tay') return trangHaiTay(app);
+    if (canh == 'hai-tay') return trangHaiTay(app, them);
     if (canh == 'kham-pha') return trangKhamPha(app, them);
     const l = ++luot;
     app.innerHTML = `<div class="sc"><section class="sc-san" aria-label="Mô phỏng robot"><h1 class="sc-an">Sân chơi mô phỏng</h1><p class="sc-tai" role="status">Đang bật bộ vật lý…</p>

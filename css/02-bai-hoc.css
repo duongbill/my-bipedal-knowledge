@@ -1,39 +1,13 @@
 /* Trang chủ cũ, lộ trình, bài học. Các file css nạp theo số thứ tự, file sau ghi đè file trước. */
 /* trang chủ */
 
-.so-lieu {
-  margin: 0;
-  padding: 1.1rem max(1.4rem, calc((100vw - var(--rong)) / 2 + 1.4rem));
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: space-between;
-  gap: 0.8rem 2rem;
-  background: var(--dam);
-  color: #fff;
-}
-.so-lieu div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-.so-lieu dt {
-  font-size: 0.92rem;
-  color: #d5dde6;
-}
-.so-lieu dd {
-  margin: 0;
-  font-size: 1.55rem;
-  font-weight: 800;
-  line-height: 1.25;
-  color: var(--vang);
-  white-space: nowrap;
-}
 .bia img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 21/9;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 6px;
 }
 input[type='search'],
 input[type='text'],
@@ -42,20 +16,12 @@ textarea {
   min-height: 44px;
   padding: 0.5rem 0.8rem;
   border: 1px solid var(--mo);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
 }
 
 /* lộ trình */
-.khoa2 {
-  max-width: var(--rong);
-  margin: 0 auto;
-  padding: 1.6rem 1.4rem 4rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 3rem;
-  align-items: start;
-}
+
 .duong {
   font-size: 0.9rem;
   color: var(--mo);
@@ -116,7 +82,7 @@ textarea {
   margin: 0;
   padding: 0.75rem 1rem;
   background: var(--xanhn);
-  border-radius: 8px;
+  border-radius: 5px;
 }
 .ds section {
   margin-bottom: 1.6rem;
@@ -155,7 +121,7 @@ textarea {
   margin-top: 0.15rem;
 }
 a.bai:hover {
-  background: var(--mat);
+  background: var(--xanhn);
 }
 .bai.khoa {
   color: var(--mo);
@@ -232,7 +198,7 @@ a.bai:hover {
   border-radius: 8px 8px 0 0;
 }
 .ben a.bai:hover {
-  background: var(--nen);
+  background: var(--xanhn);
 }
 .phan {
   list-style: none;
@@ -322,7 +288,7 @@ a.bai:hover {
   font-weight: 700;
   padding: 0.8rem 1.1rem;
   background: var(--xanhn);
-  border-radius: 8px;
+  border-radius: 5px;
   overflow-x: auto;
 }
 .tn {
@@ -338,10 +304,8 @@ a.bai:hover {
 }
 .the,
 .hoi {
-  background: var(--mat);
-  border: 1px solid var(--ke);
-  border-radius: 12px;
-  padding: 1.2rem 1.3rem;
+  padding: 1rem 0 0;
+  border-top: 2px solid var(--chu);
 }
 .the .hoi {
   border: 0;
@@ -374,11 +338,11 @@ a.bai:hover {
 .luuy {
   background: var(--xanhn);
   padding: 0.9rem 1.1rem;
-  border-radius: 8px;
+  border-radius: 5px;
 }
 .sau {
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
 }
 .sau summary {
@@ -439,7 +403,7 @@ a.bai:hover {
 .kq.dung,
 .kq.sai {
   padding: 0.6rem 0.9rem;
-  border-radius: 8px;
+  border-radius: 5px;
 }
 .kq.dung {
   background: var(--lucn);
@@ -512,7 +476,7 @@ a.bai:hover {
 .so4 div {
   background: var(--mat);
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
   padding: 0.4rem 0.8rem;
 }
 .so4 span {
@@ -540,7 +504,7 @@ a.bai:hover {
   counter-increment: t;
   background: var(--mat);
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
   padding: 0.7rem 1rem 0.7rem 3rem;
   position: relative;
 }
@@ -639,7 +603,7 @@ th {
 }
 fieldset {
   border: 1px solid var(--ke);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
   margin: 0 0 1rem;
   padding: 1rem 1.3rem 1.2rem;
@@ -656,12 +620,12 @@ legend {
   gap: 0.7rem;
   align-items: center;
   padding: 0.5rem 0.7rem;
-  border-radius: 8px;
+  border-radius: 5px;
   cursor: pointer;
   min-height: 44px;
 }
 .lc:hover {
-  background: var(--nen);
+  background: var(--xanhn);
 }
 .lc input {
   width: 18px;
@@ -688,6 +652,9 @@ legend {
 }
 .ketqua p {
   margin: 0;
+}
+.the.ketqua {
+  padding: 1.1rem 1.3rem;
 }
 .ketqua.dat {
   background: var(--lucn);
@@ -778,7 +745,7 @@ legend {
   place-items: center;
   height: 46px;
   border: 1px solid var(--mo);
-  border-radius: 8px;
+  border-radius: 5px;
   font-weight: 700;
 }
 .thang :checked + span {

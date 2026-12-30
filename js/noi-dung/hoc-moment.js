@@ -6,7 +6,6 @@
 (() => {
   const vn = (x, n = 1) => (+x.toFixed(n)).toString().replace('.', ','),
     do_ = v => v + '°',
-    kg = v => vn(v) + ' kg',
     met = v => vn(v, 2) + ' m';
   const d = v => (v.L || 0.2) * Math.sin((v.th * Math.PI) / 180),
     M = v => 10 * v.m * d(v);

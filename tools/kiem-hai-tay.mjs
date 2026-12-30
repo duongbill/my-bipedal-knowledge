@@ -1,4 +1,4 @@
-// Kiểm mô phỏng hai tay bằng Node:  node tools/kiem-hai-tay.mjs [số lần mỗi việc] [hop|xep] [số bắt đầu]
+// Kiểm mô phỏng hai tay bằng Node:  node tools/kiem-hai-tay.mjs [số lần mỗi việc] [voi|keo|gap|hop|xep] [số bắt đầu]
 // Mỗi lần đặt khối ở chỗ khác (số ngẫu nhiên cố định) rồi cho robot tự làm tới khi xong, tối đa 60 giây mô phỏng.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,7 +31,8 @@ for (const v in VIEC) {
         '  hỏng',
         v,
         n,
-        [0, 1]
+        `mở ${S.doMo().toFixed(3)} cách ${S.cachDich().map(x => x.toFixed(3))}`,
+        S.dsKhoi
           .map(i =>
             S.khoi(i)
               .p.map(x => x.toFixed(3))

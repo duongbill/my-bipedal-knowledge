@@ -2,7 +2,7 @@
 
 MyBimanual là robot hai tay, dùng chung thân và các cụm khớp với MyBipedal. Mỗi tay có 7 khớp và một tay kẹp song song.
 
-Chạy thử trên web: [gắp khối bằng hai tay](#/san-choi/hai-tay), [xem cấu tạo và cách đổi chân thành tay](#/san-choi/kham-pha).
+Chạy thử trên web: [năm việc cho hai tay: với tới đích, mở ngăn kéo, gắp khối, bỏ vào hộp, xếp chồng](#/san-choi/hai-tay), [xem cấu tạo và cách đổi chân thành tay](#/san-choi/kham-pha).
 
 ## Thông số
 

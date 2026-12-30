@@ -365,12 +365,7 @@
       ve(a, c, w, h) {
         const s = 480,
           y = h - 30,
-          x = w / 2 + 60,
-          r = -a * RAD,
-          R = (px, py) => [
-            x + (px * Math.cos(-r) - py * Math.sin(-r)) * s,
-            y - (px * Math.sin(r) + py * Math.cos(r)) * s,
-          ];
+          x = w / 2 + 60;
         const q = (px, py) => {
           const X = px * Math.cos(a * RAD) + py * Math.sin(a * RAD),
             Y = -px * Math.sin(a * RAD) + py * Math.cos(a * RAD);

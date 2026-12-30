@@ -12,7 +12,7 @@
   const thanhBuoc = (b, n, nay) =>
     `<nav class="kt-buoc" aria-label="Các bước của bài">${BUOC.map(([k, t], i) => `<a href="#/lap-trinh/${b.id}/${k}" ${k == nay ? 'aria-current="step"' : ''} class="${[n.hieu, n.qua, n.qua && n.ket][i] ? 'roi' : ''}"><i>${i + 1}</i>${tenBuoc(b, k, t)}</a>`).join('')}</nav>`;
   const dau = (b, i, cap, n, nay) =>
-    `<div class="kt-dau"><p class="duong"><a href="#/lap-trinh/cap-${b.cap}">Lập trình robot, ${cap}</a> / Bài ${i + 1}</p>${thanhBuoc(b, n, nay)}</div>`;
+    `<div class="kt-dau"><p class="duong"><a href="#/lo-trinh/${b.cap}">${cap}</a> / ${KHUNG.mucLuc.tenSo(b.id)}</p>${thanhBuoc(b, n, nay)}</div>`;
   function moKienThuc(app, b, i, cap, n, luu) {
     const k = KT[b.id],
       dung = k.hoi.map(() => !!n.hieu);
@@ -194,7 +194,7 @@
   <div class="kt-so"><div><small>Em dự đoán</small><b>${n.doan != null ? `${vn(n.doan, 2)} ${dv}` : 'chưa ghi'}</b></div><div><small>Robot đo được</small><b>${n.do != null ? `${vn(n.do, 2)} ${dv}` : 'chạy lại bài để đo'}</b></div></div><p>${k.dudoan.q}</p>${n.doan != null && n.do != null ? '<p><b>Hai số khác nhau bao nhiêu, và vì sao?</b> Em nghĩ trước rồi đọc phần dưới.</p>' : ''}`
               : ''
           }<h2>${k.dudoan ? 'Giải thích' : 'Điều cần nhớ'}</h2>${k.ket}${k.tiep.length ? `<h2>Thí nghiệm thêm</h2><ul>${k.tiep.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-  <div class="kt-cuoi"><a class="nut phu" href="#/lap-trinh/${b.id}/code">${b.kieu == 'phieu' ? 'Mở lại phiếu' : 'Mở lại chương trình'}</a><a class="nut" href="${sau ? '#/lap-trinh/' + sau.id : '#/san-choi'}">${sau ? 'Bài tiếp theo' : 'Ra sân chơi'}</a></div>`
+  <div class="kt-cuoi"><a class="nut phu" href="#/lap-trinh/${b.id}/code">${b.kieu == 'phieu' ? 'Mở lại phiếu' : 'Mở lại chương trình'}</a><a class="nut" href="${sau || '#/san-choi'}">${sau ? 'Bài tiếp theo' : 'Ra sân chơi'}</a></div>`
         : `<p>${b.kieu == 'phieu' ? 'Em cần hoàn thành phiếu thực hành trước.' : 'Em cần chạy chương trình đạt yêu cầu trước. Khi đó robot sẽ có số đo để so với dự đoán của em.'}</p><div class="kt-cuoi"><a class="nut" href="#/lap-trinh/${b.id}/code">${b.kieu == 'phieu' ? 'Vào thực hành' : 'Vào lập trình'}</a></div>`
     }</article></div>`;
     scrollTo(0, 0);

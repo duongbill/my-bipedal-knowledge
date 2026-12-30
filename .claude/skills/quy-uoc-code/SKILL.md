@@ -9,7 +9,7 @@ description: Quy ước viết và sửa mã của web My Bipedal (JS thuần, C
 
 ## Cấu trúc nạp script
 
-- `index.html` nạp **script thường** theo thứ tự (thư viện, nội dung, từng phần, cuối cùng là `js/khung/dieu-huong.js`), rồi tới **ES module**: `js/tai-khoan/trang-vao-lop.js`, `js/giao-vien/lop-hoc.js`, `js/tai-khoan/lop-cua-em.js`, `js/giao-vien/cms.js`. Sơ đồ thư mục: `CONTRIBUTING.md`.
+- `index.html` nạp **script thường** theo thứ tự (thư viện, nội dung, từng phần, cuối cùng là `js/khung/dieu-huong.js`), rồi tới **ES module**: `js/tai-khoan/trang-vao-lop.js`, `js/tai-khoan/lop-cua-em.js`. Riêng `js/tai-lieu/` và `js/giao-vien/` do `dieu-huong.js` tải khi mở trang (`taiTaiLieu`, `taiGiaoVien`). Sơ đồ thư mục: `CONTRIBUTING.md`.
 - Script thường chia sẻ qua biến toàn cục: `KHUNG` (khung web), `THCS`, `THPT`, `KTCHUNG` (nội dung bài lập trình), `BAISOAN`, `KIENTHUC`, `BAI`… Gọi hàm của file nạp sau thì viết `KHUNG.ten()` trong thân hàm, không lấy ra ở đầu file. Module dùng `import`/`export`, Firebase SDK lấy từ CDN `https://www.gstatic.com/firebasejs/10.12.2/…` (giữ đúng phiên bản này cho mọi import).
 - Module nạp sau `js/khung/dieu-huong.js`: nếu đang ở trang cần module đó, module tự `dispatchEvent(new Event('hashchange'))` để vẽ lại (xem cuối `js/tai-khoan/trang-vao-lop.js`). Module mới phải làm tương tự.
 - File JS mới: thêm thẻ `<script>` vào `index.html` đúng chỗ, hoặc `import` từ module có sẵn (cách gọn hơn, ví dụ `js/tai-khoan/tk-lop.js` được `lop-hoc.js` và `cms.js` import).
@@ -31,8 +31,9 @@ description: Quy ước viết và sửa mã của web My Bipedal (JS thuần, C
 
 ## CSS
 
-- CSS nằm trong `css/01…12-*.css`, nạp theo số thứ tự nên file sau ghi đè file trước. Thêm khối mới cạnh khối liên quan, có dòng ghi chú `/* ---------- … ---------- */`. Đổi thứ tự file là đổi giao diện.
+- CSS nằm trong `css/01…13-*.css`, nạp theo số thứ tự nên file sau ghi đè file trước. Thêm khối mới cạnh khối liên quan, có dòng ghi chú `/* ---------- … ---------- */`. Đổi thứ tự file là đổi giao diện.
 - Chỉ dùng biến màu: `--nen --mat --chu --mo --ke --cam --camn --luc --lucn --do --don --vang`. Nền tối là `[data-nen=toi]` đổi giá trị biến, nên dùng biến là tự đúng.
+- Nền trắng, nút đen, vàng chỉ cho mảng lớn và chỗ đang chọn. Không đóng khung cả khối nội dung, không nền chuyển màu: tách khối bằng khoảng trắng hoặc một đường kẻ. `--cam` là màu nút (đen), riêng hình vẽ SVG trong bài vẫn là cam.
 - Bố cục rộng canh theo `--rong` (1240px). Ẩn/hiện theo `max-width`, không theo `pointer:coarse`. Vùng bấm ≥ 44px.
 - Nút: `.nut`, `.nut.phu` (viền), `.nhonho` (nhỏ), `.lh-xoa` (đỏ). Bảng cuộn ngang: bọc `<div class="cuon">`. Chữ phụ: `.nho`. Lỗi: `.vl-loi`.
 

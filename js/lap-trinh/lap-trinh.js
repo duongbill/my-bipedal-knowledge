@@ -30,21 +30,25 @@
       donHinh = null;
       document.body.classList.remove('sc-mo');
     };
-    const the = b =>
-      `<a class="lt-the${nho(b.id).qua ? ' qua' : ''}" href="#/lap-trinh/${b.id}">${b.soan ? (b.anh ? `<img src="${esc(b.anh)}" alt="" width="640" height="360" loading="lazy" referrerpolicy="no-referrer">` : '') : `<img src="anh/lap-trinh/${b.id}.webp" alt="" width="640" height="360" loading="lazy">`}<small>${b.soan ? `Bài của ${b.tacGia || 'thầy cô'}` : `Bài ${cung(b).indexOf(b) + 1}. ${b.nhom}`}</small><b>${b.ten}</b><span class="lt-kt">Kiến thức: ${KIENTHUC.KT[b.id].ten}</span><span>${b.tom}</span><em>${nho(b.id).qua ? '✓ Đã đạt' : { khoi: 'Kéo thả', py: 'Gõ Python', phieu: 'Thực hành, điền phiếu' }[b.kieu] || 'Kéo thả hoặc Python'}</em></a>`;
-    window.theLapTrinh = loc => BAILT.filter(loc).map(the).join('');
+    const CACH = { khoi: 'Kéo thả', py: 'Gõ Python', phieu: 'Thực hành, điền phiếu' };
+    // Một dòng trong danh sách bài, cùng kiểu với danh sách ở trang cấp học
+    const dongBai = b => {
+      const qua = nho(b.id).qua;
+      return `<a class="bai" href="#/lap-trinh/${b.id}">${KHUNG.icon(qua ? 'qua' : 'hoc')}<span>${b.soan ? '' : KHUNG.mucLuc.tenSo(b.id) + '. '}${b.ten}<small>${b.soan ? `Bài của ${b.tacGia || 'thầy cô'}. ` : ''}${CACH[b.kieu] || 'Kéo thả hoặc Python'}${qua ? '. Đã đạt' : ''}</small><small class="kt-nho">Kiến thức: ${KIENTHUC.KT[b.id].ten}</small></span>${b.soan && b.anh ? `<img src="${esc(b.anh)}" alt="" width="640" height="360" loading="lazy" referrerpolicy="no-referrer">` : ''}</a>`;
+    };
+    const dsLT = loc => `<div class="lt-dong">${BAILT.filter(loc).map(dongBai).join('')}</div>`;
     function danhSach(cap) {
       const lop = window.capHoc?.() || '',
         ca = cap == 'tat-ca';
       cap = CAP[cap] ? cap : ca ? '' : lop;
       const ds = Object.keys(CAP).filter(c => !cap || c == cap);
-      app.innerHTML = `<div class="ct3 lt-ds"><h1>Lập trình robot</h1><p class="phu1">Mỗi bài gồm ba bước: học <b>kiến thức</b> Toán, Khoa học hoặc Tin học, dùng nó để <b>lập trình</b> robot, rồi <b>đúc kết</b> bằng số robot đo được. Mọi bài dùng chung bộ lệnh <code>myrobot_sdk</code>, đặt tên theo phần mềm của robot thật.</p>
+      app.innerHTML = `<div class="ct3 lt-ds"><p class="duong"><a href="#/lo-trinh">Học</a> / Tất cả bài lập trình</p><h1>Lập trình robot</h1><p class="phu1">Mỗi bài gồm ba bước: học <b>kiến thức</b> Toán, Khoa học hoặc Tin học, dùng nó để <b>lập trình</b> robot, rồi <b>đúc kết</b> bằng số robot đo được. Mọi bài dùng chung bộ lệnh <code>myrobot_sdk</code>, đặt tên theo phần mềm của robot thật.</p>
    <nav class="lt-loc" aria-label="Chọn cấp học"><a href="#/lap-trinh/cap-tat-ca" ${cap ? '' : 'aria-current="page"'}>Tất cả</a>${Object.entries(
      CAP,
    )
      .map(([k, v]) => `<a href="#/lap-trinh/cap-${k}" ${k == cap ? 'aria-current="page"' : ''}>${v}</a>`)
      .join('')}</nav>${lop ? `<p class="nho">Lớp của em học chương trình ${CAP[lop]}.</p>` : ''}
-   <div class="em-giao"></div>${BAILT.some(b => b.soan && b.id != 'xem-thu') ? `<h2>Bài của thầy cô</h2><div class="lt-luoi">${window.theLapTrinh(b => b.soan && b.id != 'xem-thu')}</div>` : ''}${ds.map(c => `<h2>${CAP[c]}</h2><div class="lt-luoi">${window.theLapTrinh(b => b.cap == c && !b.soan)}</div>`).join('')}<p class="nho">Muốn lái thử trước? Mở <a href="#/san-choi">Sân chơi mô phỏng</a>. Tra lệnh ở <a href="#/tai-lieu/S.2-danh-sach-ham">tài liệu myrobot_sdk</a>.</p></div>`;
+   <div class="em-giao"></div>${BAILT.some(b => b.soan && b.id != 'xem-thu') ? `<h2>Bài của thầy cô</h2>${dsLT(b => b.soan && b.id != 'xem-thu')}` : ''}${ds.map(c => `<h2>${CAP[c]}</h2>${dsLT(b => b.cap == c && !b.soan)}<p class="tim-bai"><a href="#/lo-trinh/${c}">Xem bài ${CAP[c]} theo từng chặng</a></p>`).join('')}<p class="nho">Muốn lái thử trước? Mở <a href="#/san-choi">Sân chơi mô phỏng</a>. Tra lệnh ở <a href="#/tai-lieu/S.2-danh-sach-ham">tài liệu myrobot_sdk</a>.</p></div>`;
       scrollTo(0, 0);
     }
     async function mo(id, buoc) {
@@ -64,9 +68,14 @@
         n = nho(id),
         cungCap = cung(b),
         i = cungCap.indexOf(b),
-        sau = cungCap[i + 1],
+        sau = b.soan ? cungCap[i + 1] && '#/lap-trinh/' + cungCap[i + 1].id : KHUNG.mucLuc.baiSau(id)?.di,
         kt = KIENTHUC.KT[id];
       buoc = ['kien-thuc', 'code', 'duc-ket'].includes(buoc) ? buoc : n.hieu || n.qua ? 'code' : 'kien-thuc';
+      // Nút "Học tiếp" mở lại bài này, hoặc bài sau nếu em đã học xong
+      if (id != 'xem-thu' && !KHUNG.dangNap) {
+        st.mo = buoc == 'duc-ket' && n.qua && sau ? sau : '#/lap-trinh/' + id;
+        luu();
+      }
       if (buoc == 'kien-thuc') {
         donHinh = KIENTHUC.moKienThuc(app, b, i, CAP[b.cap], n, luu);
         return;
@@ -74,7 +83,7 @@
       if (buoc == 'duc-ket') return KIENTHUC.moDucKet(app, b, i, CAP[b.cap], n, sau, luu);
       if (b.kieu == 'phieu') return KIENTHUC.moPhieu(app, b, i, CAP[b.cap], n, luu);
       let kieu = b.kieu == 'ca' ? n.kieu || 'khoi' : b.kieu;
-      app.innerHTML = `<div class="lt"><section class="lt-trai"><div class="lt-de"><div class="kt-dau"><p class="duong"><a href="#/lap-trinh/cap-${b.cap}">Lập trình robot, ${CAP[b.cap]}</a> / Bài ${i + 1}</p>${KIENTHUC.thanhBuoc(b, n, 'code')}</div><h1>${b.ten}</h1>${kt.nho ? `<p class="lt-nho"><b>Nhớ lại:</b> ${kt.nho}</p>` : ''}${b.de}<ul class="lt-kiem">${b.kiem.map(k => `<li>${k.t}</li>`).join('')}</ul></div>
+      app.innerHTML = `<div class="lt"><section class="lt-trai"><div class="lt-de"><div class="kt-dau"><p class="duong"><a href="#/lo-trinh/${b.cap}">${CAP[b.cap]}</a> / ${KHUNG.mucLuc.tenSo(id)}</p>${KIENTHUC.thanhBuoc(b, n, 'code')}</div><h1>${b.ten}</h1>${kt.nho ? `<p class="lt-nho"><b>Nhớ lại:</b> ${kt.nho}</p>` : ''}${b.de}<ul class="lt-kiem">${b.kiem.map(k => `<li>${k.t}</li>`).join('')}</ul></div>
    <div class="lt-thanh"><div class="lt-tab" role="group" aria-label="Cách viết chương trình">${b.kieu != 'py' ? '<button type="button" data-k="khoi">Kéo thả</button><button type="button" data-k="py">Python</button>' : '<b>bai_lam.py</b>'}</div><span></span></div><div class="lt-soan"></div>
    <div class="lt-chay"></div></section><section class="lt-phai"><div class="sc-san" aria-label="Mô phỏng robot"><p class="sc-tai" role="status">Đang tải mô phỏng…</p><div class="sc-bao" role="status" hidden></div></div><div class="lt-in"><h2>Màn hình in</h2><pre role="log" aria-label="Kết quả in ra"></pre></div></section></div>`;
       document.body.classList.add('sc-mo');

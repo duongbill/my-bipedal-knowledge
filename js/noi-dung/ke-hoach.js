@@ -313,7 +313,7 @@
   }
   window.KEHOACH = KH;
 
-  // các tiết của một bài, dùng ở trang giới thiệu bài và danh sách Tiểu học
+  // các tiết của một bài, dùng ở trang giới thiệu bài
   window.dsTiet = tiet =>
     `<ol class="kh-tiet">${tiet.map(t => `<li><b>Tiết ${t.so}. ${t.ten}</b><p>${t.lam}</p><p class="nho">Sản phẩm: ${t.sp}</p></li>`).join('')}</ol>`;
 

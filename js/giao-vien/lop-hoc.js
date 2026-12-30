@@ -296,4 +296,3 @@ window.veLopGV = khung => {
   addEventListener('tk-doi', ve);
   ve();
 };
-if (location.hash == '#/giao-vien') window.veLopGV(document.getElementById('gv-lop'));

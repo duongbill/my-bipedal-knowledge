@@ -44,6 +44,7 @@ Mốc đối chiếu: `Mybipedal_rl_lab@1dadd48`, `Mybipedal-deploy@6032fdf`, `m
 | K29 | Tham số `CAN_TIMEOUT` của động cơ RobStride cho động cơ tự ngắt khi mất CAN (20000 ứng với 1 giây) | R.5 | Theo tài liệu RS02 của hãng. Thử trên một động cơ để rời: đặt tham số, rút dây CAN, xem động cơ có ngắt lực không |
 | K30 | Điểm 0 đặt bằng khung loại 6 vẫn còn sau khi tắt nguồn, trên cả ba loại động cơ | R.3 | Đặt điểm 0, tắt bật nguồn, gửi khung stop và đọc lại góc |
 | K31 | Các nguyên nhân lỗi khi robot chuyển động (rung, lệch một bên, yếu dần) | R.6 | Lấy từ tài liệu phần cứng của nhóm. Ghi lại từng lần gặp lỗi thật kèm log |
+| K32 | Số liệu sáu cổng kiểm tra và độ lệch khớp giữa hai phiên bản | 0.6 | Lấy từ báo cáo dự án. Đối chiếu với log huấn luyện, log MuJoCo và số đo động cơ của nhóm |
 
 ### K.2 Đã kiểm chứng
 

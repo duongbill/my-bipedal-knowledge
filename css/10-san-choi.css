@@ -55,7 +55,7 @@ body.sc-mo .chan {
   width: max-content;
   max-width: calc(100% - 2rem);
   padding: 0.8rem 1.1rem;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
   color: var(--chu);
   box-shadow: 0 6px 24px rgb(0 0 0/0.18);
@@ -107,7 +107,7 @@ kbd {
   z-index: 2;
   background: var(--mat);
   border: 1px solid var(--ke);
-  border-radius: 12px;
+  border-radius: 6px;
   box-shadow: 0 2px 10px rgba(18, 36, 58, 0.1);
 }
 .sc button {
@@ -136,7 +136,7 @@ kbd {
   min-height: 44px;
   padding: 0 0.85rem;
   border: 0;
-  border-radius: 9px;
+  border-radius: 5px;
   background: none;
   font-size: 0.95rem;
   font-weight: 600;
@@ -155,7 +155,7 @@ kbd {
 }
 [data-nen='toi'] :is(.sc-canh, .sc-tt) [aria-pressed='true'] {
   background: var(--vang);
-  color: #12243a;
+  color: #17191c;
 }
 .sc-mota {
   margin: 0.1rem 0.85rem 0.35rem;
@@ -289,7 +289,7 @@ kbd {
   padding: 0.2rem 0;
   border: 1px solid var(--ke);
   border-bottom-width: 3px;
-  border-radius: 9px;
+  border-radius: 5px;
   background: var(--mat);
   cursor: pointer;
   line-height: 1.3;
@@ -345,7 +345,7 @@ kbd {
   min-height: 44px;
   padding: 0 0.7rem;
   border: 0;
-  border-radius: 9px;
+  border-radius: 5px;
   background: none;
   font-size: 0.95rem;
   white-space: nowrap;
@@ -390,7 +390,7 @@ kbd {
   padding: 0.5rem 0.6rem 0.5rem 1rem;
   font-size: 0.98rem;
   line-height: 1.45;
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--mat);
   box-shadow: 0 8px 26px rgba(18, 36, 58, 0.25);
 }
@@ -523,7 +523,7 @@ kbd {
     margin: 0;
     padding: 0.3rem;
     border: 1px solid var(--ke);
-    border-radius: 12px;
+    border-radius: 6px;
     background: var(--mat);
   }
   .sc .sc-can {
@@ -601,7 +601,7 @@ kbd {
   min-height: 44px;
   padding: 0 1rem;
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
   color: var(--chu);
   text-decoration: none;
   font-weight: 600;
@@ -610,58 +610,18 @@ kbd {
   border-color: var(--cam);
   background: var(--camn);
 }
-.lt-luoi {
+.lt-dong {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(17rem, 30%)), 1fr));
-  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  gap: 0 2rem;
 }
-.lt-the {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  overflow: hidden;
-  padding-bottom: 1rem;
-  border: 1px solid var(--ke);
-  border-radius: 12px;
-  background: var(--mat);
-  color: var(--chu);
-  text-decoration: none;
-}
-.lt-the:hover {
-  border-color: var(--cam);
-}
-.lt-the img {
-  display: block;
-  width: 100%;
+.lt-dong .bai img {
+  width: 5.5rem;
   height: auto;
   aspect-ratio: 16/9;
   object-fit: cover;
-  margin-bottom: 0.6rem;
-  background: var(--ke);
-}
-.lt-the > :not(img) {
-  margin-left: 1.1rem;
-  margin-right: 1.1rem;
-}
-.lt-the b {
-  font-size: 1.1rem;
-  line-height: 1.35;
-}
-.lt-the span {
-  font-size: 0.95rem;
-  color: var(--mo);
-  line-height: 1.5;
-}
-.lt-the em {
-  margin-top: auto;
-  padding-top: 0.5rem;
-  font-style: normal;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--xanh);
-}
-.lt-the.qua em {
-  color: var(--luc);
+  margin-left: auto;
+  border-radius: 6px;
 }
 .lt {
   display: grid;
@@ -827,7 +787,7 @@ kbd {
   align-items: center;
   min-height: 44px;
   padding: 0 0.85rem;
-  border-radius: 9px;
+  border-radius: 5px;
   color: var(--chu);
   font-weight: 600;
   font-size: 0.95rem;
@@ -873,7 +833,7 @@ kbd {
   gap: 0 0.5rem;
   margin: 0.1rem -0.5rem 0;
   padding: 0.15rem 0.5rem;
-  border-radius: 8px;
+  border-radius: 5px;
 }
 .sc-truot .chon {
   background: var(--xanhn);
@@ -902,6 +862,38 @@ kbd {
 }
 .sc .sc-bao {
   top: 10.4rem;
+}
+/* Máy tính: bảng chọn thành cột hẹp bên trái để không che robot ở giữa */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .sc-dau {
+    width: 15.5rem;
+  }
+  .sc-che a {
+    flex: 1;
+    justify-content: center;
+    padding: 0 0.2rem;
+  }
+  .sc-che a span {
+    display: none;
+  }
+  .sc-canh {
+    flex-direction: column;
+    gap: 0;
+  }
+  .sc-canh button {
+    min-height: 2.2rem;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .sc .sc-bao {
+    top: 1rem;
+  }
+}
+.sc-2t .sc-so [hidden] {
+  display: none;
+}
+.sc-2t .sc-so dd {
+  white-space: nowrap;
 }
 .sc-2t .sc-can ~ .sc-can {
   left: auto;
@@ -1103,7 +1095,7 @@ kbd {
   margin: 0;
   padding: 0.8rem;
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
   font:
     500 0.95rem/1.6 ui-monospace,
     Consolas,
@@ -1136,7 +1128,7 @@ kbd {
   gap: 0.5rem;
   min-height: 44px;
   padding: 0 0.9rem 0 0.5rem;
-  border-radius: 8px;
+  border-radius: 5px;
   color: var(--mo);
   text-decoration: none;
   font-weight: 600;
@@ -1199,7 +1191,7 @@ kbd {
   top: calc(var(--dau) + 1rem);
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--ke);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
 }
 .kt-thu {
@@ -1214,8 +1206,8 @@ kbd {
   min-height: 3.3em;
   margin: 0.7rem 0 0.5rem;
   padding: 0.55rem 0.8rem;
-  border-radius: 8px;
-  background: var(--nen);
+  border-radius: 5px;
+  background: var(--xanhn);
   font-variant-numeric: tabular-nums;
 }
 .kt-keo label {
@@ -1366,7 +1358,7 @@ kbd {
   min-height: 44px;
   padding: 0.4rem 1rem;
   border: 1px solid var(--mo);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
   text-align: left;
   cursor: pointer;
@@ -1389,7 +1381,7 @@ kbd {
   min-height: 44px;
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--mo);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
   font-size: 1rem;
 }
@@ -1398,7 +1390,7 @@ kbd {
   width: 100%;
   padding: 0.5rem 0.7rem;
   border: 1px solid var(--mo);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
   font-size: 1rem;
   line-height: 1.5;
@@ -1462,7 +1454,7 @@ kbd {
   display: grid;
   grid-template-columns: 1fr 1fr;
   border: 1px solid var(--ke);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
   margin-bottom: 0.8rem;
 }
@@ -1492,10 +1484,6 @@ kbd {
   padding: 0.45rem 0.8rem;
   border-left: 4px solid var(--cam);
   background: var(--xanhn);
-}
-.lt-the .lt-kt {
-  color: var(--chu);
-  font-weight: 600;
 }
 @media (max-width: 900px) {
   .kt-hai {
@@ -1663,7 +1651,7 @@ kbd {
 .luong article {
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--ke);
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--mat);
 }
 .luong h3 {

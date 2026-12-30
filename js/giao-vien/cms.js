@@ -42,4 +42,3 @@ addEventListener('hashchange', () => {
     dongLop();
   }
 });
-veCMS();

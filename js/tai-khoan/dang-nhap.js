@@ -156,14 +156,6 @@ export async function vaoLop(ma, ten) {
   baoDoi();
   return L;
 }
-export async function roiLop() {
-  if (!phien.nguoi || !phien.hoSo) return;
-  const moi = { lop: '', gvLop: '', truong: '', tenLop: '' };
-  await updateDoc(doc(db, 'users', phien.nguoi.uid), moi);
-  Object.assign(phien.hoSo, moi);
-  await dayLen();
-  baoDoi();
-}
 // Tài khoản lớp giáo viên tạo sẵn: mã lớp + hs12 + mật khẩu. Xóa tiến độ máy này trước để không lẫn với bạn dùng máy trước.
 export async function dangNhapLop(ma, ten, mk) {
   ma = String(ma).replace(/\D/g, '');

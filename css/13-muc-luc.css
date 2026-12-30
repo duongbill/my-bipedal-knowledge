@@ -1,0 +1,344 @@
+/* Mục lục bên trái (js/khung/muc-luc.js) và trang học từng chặng (js/trang/trang-chu.js). Các file css nạp theo số thứ tự, file sau ghi đè file trước. */
+body.co-ml .chan,
+body:not(.co-ml) #ml {
+  display: none;
+}
+/* Mặc định: ngăn trượt, mở bằng nút "Mục lục" */
+#ml {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 40;
+  width: min(20rem, 88vw);
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 0 0;
+  background: var(--mat);
+  font-size: 0.96rem;
+  line-height: 1.4;
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition:
+    transform 0.18s ease-out,
+    visibility 0.18s;
+}
+#ml.mo {
+  visibility: visible;
+  transform: none;
+  box-shadow: 0 0 0 100vmax rgb(10 20 34 / 0.5);
+}
+#ml > :not(.ml-ds) {
+  flex: none;
+  margin-inline: 1rem;
+}
+.ml-ds {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 1rem 2rem;
+}
+#ml header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+}
+.ml-cap {
+  display: flex;
+  border-bottom: 1px solid var(--ke);
+}
+.ml-cap a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: var(--mo);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ml-cap a:hover {
+  color: var(--chu);
+}
+.ml-cap [aria-current] {
+  color: var(--chu);
+  font-weight: 700;
+  box-shadow: inset 0 -3px var(--cam);
+}
+.ml-dem {
+  margin-block: 0.8rem 0;
+  font-size: 0.9rem;
+  color: var(--mo);
+}
+#ml .vach {
+  height: 6px;
+  margin-block: 0.35rem 0.6rem;
+}
+#ml summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.4rem 0.5rem;
+  border-radius: 5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+#ml summary::-webkit-details-marker {
+  display: none;
+}
+#ml summary span {
+  flex: 1;
+}
+#ml summary small {
+  font-weight: 400;
+  color: var(--mo);
+  font-variant-numeric: tabular-nums;
+}
+#ml details + details {
+  border-top: 1px solid var(--ke);
+}
+#ml details[open] {
+  padding-bottom: 0.5rem;
+}
+.ml-bai {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.55rem 0.5rem 0.55rem 0.3rem;
+  border-radius: 5px;
+  color: var(--chu);
+  text-decoration: none;
+}
+.ml-bai i {
+  flex: none;
+  width: 20px;
+}
+.ml-bai .ic {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+:is(.ml-bai, #ml summary):hover {
+  background: var(--xanhn);
+}
+.ml-bai.nay {
+  background: var(--camn);
+  font-weight: 700;
+}
+#ml .phan {
+  margin: 0 0 0.4rem;
+  background: none;
+}
+.ml-khac {
+  display: grid;
+  margin: 0.8rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--ke);
+}
+.ml-khac a {
+  padding: 0.55rem 0.5rem;
+}
+.ml-khac [aria-current] {
+  color: var(--chu);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ml-mo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-right: 0.8rem;
+  padding: 0 0.9rem 0 0.7rem;
+  vertical-align: middle;
+  border: 1px solid var(--mo);
+  border-radius: 5px;
+  background: var(--mat);
+  color: var(--chu);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ml-mo svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.lop.mot {
+  display: block;
+}
+/* Đủ chỗ thì mục lục đứng yên bên trái. Bước Lập trình (sc-mo) cần cả bề ngang nên vẫn thu lại */
+@media (min-width: 1200px) {
+  body.co-ml:not(.sc-mo) {
+    --ml: 19rem;
+    --le-ml: max(0px, (100% - var(--rong)) / 2);
+  }
+  body.co-ml:not(.sc-mo) #ml {
+    left: var(--le-ml);
+    top: var(--dau);
+    z-index: 10;
+    width: var(--ml);
+    border-right: 1px solid var(--ke);
+    visibility: visible;
+    transform: none;
+    transition: none;
+    box-shadow: none;
+  }
+  body.co-ml:not(.sc-mo) #app {
+    margin-left: calc(var(--le-ml) + var(--ml));
+    margin-right: var(--le-ml);
+  }
+  body.co-ml:not(.sc-mo) .day {
+    left: calc(var(--le-ml) + var(--ml));
+    right: var(--le-ml);
+  }
+  body.co-ml:not(.sc-mo) :is(#ml header, .ml-mo) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ml {
+    transition: none;
+  }
+}
+
+/* Trang học: mỗi lần một chặng */
+.cg {
+  max-width: 62rem;
+  padding: 1.8rem 2.2rem 4rem;
+}
+.cg-dau {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+.cg-dau h1 {
+  margin: 0 0 0.5rem;
+}
+.cg-dau p {
+  margin: 0;
+}
+.cg-dau img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.cg-bai {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 0.2rem 0.9rem;
+  align-items: center;
+  min-height: 60px;
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--ke);
+  color: var(--chu);
+  text-decoration: none;
+}
+.cg-bai:hover {
+  background: var(--xanhn);
+}
+.cg-bai b {
+  font-weight: 600;
+}
+.cg-bai small {
+  color: var(--mo);
+}
+.cg-bai.nay {
+  border: 0;
+  border-radius: 6px;
+  background: var(--camn);
+  padding-block: 1.1rem;
+}
+.cg-bai.nay b {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.cg-bai p {
+  grid-column: 2;
+  margin: 0;
+  color: var(--mo);
+}
+.cg-bai.nay .nut {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+}
+.cg-chuyen {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.cg-chuyen :last-child {
+  margin-left: auto;
+}
+.cg-gt {
+  max-width: 62rem;
+  padding: 1.8rem 2.2rem 4rem;
+}
+.cg-gt .doi {
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 2.4rem;
+}
+.cg-gt .doi:not(:has(.xuong)) {
+  display: block;
+}
+.cg-gt .dat {
+  grid-template-columns: minmax(0, 1fr);
+}
+.them-ct {
+  margin-top: 2.4rem;
+  border-top: 1px solid var(--ke);
+}
+.them-ct summary {
+  min-height: 52px;
+  padding: 0.8rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.them-ct .cach:first-of-type {
+  margin-top: 1rem;
+}
+@media (max-width: 720px) {
+  .cg,
+  .cg-gt {
+    padding: 1rem 1.1rem 3rem;
+  }
+  .cg-dau {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .cg-dau img {
+    display: none;
+  }
+  .cg-bai {
+    grid-template-columns: 22px minmax(0, 1fr);
+    padding-inline: 0.4rem;
+  }
+  .cg-bai > small {
+    grid-column: 2;
+  }
+  .cg-bai.nay {
+    padding: 1rem 0.9rem;
+  }
+  .cg-bai.nay .nut {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    margin-top: 0.7rem;
+  }
+  .cg-chuyen {
+    flex-direction: column-reverse;
+  }
+  .cg-chuyen .nut {
+    margin: 0;
+    text-align: center;
+  }
+  .cg-gt .doi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

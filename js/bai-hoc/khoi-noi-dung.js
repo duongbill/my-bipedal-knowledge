@@ -25,7 +25,6 @@
     hoi: (k, l, viec) => hoiNhanh(k.hoi, viec('Trả lời đúng câu hỏi nhanh để sang phần tiếp')),
     du(k, l, viec) {
       const truoc = k.du == 1,
-        luuDu = st.du[l.id] || [],
         xong = viec(truoc ? 'Chọn dự đoán của em để bắt đầu' : 'Trả lời lại câu dự đoán để tiếp tục'),
         q = l.dudoan;
       const d = el(

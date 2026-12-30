@@ -30,7 +30,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 5px;
   background: none;
   color: var(--chu);
   cursor: pointer;
@@ -70,7 +70,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
   min-height: 44px;
   padding: 0 0.8rem;
   border: 0;
-  border-radius: 8px;
+  border-radius: 5px;
   background: none;
   font-weight: 600;
   white-space: nowrap;
@@ -89,7 +89,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
   list-style: none;
   counter-reset: s;
   border: 1px solid var(--ke);
-  border-radius: 14px;
+  border-radius: 6px;
   background: var(--mat);
   box-shadow: 0 14px 36px rgba(18, 36, 58, 0.22);
 }
@@ -100,7 +100,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
   display: flex;
   gap: 0.7rem;
   padding: 0.55rem 0.7rem;
-  border-radius: 8px;
+  border-radius: 5px;
   color: var(--chu);
   text-decoration: none;
   line-height: 1.35;
@@ -177,7 +177,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
 .hoc-noi {
   height: 112px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 6px;
   background: linear-gradient(118deg, transparent 0 62%, var(--vangd) 62%) var(--vang);
 }
 .hoc-noi img {
@@ -189,7 +189,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
 .hoc-viec {
   position: relative;
   padding: 0.8rem 1rem 0.8rem 3rem;
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--xanhn);
   font-weight: 600;
 }
@@ -470,7 +470,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
 }
 .choi > header nav .roi {
   background: var(--vang);
-  color: #12243a;
+  color: #17191c;
 }
 .choi > header nav [aria-current] {
   outline: 3px solid var(--cam);
@@ -495,8 +495,8 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
   max-width: min(36rem, calc(100% - 2.4rem));
   padding: 0.7rem 1.2rem 0.7rem 0.7rem;
   border-radius: 22px;
-  background: #fffdf8;
-  color: #12243a;
+  background: #fff;
+  color: #17191c;
   box-shadow: 0 8px 24px rgba(10, 24, 70, 0.28);
 }
 .choi-loi img {
@@ -522,8 +522,8 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
   height: 52px;
   border: 0;
   border-radius: 50%;
-  background: #ffe7c2;
-  color: #c4470d;
+  background: #fff0bd;
+  color: #17191c;
   cursor: pointer;
 }
 .choi-loi button[hidden] {
@@ -572,12 +572,6 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
   justify-content: center;
   gap: 0.9rem;
 }
-.choi-duoi {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.9rem 2.4rem;
-}
 .choi-ban .choi-lenh {
   background: #2f5bd8;
   color: #fff;
@@ -587,13 +581,6 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
 }
 .choi-ban .choi-lenh:disabled {
   opacity: 0.45;
-}
-.choi-ban .choi-chay {
-  background: #157347;
-  color: #fff;
-}
-.choi-ban .choi-chay:disabled {
-  opacity: 0.4;
 }
 .choi-lam.roi::after {
   content: '✓';
@@ -615,7 +602,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
 }
 .choi-mat [aria-pressed='true'] {
   background: #fcc038;
-  color: #1c1205;
+  color: #17191c;
 }
 .choi-sao {
   position: absolute;
@@ -648,11 +635,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
     display: none;
   }
 }
-.choi-vao {
-  min-height: 60px;
-  padding: 0.6rem 2rem;
-  font-size: 1.2rem;
-}
+
 .choi-gv ul {
   padding-left: 1.3rem;
 }
@@ -724,10 +707,6 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
     padding: 0.4rem 0.2rem;
     font-size: 0.95rem;
   }
-  .choi-duoi {
-    gap: 0.55rem;
-    width: 100%;
-  }
   .choi-xong .nut {
     flex: 1;
   }
@@ -791,8 +770,7 @@ body:is([data-trang='hoc'], [data-trang='choi']) :is(.top, .chan) {
     padding: 0.3rem 0.8rem;
     font-size: 1rem;
   }
-  .choi-hang,
-  .choi-duoi {
+  .choi-hang {
     gap: 0.45rem;
     width: 100%;
   }

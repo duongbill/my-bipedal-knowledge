@@ -57,6 +57,8 @@ window.trangVaoLop = (khung, maSan = '') => {
       return;
     }
     if (phien.nguoi && phien.hoSo?.moi) {
+      // Tài khoản nạp xong thì trang vẽ lại: giữ tên em đang gõ dở
+      const dangGo = khung.querySelector('.vl-ten [name=ten]')?.value || '';
       khung.innerHTML = `<div class="hep vl"><div class="vl-the"><p class="vl-nhan">Chào em!</p><h1>Em tên là gì?</h1>
         <p class="vl-mo">Đây là lần đầu em vào tài khoản <b>hs${esc(phien.hoSo.so)}</b> của lớp <b>${esc(phien.hoSo.tenLop)}</b>. Viết tên gọi của em để thầy cô biết bài nào là của em.</p>
         <form class="vl-form vl-ten"><label>Tên của em<input name="ten" autocomplete="given-name" maxlength="40" placeholder="Ví dụ: Minh" required></label>
@@ -78,6 +80,7 @@ window.trangVaoLop = (khung, maSan = '') => {
           bt.disabled = false;
         }
       };
+      f.elements.ten.value = dangGo;
       f.elements.ten.focus();
       return;
     }

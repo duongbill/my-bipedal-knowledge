@@ -26,6 +26,7 @@ Phiên bản mã dùng để đối chiếu: `Mybipedal_rl_lab@1dadd48`, `Mybipe
 - [0.3 Hai kho mã nối với nhau thế nào](00-mo-dau/0.3-hai-kho-ma.md)
 - [0.4 Cách đọc tài liệu này](00-mo-dau/0.4-cach-doc-tai-lieu.md)
 - [0.5 Kiến thức cần có trước](00-mo-dau/0.5-kien-thuc-can-co.md)
+- [0.6 Kết quả kiểm tra của dự án](00-mo-dau/0.6-ket-qua-kiem-tra.md)
 
 ### Bắt đầu nhanh
 

@@ -49,7 +49,6 @@ async function dayLen(lanLai = false) {
     phien.hen = setTimeout(dayLen, 30000);
   }
 }
-export const dongBo = dayLen;
 addEventListener('tien-do-doi', () => {
   if (!phien.nguoi) return;
   clearTimeout(phien.hen);

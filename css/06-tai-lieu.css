@@ -48,7 +48,7 @@
 .tl-than .cuon {
   margin: 0 0 1.2rem;
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
 }
 .tl-than table {
@@ -82,7 +82,7 @@
   padding: 1rem 1.1rem;
   background: var(--dam);
   color: #e8eef5;
-  border-radius: 8px;
+  border-radius: 5px;
   overflow-x: auto;
   line-height: 1.5;
 }
@@ -161,7 +161,7 @@
   padding: 0.6rem 1rem;
   background: var(--mat);
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
   font-size: 0.93rem;
 }
 .tl-tren summary {
@@ -189,7 +189,7 @@
   margin: 2rem 0 1rem;
   padding: 0.8rem 1rem;
   background: var(--lucn);
-  border-radius: 8px;
+  border-radius: 5px;
 }
 .tl-danh label {
   display: flex;
@@ -214,7 +214,7 @@
   flex-direction: column;
   padding: 0.8rem 1rem;
   border: 1px solid var(--ke);
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--mat);
   text-decoration: none;
   font-weight: 600;
@@ -233,7 +233,7 @@
   display: block;
   padding: 0.55rem 0.8rem;
   margin-bottom: 0.8rem;
-  border-radius: 8px;
+  border-radius: 5px;
   text-decoration: none;
   font-weight: 600;
   color: var(--chu);
@@ -257,7 +257,7 @@
   justify-content: space-between;
   gap: 0.6rem;
   padding: 0.45rem 0.7rem;
-  border-radius: 8px;
+  border-radius: 5px;
   cursor: pointer;
   font-weight: 600;
   list-style-position: inside;
@@ -306,7 +306,7 @@
 .tl-kq a {
   display: block;
   padding: 0.55rem 0.6rem;
-  border-radius: 8px;
+  border-radius: 5px;
   text-decoration: none;
   color: var(--chu);
 }
@@ -373,7 +373,7 @@
 .hinh img {
   max-width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: 5px;
   border: 1px solid var(--ke);
   background: #fff;
 }
@@ -381,7 +381,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
+  border-radius: 6px;
 }
 .hinh figcaption {
   margin-top: 0.55rem;
@@ -402,7 +402,7 @@
   margin: 1.4rem 0 1.8rem;
   padding: 1rem 1.1rem 1.1rem;
   border: 2px solid var(--vang);
-  border-radius: 14px;
+  border-radius: 6px;
   background: var(--mat);
   position: relative;
 }
@@ -482,7 +482,7 @@
   padding: 0.3rem 0.75rem;
   min-height: 36px;
   border: 1px solid var(--mo);
-  border-radius: 8px;
+  border-radius: 5px;
   background: transparent;
   color: var(--chu);
   cursor: pointer;
@@ -493,8 +493,8 @@
 .tt-ve {
   display: block;
   width: 100%;
-  border-radius: 10px;
-  background: var(--nen);
+  border-radius: 5px;
+  background: var(--xanhn);
 }
 .tt-so {
   margin: 0.6rem 0 0;
@@ -585,7 +585,7 @@
   min-height: 46px;
   padding: 0.5rem 0.7rem;
   border: 1px solid var(--mo);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
   color: var(--chu);
   font: inherit;
@@ -603,8 +603,8 @@
 .tuongtac .tt-lenh {
   display: block;
   padding: 0.6rem 0.7rem;
-  border-radius: 8px;
-  background: var(--nen);
+  border-radius: 5px;
+  background: var(--xanhn);
   color: var(--chu);
   overflow-wrap: anywhere;
   user-select: all;
@@ -676,7 +676,7 @@
   padding: 0.6rem 1rem;
   border: 1px dashed var(--ke);
   border-left: 4px solid var(--luc);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
 }
 .tl-than details summary {
@@ -701,17 +701,6 @@
   border-width: 0 0 1px;
   padding: 0 0 1.6rem !important;
   background: none;
-}
-.tq-nhan {
-  display: inline-block;
-  margin: 0 0 0.8rem;
-  padding: 0.2rem 0.7rem;
-  border-radius: 99px;
-  background: var(--mat);
-  border: 1px solid var(--ke);
-  color: var(--cam);
-  font-size: 0.85rem;
-  font-weight: 600;
 }
 .tq .tq-dau h1 {
   margin: 0 0 0.6rem;
@@ -774,7 +763,7 @@
 .tq-lt {
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--ke);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
 }
 .tq-lt h3 {
@@ -897,7 +886,7 @@
   gap: 0.4rem;
   padding: 1rem 1.2rem;
   border: 1px solid var(--ke);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
   color: var(--chu);
   text-decoration: none;

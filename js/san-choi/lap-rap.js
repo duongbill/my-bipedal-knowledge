@@ -265,8 +265,7 @@
       keo = null,
       tachDich = 0,
       tach = 0,
-      hen = 0,
-      ngang = false;
+      hen = 0;
     khay.innerHTML = LOAI.map(
       k =>
         `<button type="button" data-k="${k}"><img src="${ANH[k]}" alt="" width="200" height="150" draggable="false"><span>${tenLoai(k)}</span><small></small></button>`,

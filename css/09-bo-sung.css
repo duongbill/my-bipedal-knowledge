@@ -4,7 +4,7 @@
   z-index: 4;
   box-shadow:
     0 0 0 5px #ffd34d,
-    0 0 0 8px #12243a;
+    0 0 0 8px #17191c;
 }
 .choi-tay {
   position: fixed;
@@ -18,7 +18,7 @@
   width: 58px;
   height: 70px;
   fill: #fff;
-  stroke: #12243a;
+  stroke: #17191c;
   stroke-width: 1.3;
   stroke-linejoin: round;
   filter: drop-shadow(0 4px 6px rgba(10, 24, 70, 0.45));
@@ -42,13 +42,13 @@
     100% {
       box-shadow:
         0 0 0 0 #ffd34d,
-        0 0 0 1px #12243a;
+        0 0 0 1px #17191c;
       transform: scale(1);
     }
     50% {
       box-shadow:
         0 0 0 7px #ffd34d,
-        0 0 0 10px #12243a;
+        0 0 0 10px #17191c;
       transform: scale(1.03);
     }
   }
@@ -131,7 +131,7 @@
 .tu-nham {
   padding: 0.4rem 0.6rem;
   border-radius: 6px;
-  background: var(--nen);
+  background: var(--xanhn);
   font-size: 0.88rem;
 }
 .tu-nham {
@@ -252,13 +252,7 @@
 }
 
 /* hành trình năm chặng: trang Chương trình học, danh sách bài Tiểu học, câu "Robot lúc này" */
-.ht-tt {
-  margin: 0.5rem 0 0.3rem;
-  color: var(--mo);
-}
-.ht-tt b {
-  color: var(--chu);
-}
+
 .ht {
   list-style: none;
   margin: 0;
@@ -273,14 +267,14 @@
   align-items: center;
   padding: 0.9rem;
   border: 1px solid var(--ke);
-  border-radius: 16px;
+  border-radius: 6px;
   background: var(--mat);
 }
 .ht img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: 5px;
 }
 .ht h3 {
   margin: 0 0 0.3rem;
@@ -310,82 +304,7 @@
   font-size: 0.97rem;
   line-height: 1.5;
 }
-.th-chang {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1.8rem;
-  align-items: start;
-  margin-bottom: 2.6rem;
-}
-.th-anh img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 18px;
-}
-.th-chang h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin: 0;
-  font-size: 1.5rem;
-  line-height: 1.25;
-}
-.th-chang h3 i {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 50%;
-  background: var(--vang);
-  color: #12243a;
-  font-style: normal;
-  font-size: 1.15rem;
-}
-.th-bai {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.2rem 1rem;
-  margin-top: 0.8rem;
-  padding: 1rem 1.1rem;
-  border: 2px solid var(--ke);
-  border-radius: 16px;
-  background: var(--mat);
-  color: var(--chu);
-  text-decoration: none;
-}
-.th-bai > * {
-  grid-column: 1;
-}
-.th-bai b {
-  font-size: 1.15rem;
-}
-.th-bai small {
-  color: var(--mo);
-  font-size: 0.93rem;
-}
-.th-bai em {
-  grid-column: 2;
-  grid-row: 1/4;
-  align-self: center;
-  font-style: normal;
-  color: var(--mo);
-  font-size: 0.93rem;
-  text-align: center;
-  max-width: 9rem;
-}
-.th-bai.mo {
-  border-color: var(--cam);
-}
-.th-bai.mo em {
-  padding: 0.7rem 1.1rem;
-  border-radius: 12px;
-  background: var(--cam);
-  color: var(--trennut);
-  font-weight: 700;
-  font-size: 1rem;
-}
+
 @media (max-width: 1020px) {
   .ht > li {
     grid-template-columns: 11rem minmax(0, 1fr);
@@ -405,23 +324,6 @@
   }
   .ht dd {
     font-size: 1rem;
-  }
-  .th-chang {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-  .th-bai {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .th-bai em {
-    grid-column: 1;
-    grid-row: auto;
-    justify-self: start;
-    max-width: none;
-    margin-top: 0.4rem;
-  }
-  .th-bai.mo em {
-    justify-self: stretch;
   }
 }
 .cach .buoc + p {
@@ -444,7 +346,7 @@
 .kh-dk nav a {
   padding: 0.5rem 1.1rem;
   border: 1px solid var(--ke);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
   color: var(--chu);
   text-decoration: none;
@@ -525,62 +427,8 @@
 .kh-tiet p {
   margin: 0.15rem 0 0;
 }
-.kh-xem {
-  margin: 0.2rem 0 0 1.1rem;
-}
-.kh-xem summary {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  cursor: pointer;
-  color: var(--cam);
-  font-weight: 600;
-}
-.kh-xem summary::before {
-  content: '+';
-  width: 1.2rem;
-  font-size: 1.2rem;
-}
-.kh-xem[open] summary::before {
-  content: '−';
-}
-.kh-xem .kh-tiet {
-  padding-bottom: 0.8rem;
-}
-.kh-bac {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
-}
-.kh-bac a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 1.2rem 1.3rem;
-  border: 1px solid var(--ke);
-  border-radius: 16px;
-  background: var(--mat);
-  color: var(--chu);
-  text-decoration: none;
-}
-.kh-bac a:hover {
-  border-color: var(--cam);
-}
-.kh-bac b {
-  font-size: 1.9rem;
-  line-height: 1.2;
-}
-.kh-bac small {
-  margin-top: auto;
-  padding-top: 0.5rem;
-  color: var(--cam);
-  font-weight: 600;
-  font-size: 1rem;
-}
+
 @media (max-width: 720px) {
-  .kh-bac {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .kh-dk nav {
     width: 100%;
   }
@@ -605,7 +453,7 @@
     margin-bottom: 0.8rem;
     padding: 0.9rem 1rem;
     border: 1px solid var(--ke);
-    border-radius: 14px;
+    border-radius: 6px;
     background: var(--mat);
     font-size: 1rem;
   }
@@ -659,7 +507,7 @@
   }
   .kh,
   .kh * {
-    color: #12243a !important;
+    color: #17191c !important;
     background: none !important;
   }
   .kh td small {

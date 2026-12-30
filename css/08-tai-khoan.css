@@ -68,7 +68,7 @@
   width: min(340px, calc(100vw - 16px));
   padding: 1rem 1.1rem;
   border: 1px solid var(--ke);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
   box-shadow: 0 12px 32px rgba(18, 36, 58, 0.16);
 }
@@ -86,8 +86,8 @@
   display: grid;
   gap: 0.25rem;
   padding: 0.6rem 0.7rem;
-  border-radius: 8px;
-  background: var(--nen);
+  border-radius: 5px;
+  background: var(--xanhn);
   font-size: 0.92rem;
 }
 .tk-tt {
@@ -193,7 +193,7 @@
 }
 .kb.kH {
   --m: #fcc038;
-  color: #1c1205;
+  color: #17191c;
   cursor: default;
   border-radius: 20px 20px 7px 7px;
   touch-action: auto;
@@ -246,7 +246,7 @@
   border: 0;
   border-radius: 17px;
   background: #fff;
-  color: #1c1205;
+  color: #17191c;
   font: inherit;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -505,7 +505,7 @@
   margin: 0 auto;
   border-radius: 50%;
   background: #fcc038;
-  color: #12243a;
+  color: #17191c;
   box-shadow:
     0 0 0 7px var(--mat),
     0 0 0 11px #f7a41f;
@@ -750,7 +750,7 @@
   gap: 0.1rem;
   padding: 0.6rem 0.7rem;
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
 }
 .tk-lop span {
   font-size: 0.78rem;
@@ -774,13 +774,7 @@
   margin: 2rem auto;
 }
 .vl-the {
-  padding: 1.8rem 1.6rem;
-  border: 1px solid var(--ke);
-  border-radius: 16px;
-  background: linear-gradient(160deg, var(--camn), var(--mat) 60%);
-}
-.vl-xong {
-  background: linear-gradient(160deg, var(--lucn), var(--mat) 60%);
+  padding: 0;
 }
 .vl-nhan {
   margin: 0 0 0.3rem;
@@ -828,7 +822,7 @@
   min-height: 48px;
   padding: 0.5rem 0.8rem;
   border: 1px solid var(--mo);
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--mat);
   color: var(--chu);
   font: inherit;
@@ -864,12 +858,6 @@
   font-weight: 600;
   min-height: 1.2em;
 }
-.vl-hoac {
-  text-align: center;
-  color: var(--mo);
-  margin: 1rem 0 0.6rem;
-  font-size: 0.9rem;
-}
 .vl-doi {
   margin-top: 1.4rem;
 }
@@ -885,13 +873,8 @@
   margin: 1rem 0 2.4rem;
 }
 .lh {
-  padding: 1.4rem 1.5rem;
-  border: 1px solid var(--ke);
-  border-radius: 14px;
-  background: var(--mat);
-}
-.lh-moi {
-  background: linear-gradient(160deg, var(--camn), var(--mat) 65%);
+  padding: 1.2rem 0 0;
+  border-top: 2px solid var(--chu);
 }
 .lh h2 {
   margin: 0 0 0.5rem;
@@ -923,7 +906,7 @@
   min-height: 44px;
   padding: 0.4rem 0.7rem;
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
   color: var(--chu);
   font: inherit;
@@ -942,7 +925,7 @@
   padding: 1rem 1.1rem;
   border: 1px solid var(--ke);
   border-left: 5px solid var(--luc);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
 }
 .lh-lop.lh-dong {
@@ -953,8 +936,8 @@
   display: grid;
   place-items: center;
   padding: 0.4rem 0.9rem;
-  border-radius: 10px;
-  background: var(--nen);
+  border-radius: 5px;
+  background: var(--xanhn);
   text-align: center;
 }
 .lh-ma small {
@@ -993,21 +976,6 @@
   color: var(--do) !important;
   border-color: var(--don) !important;
 }
-.lh-ct {
-  grid-column: 1/-1;
-}
-.lh-ct:empty {
-  display: none;
-}
-.lh-dem {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0.6rem 0;
-}
-.lh-dem button {
-  margin-left: auto;
-}
 .lh-giau td {
   opacity: 0.5;
 }
@@ -1032,7 +1000,7 @@
   gap: 0.5rem;
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
 }
 .lh-xin span {
   flex: 1;
@@ -1105,9 +1073,6 @@
   .lh-ma {
     justify-self: start;
   }
-  .lh {
-    padding: 1.1rem;
-  }
 }
 /* ---------- Tài khoản lớp (hs1, hs2…): js/tk-lop.js ---------- */
 .lh-tk,
@@ -1125,7 +1090,7 @@
 .lh-tk {
   padding: 0.7rem 0.9rem;
   border: 1px dashed var(--ke);
-  border-radius: 10px;
+  border-radius: 5px;
 }
 .lh-tk summary {
   cursor: pointer;
@@ -1154,14 +1119,14 @@
   margin: 0 0 1.1rem;
   padding: 4px;
   border: 1px solid var(--ke);
-  border-radius: 12px;
-  background: var(--nen);
+  border-radius: 6px;
+  background: var(--xanhn);
 }
 .vl-cach button {
   min-height: 44px;
   padding: 0.4rem 0.6rem;
   border: 0;
-  border-radius: 9px;
+  border-radius: 5px;
   background: none;
   color: var(--mo);
   font: inherit;
@@ -1193,7 +1158,7 @@
   margin-bottom: 0.5rem;
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--mo);
-  border-radius: 10px;
+  border-radius: 5px;
   color: var(--chu);
   text-decoration: none;
 }
@@ -1298,7 +1263,7 @@
   min-width: 60px;
   min-height: 44px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 5px;
   background: none;
   color: var(--cam);
   font: inherit;
@@ -1323,7 +1288,7 @@
   padding: 0.6rem 0.8rem;
   border-left: 3px solid var(--vang);
   border-radius: 0 8px 8px 0;
-  background: var(--nen);
+  background: var(--xanhn);
   font-size: 0.92rem;
 }
 .vl-chon input {
@@ -1445,7 +1410,7 @@
 .lh-cua > * {
   padding: 1.2rem;
   border: 1px solid var(--ke);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--mat);
 }
 .lh-cua h3 {
@@ -1510,7 +1475,7 @@
   height: 44px;
   padding: 0.4rem 0.7rem;
   border: 1px solid var(--ke);
-  border-radius: 8px;
+  border-radius: 5px;
   background: var(--mat);
   color: var(--chu);
   font: inherit;
@@ -1525,7 +1490,7 @@
 }
 .cms-tk-ds .cuon {
   border: 1px solid var(--ke);
-  border-radius: 10px;
+  border-radius: 5px;
 }
 .cms-tk-ds code {
   font-family: ui-monospace, Consolas, monospace;
@@ -1588,7 +1553,7 @@
 .in-o {
   padding: 0.8rem 1rem;
   border: 2px dashed var(--ke);
-  border-radius: 10px;
+  border-radius: 5px;
   background: var(--mat);
   break-inside: avoid;
 }

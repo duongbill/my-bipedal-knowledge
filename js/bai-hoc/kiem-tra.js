@@ -110,14 +110,13 @@
       if (dat) st.qua[l.id] = Math.max(st.qua[l.id] || 0, diem);
       luu();
       const ke = DS[l.b][l.i + 1];
-      w.innerHTML = `<div class="the ketqua ${dat ? 'dat' : 'chua'}" tabindex="-1"><p class="diem">${diem}<small>/10</small></p><div><h3>${muc}</h3><p>${dat ? `Em đã chinh phục bài này. Bài "${ke.ten}" vừa mở khóa.<br><a href="#/lo-trinh/${l.b}">Robot của em có thêm ${LOTRINH[l.b].lap[l.ci][1]}</a>` : diem >= DAT ? 'Em đủ điểm câu hỏi nhưng chưa hoàn thành nhiệm vụ 3D.' : `Cần ít nhất ${DAT} câu đúng. Em xem lại các phần dưới đây rồi làm đề mới nhé.`}</p></div>${dat ? KHUNG.anhTG('b', '') : ''}</div>
+      w.innerHTML = `<div class="the ketqua ${dat ? 'dat' : 'chua'}" tabindex="-1"><p class="diem">${diem}<small>/10</small></p><div><h3>${muc}</h3><p>${dat ? `Em đã chinh phục bài này. Bài "${ke.ten}" vừa mở khóa.<br><a href="#/lo-trinh/${l.b}/gioi-thieu">Robot của em có thêm ${LOTRINH[l.b].lap[l.ci][1]}</a>` : diem >= DAT ? 'Em đủ điểm câu hỏi nhưng chưa hoàn thành nhiệm vụ 3D.' : `Cần ít nhất ${DAT} câu đúng. Em xem lại các phần dưới đây rồi làm đề mới nhé.`}</p></div>${dat ? KHUNG.anhTG('b', '') : ''}</div>
    <h3>Kết quả theo mục tiêu</h3><ul class="theo">${l.muctieu.map((m, i) => `<li><span>${m[2]}</span><i><em style="width:${theo[i] * 100}%"></em></i><b>${Math.round(theo[i] * 100)} %</b>${theo[i] < 0.99 ? `<a href="#/bai/${l.id}/${m[3] + 1}">Xem lại: ${l.phan[m[3]].ten}</a>` : '<span class="vung">Đã vững</span>'}</li>`).join('')}</ul>
    <h3>Từng câu</h3><ol class="chitiet">${de.map((q, i) => `<li class="${ok[i] ? 'dung' : 'sai'}"><p>${q.q}</p><p class="nho"><b>${ok[i] ? 'Đúng.' : 'Chưa đúng.'}</b> Em trả lời: ${q.a ? q.a[tl[i]] : vn(tl[i], 4) + ' ' + q.dv}.${dat ? ' ' + q.g : ''}</p></li>`).join('')}<li class="${nv ? 'dung' : 'sai'}"><p>Nhiệm vụ trên mô hình 3D</p><p class="nho"><b>${nv ? 'Hoàn thành.' : 'Chưa hoàn thành.'}</b></p></li></ol>${dat ? '' : '<p class="nho">Lời giải chi tiết hiện ra khi em đạt, để lần làm lại vẫn là tự em nghĩ.</p>'}`;
       const h = el('', 'hang');
       if (!dat) h.append(nut('Làm lại với đề mới', lam));
       w.append(h);
       if (dat) xongKT();
-      KHUNG.veBen(l);
       $('.ketqua', w).focus({ preventScroll: true });
       w.scrollIntoView({ block: 'start' });
     }

@@ -1,26 +1,6 @@
 /* Chỉnh theo cỡ màn hình cho các file phía trên. Các file css nạp theo số thứ tự, file sau ghi đè file trước. */
-/* máy tính bảng dọc và điện thoại dọc: mô hình nằm dưới tiêu đề, nút đẩy ngay dưới mô hình */
+/* máy tính bảng dọc và điện thoại dọc */
 @media (max-width: 1000px) and (min-height: 501px), (max-width: 1000px) and (orientation: portrait) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: 1rem;
-    min-height: 0;
-    padding-top: 2rem;
-    padding-bottom: 1.6rem;
-    background: radial-gradient(circle at 50% 45%, var(--san1), var(--san2) 74%);
-  }
-  .hero .san {
-    position: relative;
-    height: min(42vh, 460px);
-    margin: 0 -1.4rem;
-    background: none;
-    order: 1;
-  }
-  .thu-tay {
-    grid-column: 1;
-    order: 2;
-  }
   .trang-da {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
@@ -35,32 +15,11 @@
   }
 }
 @media (max-width: 720px) {
-  .hero h1 {
-    font-size: 2.05rem;
-    margin-bottom: 0.7rem;
-  }
-  .loi p {
-    font-size: 1.02rem;
-  }
-  .loi .hang {
-    margin-top: 1.2rem;
-  }
-  .hero .loi .nut {
-    flex: 1 1 auto;
-    padding: 0.4rem 0.9rem;
-  }
-  .hero .san {
-    height: min(36vh, 320px);
-  }
-  .khoi,
-  .khoi + .tacgia,
-  .tacgia + .khoi {
+  .khoi {
     margin-top: 3rem;
   }
   .gt,
   .bia-da,
-  .bac3,
-  .kho > div,
   .doi-anh {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -74,31 +33,7 @@
   .chan section {
     grid-column: 1/-1;
   }
-  .ct3 .tacgia {
-    grid-template-columns: 7rem minmax(0, 1fr);
-    margin: 0;
-  }
-  .ct3 .tacgia > div {
-    grid-column: auto;
-    order: 0;
-    padding: 1.2rem 0;
-  }
-  .ct3 .tacgia img {
-    height: auto;
-  }
-  .bando {
-    aspect-ratio: auto;
-    height: 860px;
-  }
-  .tram {
-    width: 108px;
-  }
-  .tram b {
-    max-width: 10rem;
-  }
-  .bot {
-    height: 84px;
-  }
+
   .xuong {
     flex-direction: column;
   }
@@ -119,8 +54,7 @@
 }
 /* màn hình cảm ứng: nút và thanh trượt to hơn cho dễ chạm */
 @media (pointer: coarse) {
-  .keo input,
-  .thu-tay input {
+  .keo input {
     height: 44px;
   }
   .nut.nhonho,
@@ -172,8 +106,7 @@
     font-size: 0.92rem;
   }
   .noi,
-  .hep,
-  .khoa2 {
+  .hep {
     padding-left: 1.1rem;
     padding-right: 1.1rem;
   }
@@ -224,9 +157,6 @@
     min-height: 38px;
     padding: 0.2rem 0.9rem;
   }
-  .so-lieu {
-    grid-template-columns: repeat(4, auto);
-  }
 
   .thinghiem {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -242,8 +172,7 @@
     z-index: 5;
     background: var(--nen);
   }
-  .keo input,
-  .thu-tay input {
+  .keo input {
     height: 36px;
   }
   .bang {
@@ -292,73 +221,8 @@
     margin-bottom: 0.8rem;
   }
 }
-/* điện thoại xoay ngang: sân thử hai cột, bản đồ vừa chiều ngang */
+/* điện thoại xoay ngang: bản đồ vừa chiều ngang */
 @media (max-height: 500px) and (orientation: landscape) {
-  .hero {
-    grid-template-columns: minmax(0, 36%) minmax(0, 1fr) 13.4rem;
-    min-height: calc(100dvh - var(--dau));
-    padding-top: 0.7rem;
-    padding-bottom: 0.7rem;
-  }
-  .hero h1 {
-    font-size: 1.45rem;
-    margin-bottom: 0.4rem;
-  }
-  .hero .san {
-    height: auto;
-  }
-  .hero .loi p {
-    font-size: 0.88rem;
-  }
-  .loi .hang {
-    margin-top: 0.7rem;
-    gap: 0.4rem;
-  }
-  .hero .loi .nut {
-    min-height: 40px;
-    padding: 0.2rem 0.8rem;
-    font-size: 0.88rem;
-  }
-  .cu-day {
-    gap: 0.3rem;
-  }
-  .cu-day .nut {
-    font-size: 0.74rem;
-    min-height: 40px;
-    padding: 0.2rem 0;
-  }
-  .thu-tay {
-    gap: 0.25rem;
-    padding: 0.6rem 0.8rem;
-    font-size: 0.88rem;
-  }
-  .thu-tay h2 {
-    font-size: 0.95rem;
-    margin: 0;
-  }
-  .thu-tay > p,
-  .thu-tay label,
-  .binh {
-    font-size: 0.84rem;
-  }
-  .bando {
-    aspect-ratio: 1200/690;
-    height: auto;
-  }
-  .tram {
-    width: 15.5%;
-  }
-  .tram b {
-    font-size: 0.74rem;
-    max-width: 8.4rem;
-    padding: 0.2rem 0.45rem;
-  }
-  .tram > span {
-    border-width: 4px;
-  }
-  .bot {
-    height: 17%;
-  }
   .xuong {
     flex-direction: row;
   }

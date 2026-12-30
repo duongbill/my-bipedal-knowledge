@@ -22,14 +22,44 @@ export const DONG = 1.82,
   KHOI = 0.048;
 const HOP = { x: 0.3, y: 0, rong: 0.212, day: 0.005, vach: 0.006, cao: 0.045 },
   LONG = HOP.rong / 2 - HOP.vach - KHOI / 2;
+// Tủ có một ngăn kéo. Tay nắm dựng đứng cho vừa cách kẹp của bàn tay (tủ trong Isaac Lab to hơn và tay nắm nằm ngang)
+const TU = { x: 0.41, sau: 0.19, rong: 0.24, cao: 0.17, nam: 0.345, zNam: 0.085, mo: 0.13, dat: 0.08 };
+// khoi: số khối trên bàn. dich: số điểm đích lơ lửng. tu: có tủ ngăn kéo
 export const VIEC = {
+  voi: {
+    ten: 'Với tới đích',
+    mo: 'Đưa mỗi bàn tay tới quả cầu cùng màu.',
+    khoi: 0,
+    dich: 2,
+    xong: 'Hai bàn tay đã tới đích!',
+  },
+  keo: {
+    ten: 'Mở ngăn kéo',
+    mo: 'Kẹp tay nắm rồi kéo ngăn ra ít nhất 8 cm.',
+    khoi: 0,
+    tu: 1,
+    xong: 'Ngăn kéo đã mở!',
+  },
+  gap: {
+    ten: 'Gắp khối',
+    mo: 'Gắp khối, nhấc tới quả cầu và giữ yên ở đó.',
+    khoi: 1,
+    dich: 1,
+    xong: 'Khối đã tới đích!',
+  },
   hop: {
     ten: 'Đặt khối vào hộp',
     mo: 'Gắp hai khối bỏ vào hộp xanh. Mỗi tay lo một khối.',
+    khoi: 2,
     hop: 1,
     xong: 'Hai khối đã nằm trong hộp!',
   },
-  xep: { ten: 'Xếp chồng', mo: 'Đặt khối này lên trên khối kia. Việc này cần khéo tay hơn.', xong: 'Xếp chồng xong!' },
+  xep: {
+    ten: 'Xếp chồng',
+    mo: 'Đặt khối này lên trên khối kia. Việc này cần khéo tay hơn.',
+    khoi: 2,
+    xong: 'Xếp chồng xong!',
+  },
 };
 const kep = (x, a, b) => (x < a ? a : x > b ? b : x),
   cheo = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -72,7 +102,10 @@ export class HaiTay {
       t = h.vach / 2,
       z = h.day + h.cao / 2,
       vo = 'contype="4" conaffinity="7" friction="1"',
-      o = (p, s) => `<geom type="box" pos="${p.join(' ')}" size="${s.join(' ')}" ${vo}/>`;
+      // tủ và ngăn kéo chỉ va chạm với tay robot, không va chạm với nhau
+      voTu = 'contype="4" conaffinity="3" friction="1"',
+      o = (p, s, c = vo) => `<geom type="box" pos="${p.join(' ')}" size="${s.join(' ')}" ${c}/>`;
+    this.dsKhoi = Array.from({ length: v.khoi }, (_, i) => i);
     this.hop = v.hop
       ? [
           [
@@ -97,10 +130,75 @@ export class HaiTay {
           ],
         ]
       : [];
+    // Tủ và ngăn kéo: [tâm, nửa kích thước], tọa độ so với chân mặt trước của tủ
+    const b = TU.rong / 2,
+      s = TU.sau / 2,
+      c = TU.cao;
+    this.tu = v.tu
+      ? [
+          [
+            [s, b - 0.006, c / 2],
+            [s, 0.006, c / 2],
+          ],
+          [
+            [s, 0.006 - b, c / 2],
+            [s, 0.006, c / 2],
+          ],
+          [
+            [s, 0, c - 0.006],
+            [s, b, 0.006],
+          ],
+          [
+            [s, 0, 0.006],
+            [s, b, 0.006],
+          ],
+          [
+            [2 * s - 0.004, 0, c / 2],
+            [0.004, b, c / 2],
+          ],
+        ]
+      : [];
+    const r2 = b - 0.02,
+      s2 = s - 0.012;
+    this.nganKeo = v.tu
+      ? [
+          [
+            [-0.007, 0, c / 2],
+            [0.006, b, c / 2 - 0.002],
+          ],
+          [
+            [s2, 0, 0.022],
+            [s2, r2, 0.004],
+          ],
+          [
+            [s2, r2 - 0.004, 0.06],
+            [s2, 0.004, 0.036],
+          ],
+          [
+            [s2, 0.004 - r2, 0.06],
+            [s2, 0.004, 0.036],
+          ],
+          [
+            [2 * s2 - 0.004, 0, 0.06],
+            [0.004, r2, 0.036],
+          ],
+          [
+            [TU.nam - TU.x, 0, TU.zNam],
+            [0.012, 0.013, 0.034],
+          ],
+          [
+            [-0.032, 0, TU.zNam],
+            [0.02, 0.006, 0.01],
+          ],
+        ]
+      : [];
     const canh =
       `<geom name="ban" type="plane" size="0 0 .1" ${vo}/>` +
       this.hop.map(x => o(...x)).join('') +
-      [0, 1]
+      (v.tu
+        ? `<body name="tu" pos="${TU.x} 0 0">${this.tu.map(x => o(...x, voTu)).join('')}<body name="ngan-keo"><joint name="ngan-keo" type="slide" axis="-1 0 0" range="0 ${TU.mo}" damping="4" frictionloss="0.6"/><inertial pos="0.08 0 0.06" mass="0.4" diaginertia="0.002 0.002 0.002"/>${this.nganKeo.map(x => o(...x, voTu)).join('')}</body></body>`
+        : '') +
+      this.dsKhoi
         .map(
           i =>
             `<body name="khoi${i}" pos="0 0 1"><freejoint/><geom type="box" size="${KHOI / 2} ${KHOI / 2} ${KHOI / 2}" mass="0.1" contype="4" conaffinity="7" friction="1 .01 .001"/></body>`,
@@ -124,7 +222,8 @@ export class HaiTay {
     this.site = { left: id('mjOBJ_SITE', 'left_tcp'), right: id('mjOBJ_SITE', 'right_tcp') };
     this.gh = {};
     for (const b of BEN) this.gh[b] = this.j[b].map(i => [m.jnt_range[i * 2], m.jnt_range[i * 2 + 1]]);
-    this.qk = [0, 1].map(i => m.jnt_qposadr[m.body_jntadr[this.than['khoi' + i]]]);
+    if (v.tu) this.qKeo = m.jnt_qposadr[id('mjOBJ_JOINT', 'ngan-keo')];
+    this.qk = this.dsKhoi.map(i => m.jnt_qposadr[m.body_jntadr[this.than['khoi' + i]]]);
     this.datLai();
   }
   datLai() {
@@ -133,14 +232,24 @@ export class HaiTay {
     M.mj_resetData(m, d);
     this.t = this.k = 0;
     this.xong = false;
+    this.giuYen = 0;
     this.tuDong = null;
     this.qd = tuTheTay(SAN_SANG);
     this.kepD = { left: 0, right: 0 };
     this.viTri = [0.16, 0, 0.3];
     for (const b of BEN) this.qd[b].forEach((x, i) => (q[this.j[b][i]] = x));
     const n = (a, b) => a + this.ngau() * (b - a);
-    [1, -1].forEach((s, i) => {
-      const y = n(0.21, 0.26) * s,
+    const ben = VIEC[this.viec].khoi == 1 && this.ngau() < 0.5 ? -1 : 1;
+    if (this.tu.length) m.body_pos[this.than.tu * 3 + 1] = n(-0.04, 0.04);
+    // điểm đích: bên trái trước, bên phải sau; chỉ có một đích thì đặt cùng phía với khối
+    this.diemDich = Array.from({ length: VIEC[this.viec].dich || 0 }, (_, i) => [
+      n(0.25, 0.34),
+      n(0.12, 0.25) * (i ? -1 : ben),
+      n(0.08, 0.145),
+    ]);
+    this.dsKhoi.forEach(i => {
+      const s = i ? -1 : ben,
+        y = n(0.21, 0.26) * s,
         g = n(-0.3, 0.3),
         a = this.qk[i];
       q.set([n(0.23, 0.31), y, KHOI / 2, Math.cos(g / 2), 0, 0, Math.sin(g / 2)], a);
@@ -232,7 +341,7 @@ export class HaiTay {
       q = Math.PI / 2;
     if (this.kepD[b]) return;
     let g = 0;
-    for (const i of [0, 1]) {
+    for (const i of this.dsKhoi) {
       const k = this.khoi(i);
       if (Math.hypot(k.p[0] - o.p[0], k.p[1] - o.p[1]) < 0.07) g = kep(k.g - Math.round(k.g / q) * q, -0.5, 0.5);
     }
@@ -251,14 +360,27 @@ export class HaiTay {
     );
   }
   dangGiu(b) {
-    return this.kepD[b] > 0 && this.d.qpos[this.j[b][7]] < DONG - 0.15 && [0, 1].some(i => this.gan(b, i) < 0.03);
+    return this.kepD[b] > 0 && this.d.qpos[this.j[b][7]] < DONG - 0.15 && this.dsKhoi.some(i => this.gan(b, i) < 0.03);
   }
   gan(b, i) {
     const t = this.tcp(b),
       { p } = this.khoi(i);
     return Math.hypot(t[0] - p[0], t[1] - p[1], t[2] - p[2]);
   }
+  // Độ mở ngăn kéo (m)
+  doMo() {
+    return this.tu.length ? this.d.qpos[this.qKeo] : 0;
+  }
+  // Khoảng cách tới các điểm đích (m): từ bàn tay, hoặc từ khối ở việc gắp khối
+  cachDich() {
+    return this.diemDich.map((p, i) => {
+      const a = this.dsKhoi.length ? this.khoi(i).p : this.tcp(BEN[i]);
+      return Math.hypot(...p.map((x, k) => x - a[k]));
+    });
+  }
   daXong() {
+    if (this.tu.length) return this.doMo() > TU.dat;
+    if (this.diemDich.length) return this.cachDich().every(x => x < (this.dsKhoi.length ? 0.022 : 0.015));
     if (VIEC[this.viec].hop) return [0, 1].every(i => this.trongHop(i)) && BEN.every(b => !this.kepD[b]);
     const [a, b] = [0, 1].map(i => this.khoi(i).p),
       z = Math.abs(a[2] - b[2]);
@@ -268,6 +390,14 @@ export class HaiTay {
   }
   // Tự làm: danh sách việc nhỏ [tay, điểm đến, góc, đóng tay, lời]; mỗi việc xong khi tay tới nơi và chờ đủ lâu
   batDau() {
+    this.dich.left.p = [...this.nha.left];
+    this.dich.right.p = [...this.nha.right];
+    this.kepD = { left: 0, right: 0 };
+    const v = this.cacBuoc();
+    this.tuDong = v.length ? { v, i: 0, cho: 0 } : null;
+    this.bao('tu-dong', this.tuDong?.v[0][4]);
+  }
+  cacBuoc() {
     const gap = (b, i, den, z) => {
       const { p, g } = this.khoi(i),
         q = Math.PI / 2,
@@ -288,9 +418,35 @@ export class HaiTay {
     };
     const gapDuoc = i => (this.khoi(i).p[1] > 0 ? 'left' : 'right');
     let v = [];
-    this.dich.left.p = [...this.nha.left];
-    this.dich.right.p = [...this.nha.right];
-    this.kepD = { left: 0, right: 0 };
+    if (this.tu.length) {
+      const y = this.m.body_pos[this.than.tu * 3 + 1],
+        b = y > 0 ? 'left' : 'right',
+        t = b == 'left' ? 'Tay trái' : 'Tay phải',
+        x = TU.nam - this.doMo(),
+        z = TU.zNam;
+      return [
+        [b, [x - 0.09, y, z + 0.03], 0, 0, `${t}: đưa tới trước tay nắm`],
+        [b, [x, y, z], 0, 0, `${t}: ôm lấy tay nắm`, 0.2],
+        [b, [x, y, z], 0, 1, `${t}: kẹp lại`, 0.7],
+        [b, [TU.nam - 0.105, y, z], 0, 1, `${t}: kéo ngăn ra`, 0.4],
+        [b, [TU.nam - 0.105, y, z], 0, 0, `${t}: thả ra`, 0.5],
+      ];
+    }
+    if (this.diemDich.length && !this.dsKhoi.length)
+      return BEN.map((b, i) => [
+        b,
+        this.diemDich[i],
+        0,
+        0,
+        `${i ? 'Tay phải' : 'Tay trái'}: đưa tới quả cầu ${i ? 'vàng' : 'cam'}`,
+        0.3,
+      ]);
+    if (this.diemDich.length) {
+      const [x, y, z] = this.diemDich[0],
+        b = gapDuoc(0),
+        ds = gap(b, 0, [x, y], z).slice(0, 4);
+      return [...ds, [b, [x, y, z - 0.004], 0, 1, `${b == 'left' ? 'Tay trái' : 'Tay phải'}: đưa khối tới quả cầu`, 1]];
+    }
     if (VIEC[this.viec].hop)
       [0, 1].forEach(i => {
         if (!this.trongHop(i)) {
@@ -302,8 +458,7 @@ export class HaiTay {
       const c = [0.29, 0];
       v = [...gap(gapDuoc(0), 0, c, 0.021), ...gap(gapDuoc(1), 1, c, 0.021 + KHOI)];
     }
-    this.tuDong = v.length ? { v, i: 0, cho: 0 } : null;
-    this.bao('tu-dong', this.tuDong?.v[0][4]);
+    return v;
   }
   dungTuDong() {
     if (this.tuDong) {
@@ -343,7 +498,9 @@ export class HaiTay {
         o.gc += kep(o.g - o.gc, -1.6 * T, 1.6 * T);
         for (let i = 0; i < 2; i++) this.nguoc(b, o.cham, o.gc);
       }
-      if (!this.xong && this.t > 0.5 && this.daXong()) {
+      // phải đạt liên tục 0,4 giây mới tính, để lướt qua đích không được coi là xong
+      this.giuYen = this.t > 0.5 && this.daXong() ? this.giuYen + T : 0;
+      if (!this.xong && this.giuYen > 0.4) {
         this.xong = true;
         this.bao('xong');
       }

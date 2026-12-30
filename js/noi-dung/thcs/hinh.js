@@ -23,7 +23,6 @@
         const Y = [44, 66, 88, 156, 214, 238, 262, 292],
           x1 = w * 0.27,
           x2 = w * 0.73,
-          tay = CT.map(c => c[1]),
           cot = (x, so, ten) => {
             let o =
               ch(x, 16, ten, 'middle', 'dam') +

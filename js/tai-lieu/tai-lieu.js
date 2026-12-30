@@ -470,8 +470,7 @@
     // Tô sáng tiểu mục đang nằm trên màn hình
     let quan = null;
     if (vt && 'IntersectionObserver' in window) {
-      const hs = $$('.tl-than :is(h2,h3)[id]', app),
-        thay = new Map();
+      const hs = $$('.tl-than :is(h2,h3)[id]', app);
       const dat = () => {
         const dang = hs.filter(h => h.getBoundingClientRect().top < innerHeight * 0.35).pop() || hs[0];
         $$('.tl-phai a', app).forEach(x => x.classList.toggle('dang-xem', !!dang && x.dataset.neo == dang.id));

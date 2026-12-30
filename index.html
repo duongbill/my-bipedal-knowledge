@@ -18,18 +18,33 @@
 <link rel="stylesheet" href="css/10-san-choi.css">
 <link rel="stylesheet" href="css/11-tai-lieu-ba-cot.css">
 <link rel="stylesheet" href="css/12-giao-vien.css">
+<link rel="stylesheet" href="css/13-muc-luc.css">
+<script>/* Mở thẳng một trang tài liệu thì tải sẵn, khỏi chờ khung web chạy xong */
+if (/^#\/tai-lieu/.test(location.hash)) for (const f of ['data', 'tuong-tac', 'tai-lieu']) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = `js/tai-lieu/${f}.js`; document.head.append(l) }</script>
+<!-- Tải song song các module đăng nhập, khỏi chờ từng tầng import -->
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js">
+<link rel="modulepreload" href="js/tai-khoan/firebase.js">
+<link rel="modulepreload" href="js/tai-khoan/tien-ich.js">
+<link rel="modulepreload" href="js/tai-khoan/gop-tien-do.js">
+<link rel="modulepreload" href="js/tai-khoan/phien.js">
+<link rel="modulepreload" href="js/tai-khoan/dong-bo.js">
+<link rel="modulepreload" href="js/tai-khoan/dang-nhap.js">
+<link rel="modulepreload" href="js/tai-khoan/bieu-mau.js">
+<link rel="modulepreload" href="js/tai-khoan/nut-tai-khoan.js">
 </head>
 <body>
 <header class="top"><a class="ten" href="#/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcc038"/><path d="M10 5h12v9H10zM8 13h4v13h3v3H6v-3h2zM20 13h4v13h3v3h-9v-3h2z" fill="#12243a"/></svg>MyBiRobot</a>
-<nav id="menu" aria-label="Chính"><a href="#/du-an">Dự án</a><a href="#/lap-trinh">Lập trình</a><a href="#/san-choi">Sân chơi</a>
-<div class="nhom"><button type="button" aria-expanded="false">Chương trình học<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><span class="nh">Chương trình học</span><div class="tha"><a href="#/lo-trinh/tieu-hoc"><b>Tiểu học</b><small>Làm quen với robot, lớp 3 đến 5</small></a><a href="#/lo-trinh/thcs"><b>THCS</b><small>Hiểu robot, lớp 6 đến lớp 9</small></a><a href="#/lo-trinh/thpt"><b>THPT</b><small>Điều khiển và dạy robot, lớp 10 đến lớp 12</small></a></div></div>
-<div class="nhom"><button type="button" aria-expanded="false">Tài liệu<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><span class="nh">Tài liệu</span><div class="tha"><a href="#/tai-lieu"><b>Giáo trình kỹ thuật</b><small>Từ lúc robot chưa đứng được tới lúc đi được</small></a><a href="#/so-tay"><b>Sổ tay thuật ngữ</b><small>Tra từ khó, có ví dụ trên robot</small></a></div></div>
+<nav id="menu" aria-label="Chính"><div class="nhom"><button type="button" aria-expanded="false">Học<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><span class="nh">Học</span><div class="tha"><a href="#/lo-trinh"><b>Tất cả cấp học</b><small>Chọn cấp, xem cả chương trình</small></a><a href="#/lo-trinh/tieu-hoc"><b>Tiểu học</b><small>Làm quen với robot, lớp 3 đến 5</small></a><a href="#/lo-trinh/thcs"><b>THCS</b><small>Hiểu robot, lớp 6 đến lớp 9</small></a><a href="#/lo-trinh/thpt"><b>THPT</b><small>Điều khiển và dạy robot, lớp 10 đến lớp 12</small></a></div></div><a href="#/san-choi">Sân chơi</a>
+<div class="nhom"><button type="button" aria-expanded="false">Tài liệu<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><span class="nh">Tài liệu</span><div class="tha"><a href="#/tai-lieu"><b>Giáo trình kỹ thuật</b><small>Từ lúc robot chưa đứng được tới lúc đi được</small></a><a href="#/so-tay"><b>Sổ tay thuật ngữ</b><small>Tra từ khó, có ví dụ trên robot</small></a></div></div><a href="#/du-an">Dự án</a>
 </nav>
-<button type="button" id="tk" class="tk" aria-label="Đăng nhập"><span class="tk-chu">Đăng nhập</span></button><button type="button" id="nen"></button><a class="nut" id="hoc" href="#/lo-trinh">Vào học</a><button type="button" id="mo-menu" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><i></i></button></header>
+<button type="button" id="tk" class="tk" aria-label="Đăng nhập"><span class="tk-chu">Đăng nhập</span></button><button type="button" id="nen"></button><a class="nut" id="hoc" href="#/lo-trinh" hidden>Học tiếp</a><button type="button" id="mo-menu" aria-controls="menu" aria-expanded="false" aria-label="Mở menu"><i></i></button></header>
+<aside id="ml" aria-label="Mục lục"></aside>
 <main id="app"></main>
 <footer class="chan"><div><section><a class="ten" href="#/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#fcc038"/><path d="M10 5h12v9H10zM8 13h4v13h3v3H6v-3h2zM20 13h4v13h3v3h-9v-3h2z" fill="#12243a"/></svg>MyBiRobot</a><p>Học liệu về bộ kit robot in 3D đổi được chân và tay, xây dựng từ đề tài của học sinh trung học.</p></section>
-<nav aria-label="Dự án"><h2>Dự án</h2><a href="#/du-an">Giới thiệu</a><a href="#/du-an/bo-kit">Một bộ kit, hai robot</a><a href="#/du-an/robot">Thông số robot</a><a href="#/du-an/ket-qua">Kết quả thử nghiệm</a></nav>
-<nav aria-label="Các cấp học"><h2>Chương trình học</h2><a href="#/lo-trinh/tieu-hoc">Tiểu học</a><a href="#/lo-trinh/thcs">THCS</a><a href="#/lo-trinh/thpt">THPT</a><a href="#/lap-rap">Lắp robot 3D</a><a href="#/san-choi">Sân chơi mô phỏng</a></nav>
+<nav aria-label="Dự án"><h2>Dự án</h2><a href="#/du-an">Giới thiệu</a><a href="#/du-an/bo-kit">Một bộ kit, hai robot</a><a href="#/tai-lieu/P.1-thong-so-ky-thuat">Thông số robot</a><a href="#/du-an/ket-qua">Kết quả thử nghiệm</a></nav>
+<nav aria-label="Học"><h2>Học</h2><a href="#/lo-trinh/tieu-hoc">Tiểu học</a><a href="#/lo-trinh/thcs">THCS</a><a href="#/lo-trinh/thpt">THPT</a><a href="#/lap-trinh">Tất cả bài lập trình</a><a href="#/lap-rap">Lắp robot 3D</a><a href="#/san-choi">Sân chơi mô phỏng</a></nav>
 <nav aria-label="Tài liệu"><h2>Tài liệu</h2><a href="#/tai-lieu">Giáo trình kỹ thuật</a><a href="#/so-tay">Sổ tay thuật ngữ</a><a href="#/giao-vien">Dành cho giáo viên</a><a href="https://github.com/duongbill/my-bipedal-knowledge" target="_blank" rel="noopener">Mã nguồn trên GitHub</a></nav></div></footer>
 <div id="pop" role="dialog" aria-label="Giải thích thuật ngữ" hidden></div>
 <noscript>Trang này cần bật JavaScript.</noscript>
@@ -46,9 +61,6 @@
 <script src="js/bai-hoc/khoi.js"></script>
 <script src="js/bai-hoc/choi-nga.js"></script>
 <script src="js/bai-hoc/choi.js"></script>
-<script src="js/tai-lieu/data.js"></script>
-<script src="js/tai-lieu/tuong-tac.js"></script>
-<script src="js/tai-lieu/tai-lieu.js"></script>
 <script src="js/trang/du-an.js"></script>
 <script src="js/san-choi/san-choi.js"></script>
 <script src="js/san-choi/san-tay.js"></script>
@@ -75,6 +87,7 @@
 <script src="js/khung/tien-ich.js"></script>
 <script src="js/khung/tien-do.js"></script>
 <script src="js/khung/danh-sach-bai.js"></script>
+<script src="js/khung/muc-luc.js"></script>
 <script src="js/khung/canh-3d.js"></script>
 <script src="js/bai-hoc/cau-hoi.js"></script>
 <script src="js/bai-hoc/khoi-noi-dung.js"></script>
@@ -88,8 +101,6 @@
 <script src="js/trang/giao-vien.js"></script>
 <script src="js/khung/dieu-huong.js"></script>
 <script type="module" src="js/tai-khoan/trang-vao-lop.js"></script>
-<script type="module" src="js/giao-vien/lop-hoc.js"></script>
 <script type="module" src="js/tai-khoan/lop-cua-em.js"></script>
-<script type="module" src="js/giao-vien/cms.js"></script>
 </body>
 </html>

@@ -6,8 +6,7 @@
   const VUNG = { t: 'Không để robot ngã', f: S => !S.nga, giu: 1 },
     DICH = { t: 'Tới vùng xanh', f: S => S.toiDich() },
     DAU = 'import math\nimport myrobot_sdk as robot\n\n',
-    soIn = n => (n.in.match(/-?\d+(?:\.\d+)?/g) || []).map(Number),
-    do_ = x => (x * 180) / Math.PI;
+    soIn = n => (n.in.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
   const HAM = (doc, ngang) =>
     DAU +
     `NHAC = 0.45   # nhấc chân cao bao nhiêu (rad)
